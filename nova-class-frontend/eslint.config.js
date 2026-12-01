@@ -17,5 +17,9 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // context files export their hook (useLang, useTheme) next to the provider
+      "react-refresh/only-export-components": ["error", { allowExportNames: ["useLang", "useTheme"] }],
+    },
   },
 ])

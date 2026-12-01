@@ -1,13 +1,42 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import API from "../../../services/api";
+import { splitSentences } from "./lectureText";
 
 export const BAR_COUNT = 36;
 const IDLE_VIZ = { bars: Array(BAR_COUNT).fill(0.08), level: 0 };
 const FRAME_MS = 45;
+// Speech starts as soon as the first sentence is synthesized. The next sentences
+// are requested while the current one plays; short sentences are merged so the
+// voice does not stop and start on every full stop.
+const MIN_CHUNK_CHARS = 90;
+const PREFETCH_AHEAD = 1;
+
+// Groups the narration into speakable pieces: the first sentence on its own (so
+// speech starts at once), then short sentences merged up to MIN_CHUNK_CHARS.
+export function chunkForSpeech(text) {
+  const out = [];
+  for (const sentence of splitSentences(text)) {
+    const piece = sentence.trim();
+    if (!piece) continue;
+    const last = out.length ? out[out.length - 1] : null;
+    if (last !== null && out.length > 1 && last.length < MIN_CHUNK_CHARS) out[out.length - 1] = `${last} ${piece}`;
+    else out.push(piece);
+  }
+  return out;
+}
+
+// Estimated length of the whole narration, from the speed of what has been heard so far.
+function estimateTotal(job, audio) {
+  const seenChars = job.doneChars + (job.current ? job.weights[job.current.index] : 0);
+  const seconds = job.doneSeconds + (job.current && Number.isFinite(audio?.duration) ? audio.duration : 0);
+  if (!seenChars || !seconds) return 0;
+  return (seconds / seenChars) * job.totalChars;
+}
 
 // Plays a lecture narration (text -> /classroom/tts -> audio) for the lesson
-// panel. Deliberately separate from the voice-chat plumbing: narration never
-// needs the microphone, and the student can pause, resume, replay and seek it.
+// panel, one speakable piece at a time. Deliberately separate from the
+// voice-chat plumbing: narration never needs the microphone, and the student can
+// pause, resume and replay it. Seeking works inside the piece being read.
 //
 // status: idle | loading | playing | paused | ended | blocked | error
 //   blocked = the browser refused autoplay (no user gesture yet) — the UI shows
@@ -17,14 +46,18 @@ export default function useNarrationPlayer(materialId) {
   const [clock, setClock] = useState({ current: 0, duration: 0 });
   const [viz, setViz] = useState(IDLE_VIZ);
 
-  const audioRef = useRef(null);
-  const urlRef = useRef(null);
+  const audioRef = useRef(null);      // the element that is playing now
+  const jobRef = useRef(null);        // the narration being read (see play)
   const ctxRef = useRef(null);
   const analyserRef = useRef(null);
   const rafRef = useRef(0);
   const lastFrameRef = useRef(0);
   const seqRef = useRef(0);
   const textRef = useRef("");
+  const materialRef = useRef(materialId);
+  // keep the latest material id for callbacks that outlive this render
+  // eslint-disable-next-line react-hooks/refs
+  materialRef.current = materialId;
 
   const stopLoop = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -37,9 +70,11 @@ export default function useNarrationPlayer(materialId) {
       rafRef.current = requestAnimationFrame(tick);
       if (now - lastFrameRef.current < FRAME_MS) return;
       lastFrameRef.current = now;
+      const job = jobRef.current;
       const audio = audioRef.current;
-      if (audio) {
-        setClock({ current: audio.currentTime || 0, duration: Number.isFinite(audio.duration) ? audio.duration : 0 });
+      if (job && audio) {
+        const playing = job.current ? (audio.currentTime || 0) : 0;
+        setClock({ current: job.doneSeconds + playing, duration: estimateTotal(job, audio) });
       }
       const analyser = analyserRef.current;
       let bars;
@@ -63,13 +98,17 @@ export default function useNarrationPlayer(materialId) {
     if (audio) {
       audio.onended = null;
       audio.onerror = null;
-      audio.onloadedmetadata = null;
       audio.pause();
     }
     audioRef.current = null;
     analyserRef.current = null;
-    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    urlRef.current = null;
+    const job = jobRef.current;
+    if (job) {
+      job.dead = true;
+      job.urls.forEach(url => URL.revokeObjectURL(url));
+      job.urls = [];
+    }
+    jobRef.current = null;
     setViz(IDLE_VIZ);
   }, [stopLoop]);
 
@@ -89,73 +128,140 @@ export default function useNarrationPlayer(materialId) {
     }
   }, []);
 
+  // Requests one piece of speech; the request is kept so it is never made twice.
+  const fetchChunk = useCallback((job, i) => {
+    if (!job.promises[i]) {
+      const body = { text: job.chunks[i], style: "lecture", ...(job.materialId ? { materialId: job.materialId } : {}) };
+      const p = API.post("/classroom/tts", body, { responseType: "blob" }).then(({ data }) => {
+        const url = URL.createObjectURL(data);
+        job.urls.push(url);
+        return url;
+      });
+      p.catch(() => {}); // errors are reported where the piece is played
+      job.promises[i] = p;
+    }
+    return job.promises[i];
+  }, []);
+
+  // Keeps the next piece(s) on their way while the current one plays.
+  const prefetch = useCallback((job, from) => {
+    for (let k = from; k <= from + PREFETCH_AHEAD && k < job.chunks.length; k += 1) fetchChunk(job, k);
+  }, [fetchChunk]);
+
+  const isStale = useCallback(job => job.dead || job.seq !== seqRef.current, []);
+
+  const finish = useCallback((job) => {
+    job.ended = true;
+    stopLoop();
+    audioRef.current = null;
+    setViz(IDLE_VIZ);
+    setStatus("ended");
+    setClock({ current: job.doneSeconds, duration: job.doneSeconds });
+  }, [stopLoop]);
+
+  // Starts the audio of job.current (a piece that has been fetched and is ready).
+  const startCurrent = useCallback((job) => {
+    const current = job.current;
+    current.started = true;
+    audioRef.current = current.audio;
+    current.audio.play().then(() => {
+      if (isStale(job) || job.paused) return;
+      setStatus("playing");
+      startLoop();
+    }).catch(err => {
+      if (isStale(job) || err?.name === "AbortError") return; // AbortError: paused again right away
+      setStatus(err?.name === "NotAllowedError" ? "blocked" : "error");
+    });
+  }, [isStale, startLoop]);
+
+  // Plays piece i (fetching it first if needed), then moves on by itself.
+  const playChunk = useCallback(async (job, i) => {
+    if (isStale(job)) return;
+    if (i >= job.chunks.length) { finish(job); return; }
+    prefetch(job, i + 1);
+    let url;
+    try {
+      url = await fetchChunk(job, i);
+    } catch {
+      if (!isStale(job)) setStatus("error");
+      return;
+    }
+    if (isStale(job)) return;
+
+    const audio = new Audio(url);
+    job.current = { audio, index: i, started: false };
+    audio.onended = () => {
+      if (isStale(job) || job.current?.audio !== audio) return;
+      job.doneSeconds += audio.duration || 0;
+      job.doneChars += job.weights[i];
+      job.current = null;
+      // the chunk player calls itself for the next chunk once this one ends
+      // eslint-disable-next-line react-hooks/immutability
+      playChunk(job, i + 1);
+    };
+    audio.onerror = () => {
+      if (isStale(job) || job.current?.audio !== audio) return;
+      stopLoop();
+      setStatus("error");
+    };
+    connectAnalyser(audio);
+    if (!job.paused) startCurrent(job); // when paused, resume() starts it
+  }, [isStale, prefetch, fetchChunk, finish, connectAnalyser, startCurrent, stopLoop]);
+
   const play = useCallback(async (text) => {
     const clean = String(text || "").trim();
     if (!clean) return;
     teardown();
     const seq = ++seqRef.current;
     textRef.current = clean;
+    const chunks = chunkForSpeech(clean);
+    const job = {
+      seq,
+      chunks,
+      weights: chunks.map(c => c.length),
+      totalChars: chunks.reduce((sum, c) => sum + c.length, 0),
+      materialId: materialRef.current,
+      promises: [],
+      urls: [],
+      doneSeconds: 0,
+      doneChars: 0,
+      paused: false,
+      current: null,
+      dead: false,
+      ended: false,
+    };
+    jobRef.current = job;
     setStatus("loading");
     setClock({ current: 0, duration: 0 });
-
-    let blob;
-    try {
-      ({ data: blob } = await API.post("/classroom/tts", { text: clean, style: "lecture", ...(materialId ? { materialId } : {}) }, { responseType: "blob" }));
-    } catch {
-      if (seq === seqRef.current) setStatus("error");
-      return;
-    }
-    if (seq !== seqRef.current) return; // a newer slide/turn replaced this one while the audio was generating
-
-    const url = URL.createObjectURL(blob);
-    urlRef.current = url;
-    const audio = new Audio(url);
-    audioRef.current = audio;
-    audio.onloadedmetadata = () => setClock({ current: 0, duration: Number.isFinite(audio.duration) ? audio.duration : 0 });
-    audio.onended = () => {
-      if (audioRef.current !== audio) return;
-      stopLoop();
-      setViz(IDLE_VIZ);
-      setStatus("ended");
-      setClock(c => ({ current: c.duration, duration: c.duration }));
-    };
-    audio.onerror = () => {
-      if (audioRef.current !== audio) return;
-      stopLoop();
-      setStatus("error");
-    };
-    connectAnalyser(audio);
-    try {
-      await ctxRef.current?.resume?.();
-      await audio.play();
-      if (seq !== seqRef.current) { audio.pause(); return; }
-      setStatus("playing");
-      startLoop();
-    } catch (err) {
-      if (seq === seqRef.current) setStatus(err?.name === "NotAllowedError" ? "blocked" : "error");
-    }
-  }, [teardown, stopLoop, startLoop, connectAnalyser, materialId]);
+    await ctxRef.current?.resume?.();
+    await playChunk(job, 0);
+  }, [teardown, playChunk]);
 
   const pause = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.pause();
+    const job = jobRef.current;
+    if (!job || job.ended) return;
+    job.paused = true;
+    audioRef.current?.pause();
     stopLoop();
     setStatus("paused");
   }, [stopLoop]);
 
   const resume = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const job = jobRef.current;
+    if (!job || job.ended) return;
+    job.paused = false;
+    const current = job.current;
+    if (!current) { setStatus("loading"); return; } // the next piece is still being made; it starts itself
+    if (!current.started) { startCurrent(job); return; }
     try {
       await ctxRef.current?.resume?.();
-      await audio.play();
+      await current.audio.play();
       setStatus("playing");
       startLoop();
-    } catch {
-      setStatus("blocked");
+    } catch (err) {
+      if (err?.name !== "AbortError") setStatus("blocked");
     }
-  }, [startLoop]);
+  }, [startCurrent, startLoop]);
 
   const stop = useCallback(() => {
     seqRef.current += 1;
@@ -173,11 +279,17 @@ export default function useNarrationPlayer(materialId) {
     return play(currentText || textRef.current);
   }, [status, pause, resume, play]);
 
+  // Seeks inside the piece being read: earlier or later than that piece clamps to its edge.
   const seek = useCallback((fraction) => {
+    const job = jobRef.current;
     const audio = audioRef.current;
-    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-    audio.currentTime = Math.min(Math.max(fraction, 0), 1) * audio.duration;
-    setClock({ current: audio.currentTime, duration: audio.duration });
+    if (!job || !job.current || !audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const total = estimateTotal(job, audio);
+    if (!total) return;
+    const target = Math.min(Math.max(fraction, 0), 1) * total;
+    const local = Math.min(Math.max(target - job.doneSeconds, 0), audio.duration);
+    audio.currentTime = local;
+    setClock({ current: job.doneSeconds + local, duration: total });
   }, []);
 
   useEffect(() => () => {

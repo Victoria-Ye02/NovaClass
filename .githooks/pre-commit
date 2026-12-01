@@ -1,0 +1,30 @@
+#!/bin/sh
+# Runs before every commit and stops it when a check fails.
+# Only the part of the project that has staged changes is checked.
+# Turn on once per clone:  git config core.hooksPath .githooks
+# Skip in an emergency:    git commit --no-verify
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+root=$(git rev-parse --show-toplevel)
+
+# Never commit env files or API keys.
+if echo "$staged" | grep -E '(^|/)\.env(\.|$)' | grep -v '\.example$' >/dev/null; then
+  echo "pre-commit: an .env file is staged. Unstage it: git restore --staged <file>"
+  exit 1
+fi
+if [ -n "$staged" ] && git diff --cached -U0 | grep -E '^\+.*(sk-(proj|ant)-[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{30,})' >/dev/null; then
+  echo "pre-commit: the staged changes contain what looks like an API key. Move it to .env."
+  exit 1
+fi
+
+if echo "$staged" | grep '^nova-class-frontend/' >/dev/null; then
+  echo "pre-commit: frontend lint and tests"
+  (cd "$root/nova-class-frontend" && npx eslint . && npx vitest run --environment jsdom) || exit 1
+fi
+
+if echo "$staged" | grep '^nova-class-backend/' >/dev/null; then
+  echo "pre-commit: backend tests"
+  (cd "$root/nova-class-backend" && npm test --silent) || exit 1
+fi
+
+exit 0

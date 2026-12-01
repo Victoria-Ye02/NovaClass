@@ -28,6 +28,7 @@ export default function Sidebar({ dark }) {
   const [qrOpen, setQrOpen] = useState(false);
   // On phones the sidebar is a drawer; close it whenever the page changes.
   const [navOpen, setNavOpen] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setNavOpen(false); }, [pathname]);
 
   const navItems = [

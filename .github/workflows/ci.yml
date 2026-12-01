@@ -1,0 +1,45 @@
+# Checks every push and pull request: frontend lint, tests and build, and backend tests.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nova-class-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nova-class-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nova-class-backend
+    # The AI clients are created when their modules load and refuse to start without a key. The tests replace them
+    # with doubles and never call a real API, so placeholder values are enough here; no real key belongs in CI.
+    env:
+      OPENAI_API_KEY: ci-placeholder-not-a-real-key
+      GROQ_API_KEY: ci-placeholder-not-a-real-key
+      JWT_SECRET: ci-test-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nova-class-backend/package-lock.json
+      - run: npm ci
+      - run: npm test

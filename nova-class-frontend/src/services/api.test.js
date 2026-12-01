@@ -1,11 +1,27 @@
 import { describe, it, expect, vi } from "vitest";
-import { handleExpiredSession } from "./api";
+import { handleExpiredSession, uploadUrl, materialFileUrl } from "./api";
 
 function memoryStorage(initial) {
   const data = new Map(Object.entries(initial));
   return { getItem: k => (data.has(k) ? data.get(k) : null), removeItem: k => { data.delete(k); }, has: k => data.has(k) };
 }
 const failure = (status, url) => ({ response: { status }, config: { url } });
+
+describe("links to uploaded files", () => {
+  const storage = memoryStorage({ nova_token: "abc+/=" });
+
+  it("adds the encoded login token to a stored file name", () => {
+    expect(uploadUrl("17-1.pdf", { storage })).toBe("http://localhost:5001/uploads/17-1.pdf?token=abc%2B%2F%3D");
+  });
+
+  it("accepts the /uploads/ form the API returns and encodes spaces", () => {
+    expect(uploadUrl("/uploads/a b.png", { storage })).toBe("http://localhost:5001/uploads/a%20b.png?token=abc%2B%2F%3D");
+  });
+
+  it("links a material's main file to its protected route", () => {
+    expect(materialFileUrl(7, { storage })).toBe("http://localhost:5001/api/classroom/materials/7/file?token=abc%2B%2F%3D");
+  });
+});
 
 describe("an expired login", () => {
   it("clears the saved login and goes to the login page on a 401", async () => {

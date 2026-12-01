@@ -348,12 +348,6 @@ const classCard = {
   position: "relative",
 };
 
-const teacherAvatarStyle = {
-  width: "26px", height: "26px", borderRadius: "50%",
-  background: "var(--border)", display: "flex", alignItems: "center",
-  justifyContent: "center", fontSize: "12px", fontWeight: 700, color: "var(--text-muted)",
-};
-
 const addCard = {
   borderRadius: "12px",
   border: "1.5px dashed var(--border)",

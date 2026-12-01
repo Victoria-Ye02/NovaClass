@@ -1,21 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
-import API from "../../services/api";
+import API, { uploadUrl, materialFileUrl } from "../../services/api";
 import { useLang } from "../../LanguageContext";
 import CommentContent from "../../components/CommentContent";
 import PrivateCommentsPanel from "../../components/PrivateCommentsPanel";
 import Icon from "../../components/Icon";
+import { SubmissionComments, MaterialAssignmentForm, FileCard, PostCard, QuizView } from "./ClassDetailHelpers";
 import {
-  SubmissionComments, MaterialAssignmentForm, FileCard, extLabel, PostCard, QuizView, formatDate,
-  btnStyle, layout, topHeader, backBtn, tabBtn, avatarSm, announceCard, announceTextarea,
-  postBtn, postCard, matPostCard, dlBtn, commentToggle, commentRow, commentAvatar,
-  commentBubble, commentInput, sendBtn, aiCard, aiBtn, sideCard, banner, newMatBtn,
-  weekLabel, matRow, matIcon, fileChip, fab, sectionHead, memberRow, memberAvatar,
-  overlayStyle, modalStyle, btnPrimary, btnOutline, lbl, inp, aiMentorPanel,
-  aiAvatarStyle, aiFeatureCard,
-  fbComposerCard, fbComposerInput, fbAvatar, fbActionBtn,
-} from "./ClassDetailHelpers";
+  extLabel, formatDate, layout, topHeader, backBtn, tabBtn, postBtn, sideCard,
+  banner, weekLabel, matIcon, fab, memberRow, memberAvatar, overlayStyle, modalStyle,
+  btnPrimary, btnOutline, lbl, inp, aiMentorPanel, aiAvatarStyle, aiFeatureCard,
+  fbComposerCard, fbComposerInput, fbAvatar,
+} from "./classDetailStyles";
 
 export default function ClassDetail() {
   const { id } = useParams();
@@ -92,7 +89,6 @@ export default function ClassDetail() {
   const [aiHint, setAiHint] = useState(false); // show "select a material" hint
   const [levelUpLevel, setLevelUpLevel] = useState(null); // null | "beginner" | "intermediate" | "advanced"
   const chatEndRef = useRef(null);
-  const [classworkTab, setClassworkTab] = useState("assignments"); // "assignments" | "lessons"
 
   // Grades state
   const [gradesData, setGradesData] = useState(null);
@@ -155,7 +151,7 @@ export default function ClassDetail() {
   }
 
   // Resources state
-  const [resources, setResources] = useState([]);
+  const [, setResources] = useState([]);
   const [resourceModal, setResourceModal] = useState(false);
   const [resourceForm, setResourceForm] = useState({ title: "", url: "" });
   const [resourceFile, setResourceFile] = useState(null);
@@ -223,7 +219,7 @@ export default function ClassDetail() {
   const [inviteMsg, setInviteMsg] = useState(null);
   const [selectedSubmission, setSelectedSubmission] = useState(null); // for assignment detail: click student row // { id, content }
   const [submissionStats, setSubmissionStats] = useState(null); // per-assignment stats modal
-  const [submissionStatsLoading, setSubmissionStatsLoading] = useState(false);
+  const [, setSubmissionStatsLoading] = useState(false);
   const [topicModal, setTopicModal] = useState(null); // { type: 'assignment'|'material', id, current }
   const [topicInput, setTopicInput] = useState("");
 
@@ -271,6 +267,8 @@ export default function ClassDetail() {
       .reverse();
     if (dates.length === 0) return;
     const latest = new Date(dates[0]);
+    // Jumping to the month of freshly loaded attendance is a one-off sync per load, not a render loop.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCalStudentYear(latest.getFullYear());
     setCalStudentMonth(latest.getMonth());
   }, [myAttendance]);
@@ -437,17 +435,10 @@ export default function ClassDetail() {
     try {
       const { data } = await API.get(`/classroom/assignments/${assignId}/submission-stats`);
       setSubmissionStats(data);
-    } catch (err) { setSubmissionStats(null); }
+    } catch { setSubmissionStats(null); }
     finally { setSubmissionStatsLoading(false); }
   }
 
-  async function handleRemoveMember(memberId, memberName) {
-    if (!window.confirm(tr({ en: `Remove "${memberName}" from this class?`, my: `"${memberName}" ကို class မှ ဖယ်ရှားမည်လား?`, ko: `"${memberName}"님을 이 반에서 제거하시겠습니까?`, vi: `Xóa "${memberName}" khỏi lớp học này?` }))) return;
-    try {
-      await API.delete(`/classroom/classes/${id}/members/${memberId}`);
-      setMembers(prev => prev.filter(m => m.id !== memberId));
-    } catch (err) { console.error(err); }
-  }
 
   async function loadRichMembers(force = false) {
     if (!force && (richMembers !== null || richLoading)) return;
@@ -480,11 +471,11 @@ export default function ClassDetail() {
         n => n.type === "teacher_note" && n.link_url === `/classroom/${id}` && !n.is_read
       );
       setClassNotices(notices);
-    } catch { }
+    } catch { /* best effort: nothing to show the user */ }
   }
 
   async function dismissNotice(noticeId) {
-    try { await API.post(`/notifications/${noticeId}/read`); } catch { }
+    try { await API.post(`/notifications/${noticeId}/read`); } catch { /* best effort: nothing to show the user */ }
     setClassNotices(prev => prev.filter(n => n.id !== noticeId));
   }
 
@@ -609,7 +600,6 @@ export default function ClassDetail() {
       goTab("classwork");
       if (materials.length === 1) {
         setSelectedMat(materials[0]);
-        setExpandedId(materials[0].id);
         setAiModal(action);
         setAiResult(null);
         setChatHistory([]);
@@ -638,7 +628,7 @@ export default function ClassDetail() {
     try {
       const { data } = await API.post(`/classroom/materials/${selectedMat.id}/ai`, { action, lang });
       setAiResult(data.data);
-    } catch (err) {
+    } catch {
       setAiResult({ error: "AI unavailable. Check OPENAI_API_KEY in backend .env" });
     } finally {
       setAiLoading(false);
@@ -824,12 +814,6 @@ export default function ClassDetail() {
     finally { setResourceAdding(false); }
   }
 
-  async function deleteResource(resId) {
-    try {
-      await API.delete(`/classroom/resources/${resId}`);
-      setResources(prev => prev.filter(r => r.id !== resId));
-    } catch (err) { console.error(err); }
-  }
 
   async function createAssignment(asDraft = false) {
     if (!assignForm.title.trim()) return;
@@ -906,7 +890,7 @@ export default function ClassDetail() {
     try {
       const { data } = await API.get(`/classroom/materials/${materialId}/assignments`);
       setMatAssignments(data || []);
-    } catch {}
+    } catch { /* best effort: nothing to show the user */ }
   }
 
   async function openAssignment(assign) {
@@ -1027,23 +1011,6 @@ export default function ClassDetail() {
     }
   }
 
-  async function gradeSubmission(subId) {
-    const { grade, comment } = gradeInputs[subId] || {};
-    setGrading(g => ({ ...g, [subId]: true }));
-    try {
-      const { data } = await API.post(`/classroom/submissions/${subId}/grade`, {
-        grade, grade_comment: comment,
-      });
-      setAssignDetail(d => d ? {
-        ...d,
-        submissions: d.submissions.map(s => s.id === subId ? data : s),
-      } : d);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setGrading(g => ({ ...g, [subId]: false }));
-    }
-  }
 
   async function handleGenerateInstructions(langOverride) {
     if (!uploadFile && !cachedInstructionText.current) return;
@@ -1491,7 +1458,7 @@ export default function ClassDetail() {
                           {(assignPageDetail?.files || assignPage.files)?.length > 0 && (
                             <div style={{ marginTop: "20px", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                               {(assignPageDetail?.files || assignPage.files).map(f => (
-                                <a key={f.id} href={`http://localhost:5001/uploads/${f.file_path}`} target="_blank" rel="noreferrer"
+                                <a key={f.id} href={uploadUrl(f.file_path)} target="_blank" rel="noreferrer"
                                   style={{ display: "flex", alignItems: "center", gap: "10px", background: "var(--surface-alt)", border: "1px solid var(--border)", borderRadius: "8px", padding: "10px 14px", textDecoration: "none", minWidth: "200px" }}>
                                   <div style={{ width: "36px", height: "36px", background: "#4285f4", borderRadius: "6px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                                     <Icon name="file" size={18} alt="" style={{ filter: "brightness(0) invert(1)" }} />
@@ -1584,7 +1551,7 @@ export default function ClassDetail() {
                                         </div>
                                       )}
                                       {(sub.submission_files?.length > 0 ? sub.submission_files : sub.file_path ? [{ file_name: "Attached file", file_path: sub.file_path }] : []).map((f, i) => (
-                                        <a key={i} href={`http://localhost:5001/uploads/${f.file_path}`} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", background: "var(--surface-alt)", border: "1px solid var(--border)", borderRadius: "8px", padding: "10px 14px", textDecoration: "none", marginBottom: i < (sub.submission_files?.length || 1) - 1 ? "6px" : "0" }}>
+                                        <a key={i} href={uploadUrl(f.file_path)} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", background: "var(--surface-alt)", border: "1px solid var(--border)", borderRadius: "8px", padding: "10px 14px", textDecoration: "none", marginBottom: i < (sub.submission_files?.length || 1) - 1 ? "6px" : "0" }}>
                                           <Icon name="attach" size={18} alt="" />
                                           <span style={{ fontSize: "13px", color: "#1a73e8", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.file_name}</span>
                                         </a>
@@ -1970,14 +1937,14 @@ export default function ClassDetail() {
                               onClick={() => navigate(`/classroom/${id}/material/${selectedMat.id}`, { state: { backgroundLocation: location } })}
                               thumbContent={
                                 isPdf ? (
-                                  <object data={`http://localhost:5001${selectedMat.file_url}`} type="application/pdf" style={{ width: "120px", height: "80px", pointerEvents: "none" }}>
+                                  <object data={materialFileUrl(selectedMat.id)} type="application/pdf" style={{ width: "120px", height: "80px", pointerEvents: "none" }}>
                                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "80px", gap: "4px" }}>
                                       <Icon name="file" size={28} alt="" />
                                       <span style={{ fontSize: "10px", color: "var(--text-faint)" }}>PDF</span>
                                     </div>
                                   </object>
                                 ) : isImg ? (
-                                  <img src={`http://localhost:5001${selectedMat.file_url}`} alt={selectedMat.title} style={{ width: "120px", height: "80px", objectFit: "cover" }} />
+                                  <img src={materialFileUrl(selectedMat.id)} alt={selectedMat.title} style={{ width: "120px", height: "80px", objectFit: "cover" }} />
                                 ) : (
                                   <Icon name="file" size={32} alt="" />
                                 )
@@ -1988,7 +1955,7 @@ export default function ClassDetail() {
                             const ext = (f.file_name || "").split(".").pop().toLowerCase();
                             const fIsImg = ["png","jpg","jpeg","webp","gif"].includes(ext);
                             const fIsPdf = ext === "pdf";
-                            const fUrl = `http://localhost:5001/uploads/${f.file_path}`;
+                            const fUrl = uploadUrl(f.file_path);
                             const fIcon = ext === "docx" || ext === "doc" ? "note" : ext === "pptx" || ext === "ppt" ? "bar-chart" : "attach";
                             // A PDF extra attachment can go through the same lesson
                             // viewer (AI chat, translate) as the primary file — other
@@ -2221,7 +2188,7 @@ export default function ClassDetail() {
                                 <div style={{ borderTop: "1px solid var(--border)", padding: "10px 16px", background: "var(--surface-alt)" }}>
                                   {/* PDF link */}
                                   {mat.file_path && (
-                                    <a href={`http://localhost:5001/uploads/${mat.file_path}`} target="_blank" rel="noopener noreferrer"
+                                    <a href={uploadUrl(mat.file_path)} target="_blank" rel="noopener noreferrer"
                                       onClick={e => e.stopPropagation()}
                                       style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "var(--primary)", fontWeight: 600, marginBottom: mat.ai_resources?.length > 0 ? "10px" : "0", textDecoration: "none" }}>
                                       <Icon name="attach" size={12} alt="" /> View PDF
@@ -2669,7 +2636,7 @@ export default function ClassDetail() {
                           </div>
 
                           {/* Scrollable list — grouped by week */}
-                          <div style={{ flex: 1, overflowY: "auto", padding: "2px 10px 12px" }} onClick={() => setSessionMenuOpen(null)}>
+                          <div style={{ flex: 1, overflowY: "auto", padding: "2px 10px 12px" }}>
                             {(attendanceSessions || []).length === 0 ? (
                               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "180px", color: "#A6A6BF" }}>
                                 <div style={{ fontSize: "26px", marginBottom: "8px" }}>📋</div>
@@ -2689,7 +2656,7 @@ export default function ClassDetail() {
                                 if (!weeks[wk]) weeks[wk] = { mon, sun, sessions: [] };
                                 weeks[wk].sessions.push(s);
                               });
-                              return Object.entries(weeks).sort(([a], [b]) => b.localeCompare(a)).map(([wk, { mon, sun, sessions: wSessions }], wi) => {
+                              return Object.entries(weeks).sort(([a], [b]) => b.localeCompare(a)).map(([wk, { mon, sun, sessions: wSessions }]) => {
                                 const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
                                 return (
                                   <div key={wk} style={{ marginBottom: "6px" }}>
@@ -2714,7 +2681,7 @@ export default function ClassDetail() {
                                                 onKeyDown={async e => {
                                                   if (e.key === "Enter") {
                                                     if (renamingTitle.trim()) {
-                                                      try { await API.patch(`/classroom/attendance/${s.id}`, { title: renamingTitle.trim() }); setAttendanceSessions(prev => prev.map(x => x.id === s.id ? { ...x, title: renamingTitle.trim() } : x)); } catch {}
+                                                      try { await API.patch(`/classroom/attendance/${s.id}`, { title: renamingTitle.trim() }); setAttendanceSessions(prev => prev.map(x => x.id === s.id ? { ...x, title: renamingTitle.trim() } : x)); } catch { /* best effort: nothing to show the user */ }
                                                     }
                                                     setRenamingSessionId(null);
                                                   }
@@ -2723,7 +2690,7 @@ export default function ClassDetail() {
                                                 style={{ flex: 1, border: "none", background: "transparent", outline: "none", fontSize: "13px", fontWeight: 600, color: "var(--text)" }} />
                                               <button onClick={async () => {
                                                 if (renamingTitle.trim()) {
-                                                  try { await API.patch(`/classroom/attendance/${s.id}`, { title: renamingTitle.trim() }); setAttendanceSessions(prev => prev.map(x => x.id === s.id ? { ...x, title: renamingTitle.trim() } : x)); } catch {}
+                                                  try { await API.patch(`/classroom/attendance/${s.id}`, { title: renamingTitle.trim() }); setAttendanceSessions(prev => prev.map(x => x.id === s.id ? { ...x, title: renamingTitle.trim() } : x)); } catch { /* best effort: nothing to show the user */ }
                                                 }
                                                 setRenamingSessionId(null);
                                               }} style={{ fontSize: "11px", fontWeight: 700, color: "#5B5FE9", background: "transparent", border: "none", cursor: "pointer", padding: "0 4px" }}>
@@ -3145,7 +3112,7 @@ export default function ClassDetail() {
                         )}
                         {/* Attachment */}
                         {req.attachment_path && (() => {
-                          const url = `http://localhost:5001/uploads/${req.attachment_path}`;
+                          const url = uploadUrl(req.attachment_path);
                           const isImage = /\.(png|jpe?g|gif|webp)$/i.test(req.attachment_path);
                           return (
                             <div>
@@ -3885,7 +3852,7 @@ export default function ClassDetail() {
                           )}
                           {/* Files */}
                           {(s.submission.submission_files?.length > 0 ? s.submission.submission_files : s.submission.file_path ? [{ file_name: "Attached file", file_path: s.submission.file_path }] : []).map((f, fi) => (
-                            <a key={fi} href={`http://localhost:5001/uploads/${f.file_path}`} target="_blank" rel="noreferrer"
+                            <a key={fi} href={uploadUrl(f.file_path)} target="_blank" rel="noreferrer"
                               style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "var(--primary)", fontWeight: 600, marginBottom: "6px", background: "var(--primary-tint)", padding: "6px 12px", borderRadius: "8px", textDecoration: "none", marginRight: "6px" }}>
                               <Icon name="attach" size={14} alt="" /> {f.file_name}
                             </a>
@@ -4535,7 +4502,7 @@ export default function ClassDetail() {
                     {/* Files */}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "20px" }}>
                       {(sub.submission_files?.length > 0 ? sub.submission_files : sub.file_path ? [{ file_name: "Attached file", file_path: sub.file_path }] : []).map((f, fi) => (
-                        <a key={fi} href={`http://localhost:5001/uploads/${f.file_path}`} target="_blank" rel="noreferrer"
+                        <a key={fi} href={uploadUrl(f.file_path)} target="_blank" rel="noreferrer"
                           style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--primary)", fontWeight: 600, background: "var(--primary-tint)", padding: "8px 16px", borderRadius: "10px", textDecoration: "none", border: "1px solid var(--border)" }}>
                           <Icon name="attach" size={14} alt="" /> {f.file_name}
                         </a>
@@ -4625,7 +4592,7 @@ export default function ClassDetail() {
               <div style={{ marginBottom: "16px" }}>
                 <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", marginBottom: "6px" }}>ATTACHMENTS</div>
                 {selectedAssign.files.map(f => (
-                  <a key={f.id} href={`http://localhost:5001/uploads/${f.file_path}`} target="_blank" rel="noreferrer"
+                  <a key={f.id} href={uploadUrl(f.file_path)} target="_blank" rel="noreferrer"
                     style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "var(--primary)", fontWeight: 600, background: "var(--primary-tint)", padding: "6px 12px", borderRadius: "8px", textDecoration: "none", border: "1px solid var(--border)", marginRight: "8px", marginBottom: "4px" }}>
                     <Icon name="file" size={14} alt="" /> {f.file_name}
                   </a>

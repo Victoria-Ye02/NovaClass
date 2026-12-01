@@ -42,6 +42,8 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (!secret) return;
+    // show the spinner as the request for the newly entered secret starts
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     ADMIN_API.get("/admin/stats", { headers: { "x-admin-secret": secret } })
       .then(r => setStats(r.data))

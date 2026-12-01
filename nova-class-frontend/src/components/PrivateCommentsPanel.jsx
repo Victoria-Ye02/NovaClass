@@ -16,6 +16,8 @@ export default function PrivateCommentsPanel({ materialId, isTeacher, myId, cont
 
   useEffect(() => {
     let active = true;
+    // clear the previous material's comments right away while the new ones load
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setComments([]);
     API.get(`/classroom/materials/${materialId}/comments`)
       .then(({ data }) => { if (active) setComments(Array.isArray(data) ? data : []); })

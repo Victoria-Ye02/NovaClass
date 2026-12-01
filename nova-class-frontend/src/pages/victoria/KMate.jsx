@@ -102,7 +102,7 @@ function modeBackground(modeKey) {
 export default function KMate() {
   const { lang: uiLang } = useLang();
   const [mode, setMode] = useState("topik"); // "topik" | "code"
-  const [debugMode, setDebugMode] = useState(false);
+  const [debugMode] = useState(false);
   // Each mode keeps its own conversation — switching tabs must never mix a
   // TOPIK chat with a coding one, or make one mode's history disappear when
   // you tab back to it.

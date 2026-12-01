@@ -152,7 +152,7 @@ test("teacher-mode chat grounds Nova in the current PDF page and starts a profes
   const systemMessage = capturedMessages.find((m) => m.role === "system").content;
   assert.match(systemMessage, /Do NOT greet or introduce yourself/);                    // the model does not greet a second time
   assert.match(systemMessage, /A primary key uniquely identifies every row/i);
-  assert.match(systemMessage, /learning goal/i);
+  assert.match(systemMessage, /today's topic/i);                                       // the opening beat names the lesson topic
   assert.match(systemMessage, /example/i);
   assert.match(systemMessage, /check.*understanding/i);
   assert.doesNotMatch(systemMessage, /Level Up AI Study Tutor/i);

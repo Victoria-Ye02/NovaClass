@@ -136,6 +136,8 @@ export default function Dashboard() {
     eventsMap[d].push(ev);
   });
 
+  // the deadline banner is worked out from the time of this render
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
   const urgentDeadline = (deadlines || [])
     .filter(d => {

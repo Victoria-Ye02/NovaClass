@@ -17,6 +17,8 @@ export default function PdfHighlightOverlay({ highlights = [], visible, onSelect
   // highlight rects instead and drives selection through this prop.
   useEffect(() => {
     if (activateId == null) return;
+    // the parent asks for a highlight to open; mirroring that request into local state is intended
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedId(activateId);
   }, [activateId]);
 

@@ -188,9 +188,10 @@ describe("MaterialPreview PDF integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Trigger page change" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue lesson" }));
 
+    // "Continue lesson" turns to the page after the one the student is on (2 → 3) before asking.
     await waitFor(() => expect(API.post).toHaveBeenLastCalledWith(
       "/classroom/materials/9/ai",
-      expect.objectContaining({ mode: "teacher", teachingIntent: "continue", currentPage: 2, totalPages: 41 })
+      expect.objectContaining({ mode: "teacher", teachingIntent: "continue", currentPage: 3, totalPages: 41 })
     ));
   });
 
@@ -228,7 +229,7 @@ describe("MaterialPreview PDF integration", () => {
     await screen.findByText("Now let's learn about tables.");
   });
 
-  it("resumes (rather than restarts) a lesson this material already has saved history for", async () => {
+  it("starts a fresh lesson from page 1 even when this material has saved history", async () => {
     API.get.mockImplementation((url) => {
       if (url.includes("chat-history")) {
         return Promise.resolve({ data: { messages: [{ role: "assistant", content: "We learned about primary keys." }] } });
@@ -241,9 +242,10 @@ describe("MaterialPreview PDF integration", () => {
 
     await waitFor(() => expect(API.post).toHaveBeenCalledWith(
       "/classroom/materials/9/ai",
-      expect.objectContaining({ mode: "teacher", teachingIntent: "continue" })
+      expect.objectContaining({ mode: "teacher", teachingIntent: "start", currentPage: 1 })
     ));
-    expect(await screen.findByText("We learned about primary keys.")).toBeTruthy();
+    await screen.findByText("Welcome back — let's continue.");
+    expect(screen.queryByText("We learned about primary keys.")).toBeNull();
   });
 
   it("sends the Settings-selected language to the AI chat instead of always English", async () => {

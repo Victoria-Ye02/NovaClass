@@ -1,6 +1,6 @@
 import { useCallback, useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
-import API from "../../services/api";
+import API, { uploadUrl } from "../../services/api";
 import PdfLessonViewer from "../../components/PdfLessonViewer";
 import Icon from "../../components/Icon";
 import PrivateCommentsPanel from "../../components/PrivateCommentsPanel";
@@ -542,10 +542,7 @@ export default function MaterialPreview({ isOverlay = false }) {
 
   const token = localStorage.getItem("nova_token");
   const fileUrl = activeExtraFile
-    // Extra attachments are served from the unauthenticated /uploads static
-    // route (see server.js) — no ?token needed, unlike the primary file's
-    // auth-gated /api/classroom/materials/:id/file route.
-    ? `${API_ORIGIN}/uploads/${activeExtraFile.file_path}`
+    ? uploadUrl(activeExtraFile.file_path)
     : material?.file_url
     ? `${API_ORIGIN}/api${material.file_url}?token=${encodeURIComponent(token)}`
     : null;

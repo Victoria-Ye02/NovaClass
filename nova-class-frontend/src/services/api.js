@@ -4,6 +4,21 @@ import axios from "axios";
 const API_ORIGIN = import.meta.env.VITE_API_ORIGIN || "http://localhost:5001";
 const API = axios.create({ baseURL: `${API_ORIGIN}/api` });
 
+// Links and images load files without the Authorization header, so these URLs carry the token instead.
+function withToken(url, storage) {
+  return `${url}?token=${encodeURIComponent(storage.getItem("nova_token") || "")}`;
+}
+
+// Accepts a stored file name or the "/uploads/<name>" form the API returns.
+export function uploadUrl(file, { storage = localStorage } = {}) {
+  const name = String(file).split("/").pop();
+  return withToken(`${API_ORIGIN}/uploads/${encodeURIComponent(name)}`, storage);
+}
+
+export function materialFileUrl(materialId, { storage = localStorage } = {}) {
+  return withToken(`${API_ORIGIN}/api/classroom/materials/${materialId}/file`, storage);
+}
+
 // Auto-attach token
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem("nova_token");

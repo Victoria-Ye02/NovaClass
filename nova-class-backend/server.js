@@ -17,7 +17,7 @@ app.use(cors({
 // a dozen or so pages, and every request just started failing outright
 // with a 413 (surfaced to the student as a generic "Something went wrong").
 app.use(express.json({ limit: "5mb" }));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", require("./routes/victoria/uploads.routes")(path.join(__dirname, "uploads")));
 
 // --- Victoria's routes ---
 app.use("/api/auth",       require("./routes/victoria/auth.routes"));
