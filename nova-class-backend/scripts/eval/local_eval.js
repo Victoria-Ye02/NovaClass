@@ -21,6 +21,31 @@ const MAX_TOKENS_RANGE = [400, 500];
 
 const sum = values => values.filter(Number.isFinite).reduce((a, b) => a + b, 0);
 
+/** Estimated USD from token counts and configs.json pricePer1M; null when the price is not filled in. */
+function costOf(config, { prompt, completion }) {
+  const p = config.pricePer1M || {};
+  if (!Number.isFinite(p.input) || !Number.isFinite(p.output)) return null;
+  if (!Number.isFinite(prompt) || !Number.isFinite(completion)) return null;
+  return Math.round(((prompt * p.input + completion * p.output) / 1e6) * 1e6) / 1e6;
+}
+
+/**
+ * The configs to run. Default: the local config only. A cloud config (provider other than "local") runs only when the
+ * caller passes cloud: true, and only with live mode, so no cloud call can happen by accident.
+ */
+function selectConfigs(allConfigs, ids, { cloud = false, mode } = {}) {
+  const wanted = ids && ids.length ? ids : [LOCAL_ID];
+  return wanted.map(id => {
+    const config = allConfigs.find(c => c.id === id);
+    if (!config) throw new Error(`Unknown config "${id}". Known: ${allConfigs.map(c => c.id).join(", ")}`);
+    if (config.provider !== "local") {
+      if (!cloud) throw new Error(`Config "${id}" is a cloud config; add --cloud to run it`);
+      if (mode !== "live") throw new Error(`Cloud config "${id}" needs --live`);
+    }
+    return config;
+  });
+}
+
 /** Only the configuration whose provider is "local" may run here. */
 function localConfigOrThrow(configs) {
   const config = configs.find(c => c.id === LOCAL_ID);
@@ -34,7 +59,7 @@ function localConfigOrThrow(configs) {
  * Returns { meta, summary, results } where every result has llmMs, flowMs, tokens, pass and checks.
  */
 async function runLocalEval({ cases, config, mode, runs = 1, maxTokens = 450, providerFor, availabilityFor,
-  now = () => performance.now(), onProgress = () => {} }) {
+  now = () => performance.now(), onProgress = () => {}, delayMs = 0 }) {
   const startedAt = new Date().toISOString();
   const avail = availabilityFor ? await availabilityFor(config)
     : mode === "mock" ? { ok: true } : await availability(config);
@@ -44,6 +69,8 @@ async function runLocalEval({ cases, config, mode, runs = 1, maxTokens = 450, pr
   const results = [];
   for (const c of cases) {
     for (let run = 1; run <= runs; run++) {
+      // Free-tier pause between requests (not before the first one), so the run does not trip rate limits.
+      if (delayMs > 0 && results.length > 0) await new Promise(r => setTimeout(r, delayMs));
       const flowStart = now();
       let text = "", usage = { prompt: null, completion: null, total: null }, error = null;
       const llmStart = now();
@@ -91,9 +118,10 @@ async function runLocalEval({ cases, config, mode, runs = 1, maxTokens = 450, pr
       missing: results.filter(r => r.tokens.total === null).length,
     },
     errors: results.filter(r => r.error).length,
+    costUsd: costOf(config, { prompt: sum(results.map(r => r.tokens.prompt)), completion: sum(results.map(r => r.tokens.completion)) }),
   };
   return {
-    meta: { mode, status: "ran", model: config.model, baseURL: config.baseURL, runs, maxTokens, cases: cases.length,
+    meta: { mode, status: "ran", configId: config.id, model: config.model, baseURL: config.baseURL, runs, maxTokens, cases: cases.length,
       startedAt, finishedAt: new Date().toISOString(), node: process.version },
     summary, results,
   };
@@ -108,7 +136,7 @@ function renderMarkdown(report) {
     lines.push(`**Not run:** ${meta.reason}`, "", "No requests were sent. Start the local server, then run again.", "");
     return lines.join("\n");
   }
-  lines.push(`Model: **${meta.model}** at \`${meta.baseURL}\` · mode: **${meta.mode}** · max tokens: ${meta.maxTokens} · runs per case: ${meta.runs} · Node ${meta.node}`, "");
+  lines.push(`Config: **${meta.configId}** · model: **${meta.model}**${meta.baseURL ? ` at \`${meta.baseURL}\`` : ""} · mode: **${meta.mode}** · max tokens: ${meta.maxTokens} · runs per case: ${meta.runs} · Node ${meta.node}`, "");
   const s = summary;
   lines.push("## Summary", "", mdTable(["metric", "value"], [
     ["total requests", s.requests],
@@ -121,6 +149,7 @@ function renderMarkdown(report) {
     ["LLM call ms: avg / p50 / p95 / max", `${s.llmMs.avg} / ${s.llmMs.p50} / ${s.llmMs.p95} / ${s.llmMs.max}`],
     ["full flow ms: avg / p50 / p95 / max", `${s.flowMs.avg} / ${s.flowMs.p50} / ${s.flowMs.p95} / ${s.flowMs.max}`],
     ["errors (call failed)", s.errors],
+    ["estimated cost (USD)", s.costUsd === null ? "n/a (no price in configs.json)" : s.costUsd],
   ]), "");
   lines.push("## By category", "", mdTable(["category", "passed", "total"],
     Object.entries(s.byCategory).map(([k, v]) => [k, v.passed, v.total])), "");
@@ -140,13 +169,16 @@ function renderMarkdown(report) {
 }
 
 function parseArgs(argv) {
-  const args = { mode: null, runs: 1, maxTokens: null, out: REPORT_DIR, help: false };
+  const args = { mode: null, runs: 1, maxTokens: null, out: REPORT_DIR, help: false, configs: null, cloud: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], next = () => argv[++i];
     if (a === "--mock") args.mode = "mock";
     else if (a === "--live") args.mode = "live";
+    else if (a === "--cloud") args.cloud = true;
+    else if (a === "--configs") args.configs = next().split(",").map(s => s.trim()).filter(Boolean);
     else if (a === "--runs") args.runs = Math.max(1, Math.min(10, Number(next()) || 1));
     else if (a === "--max-tokens") args.maxTokens = Number(next());
+    else if (a === "--delay-ms") args.delayMs = Math.max(0, Math.min(10000, Number(next()) || 0));
     else if (a === "--out") args.out = path.resolve(next());
     else if (a === "--help" || a === "-h") args.help = true;
     else throw new Error(`Unknown option: ${a}`);
@@ -164,23 +196,29 @@ const USAGE = `Usage: node scripts/eval/local_eval.js (--mock | --live) [--runs 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help || !args.mode) { console.log(USAGE); process.exit(args.help ? 0 : 2); }
+  // Keys are read from the backend .env only in live mode; the values are never printed or written to a report.
+  if (args.mode === "live") require("dotenv").config({ path: path.join(__dirname, "../../.env"), quiet: true });
   const caseFile = require(CASES_FILE);
-  const config = resolveConfig(localConfigOrThrow(require(CONFIGS_FILE).configs));
+  const configs = selectConfigs(require(CONFIGS_FILE).configs.map(c => resolveConfig(c)), args.configs, { cloud: args.cloud, mode: args.mode });
   const maxTokens = args.maxTokens ?? caseFile.maxTokens;
-  console.log(`${args.mode.toUpperCase()} local run: ${caseFile.cases.length} cases × ${args.runs} run(s), model ${config.model}, max tokens ${maxTokens}`);
-  const report = await runLocalEval({ cases: caseFile.cases, config, mode: args.mode, runs: args.runs, maxTokens,
-    onProgress: line => console.log("  " + line) });
-  const { jsonPath, mdPath } = writeReport({ dir: args.out, name: `local-eval-${args.mode}-${stamp()}`, json: report, markdown: renderMarkdown(report) });
-  if (report.meta.status !== "ran") {
-    console.log(`not run: ${report.meta.reason}`);
-  } else {
-    const s = report.summary;
-    console.log(`${s.passed}/${s.requests} passed · tokens ${s.tokens.total} · LLM p95 ${s.llmMs.p95} ms · flow p95 ${s.flowMs.p95} ms`);
+  let failed = false;
+  for (const config of configs) {
+    console.log(`${args.mode.toUpperCase()} run: ${config.id} (${config.model}), ${caseFile.cases.length} cases × ${args.runs} run(s), max tokens ${maxTokens}`);
+    const report = await runLocalEval({ cases: caseFile.cases, config, mode: args.mode, runs: args.runs, maxTokens,
+      delayMs: args.delayMs, onProgress: line => console.log("  " + line) });
+    const { jsonPath, mdPath } = writeReport({ dir: args.out, name: `${config.id}-eval-${args.mode}-${stamp()}`, json: report, markdown: renderMarkdown(report) });
+    if (report.meta.status !== "ran") {
+      failed = true;
+      console.log(`not run: ${report.meta.reason}`);
+    } else {
+      const s = report.summary;
+      console.log(`${s.passed}/${s.requests} passed · tokens ${s.tokens.total} · LLM p95 ${s.llmMs.p95} ms · flow p95 ${s.flowMs.p95} ms · cost ${s.costUsd === null ? "n/a" : "$" + s.costUsd}`);
+    }
+    console.log(`report: ${path.relative(process.cwd(), jsonPath)}\n        ${path.relative(process.cwd(), mdPath)}`);
   }
-  console.log(`report: ${path.relative(process.cwd(), jsonPath)}\n        ${path.relative(process.cwd(), mdPath)}`);
-  if (report.meta.status !== "ran") process.exit(1);
+  if (failed) process.exit(1);
 }
 
 if (require.main === module) main().catch(err => { console.error(err.message); process.exit(1); });
 
-module.exports = { runLocalEval, renderMarkdown, parseArgs, localConfigOrThrow };
+module.exports = { runLocalEval, renderMarkdown, parseArgs, localConfigOrThrow, selectConfigs, costOf };

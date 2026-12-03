@@ -8,7 +8,7 @@
       "model": "gpt-4o-mini",
       "tier": "fast",
       "requires": ["OPENAI_API_KEY"],
-      "pricePer1M": { "input": null, "output": null }
+      "pricePer1M": { "input": 0.15, "output": 0.60, "source": "third-party listings (web search, Dec 2026); verify on OpenAI pricing page" }
     },
     {
       "id": "cloud-strong",
@@ -17,7 +17,7 @@
       "model": "gpt-4o",
       "tier": "reasoning",
       "requires": ["OPENAI_API_KEY"],
-      "pricePer1M": { "input": null, "output": null }
+      "pricePer1M": { "input": 2.50, "output": 10.00, "source": "third-party aggregator only; NOT confirmed on OpenAI pricing page" }
     },
     {
       "id": "cloud-claude",
@@ -26,7 +26,29 @@
       "model": "env:ANTHROPIC_MODEL|claude-sonnet-5-5",
       "tier": "reasoning",
       "requires": ["ANTHROPIC_API_KEY"],
-      "pricePer1M": { "input": null, "output": null }
+      "pricePer1M": { "input": 2.00, "output": 10.00, "source": "third-party listings only (web search, Dec 2026); NOT confirmed on Anthropic pricing page" }
+    },
+    {
+      "id": "cloud-groq",
+      "label": "Cloud · Groq free tier (allam-2-7b, fast)",
+      "provider": "openai-compatible",
+      "model": "allam-2-7b",
+      "baseURL": "https://api.groq.com/openai/v1",
+      "keyEnv": "GROQ_API_KEY",
+      "tier": "fast",
+      "requires": ["GROQ_API_KEY"],
+      "pricePer1M": { "input": 0, "output": 0, "source": "free tier: $0 (no paid usage)" }
+    },
+    {
+      "id": "cloud-gemini",
+      "label": "Cloud · Gemini free tier (gemini-3.5-flash-lite)",
+      "provider": "openai-compatible",
+      "model": "gemini-3.5-flash-lite",
+      "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "keyEnv": "GEMINI_API_KEY",
+      "tier": "fast",
+      "requires": ["GEMINI_API_KEY"],
+      "pricePer1M": { "input": 0, "output": 0, "source": "free tier: $0 (no paid usage)" }
     },
     {
       "id": "local",

@@ -92,3 +92,30 @@ test("a call that throws is counted as a failed request with its error, and the 
   assert.equal(report.summary.passed, 0);
   assert.match(report.results[0].checks[0].detail, /ECONNREFUSED/);
 });
+
+test("cloud configs need --cloud and --live; local stays the default", () => {
+  const { selectConfigs, costOf } = require("../scripts/eval/local_eval");
+  assert.deepEqual(selectConfigs(configs, null).map(c => c.id), ["local"]);
+  assert.throws(() => selectConfigs(configs, ["cloud-groq"], { cloud: false, mode: "live" }), /add --cloud/);
+  assert.throws(() => selectConfigs(configs, ["cloud-groq"], { cloud: true, mode: "mock" }), /needs --live/);
+  assert.deepEqual(selectConfigs(configs, ["cloud-groq", "cloud-gemini"], { cloud: true, mode: "live" }).map(c => c.id), ["cloud-groq", "cloud-gemini"]);
+  assert.throws(() => selectConfigs(configs, ["no-such"], { cloud: true, mode: "live" }), /Unknown config/);
+});
+
+test("Groq and Gemini are OpenAI-compatible configs whose keys come from their own variables", () => {
+  for (const id of ["cloud-groq", "cloud-gemini"]) {
+    const c = configs.find(x => x.id === id);
+    assert.equal(c.provider, "openai-compatible");
+    assert.ok(c.baseURL.startsWith("https://"));
+    assert.deepEqual(c.requires, [c.keyEnv]);
+    assert.equal(c.pricePer1M.input, 0);
+  }
+});
+
+test("cost is $0 on free tiers and null when a price is not filled in", () => {
+  const { costOf } = require("../scripts/eval/local_eval");
+  const groq = configs.find(c => c.id === "cloud-groq");
+  assert.equal(costOf(groq, { prompt: 1000, completion: 1000 }), 0);
+  assert.equal(costOf({ pricePer1M: { input: null, output: null } }, { prompt: 1, completion: 1 }), null);
+  assert.equal(costOf({ pricePer1M: { input: 2, output: 10 } }, { prompt: 1000000, completion: 1000000 }), 12);
+});

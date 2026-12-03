@@ -29,9 +29,9 @@ test("configs: env references resolve, the four configs are cloud fast/strong, C
   assert.equal(fromEnv("env:LOCAL_LLM_MODEL|qwen2.5:7b", {}), "qwen2.5:7b");
   assert.equal(fromEnv("env:LOCAL_LLM_MODEL|qwen2.5:7b", { LOCAL_LLM_MODEL: "llama3.1:8b" }), "llama3.1:8b");
   assert.equal(fromEnv("gpt-4o", {}), "gpt-4o");
-  assert.deepEqual(configs.map(c => c.id), ["cloud-fast", "cloud-strong", "cloud-claude", "local"]);
+  assert.deepEqual(configs.map(c => c.id), ["cloud-fast", "cloud-strong", "cloud-claude", "cloud-groq", "cloud-gemini", "local"]);
   assert.deepEqual([...new Set(configs.map(c => c.tier))].sort(), ["fast", "reasoning"]);
-  assert.equal(resolveConfig(configs[3], {}).baseURL, "http://127.0.0.1:11434/v1");
+  assert.equal(resolveConfig(configs[5], {}).baseURL, "http://127.0.0.1:11434/v1");
 });
 
 test("availability: a missing key or an absent local server means skipped, with the reason", async () => {

@@ -86,6 +86,18 @@ function makeProvider(config, { mode, sleep = ms => new Promise(r => setTimeout(
       return { text: textOf(r), usage: normalizeUsage(r.usage) };
     };
   }
+  if (config.provider === "openai-compatible") {
+    // Any OpenAI-style endpoint (Groq, Gemini's OpenAI-compatible endpoint). The key is read from the variable named in
+    // config.keyEnv, and is never printed or written to a report.
+    const OpenAI = require("openai");
+    const key = process.env[config.keyEnv];
+    if (!key) throw new Error(`${config.keyEnv} is not set`);
+    const client = new OpenAI({ apiKey: key, baseURL: config.baseURL });
+    return async ({ system, user, maxTokens }) => {
+      const r = await client.chat.completions.create({ model: config.model, messages: messages(system, user), max_tokens: maxTokens, temperature: 0 });
+      return { text: textOf(r), usage: normalizeUsage(r.usage) };
+    };
+  }
   throw new Error(`Unknown provider: ${config.provider}`);
 }
 
