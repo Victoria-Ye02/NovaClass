@@ -49,6 +49,19 @@ A config whose key or local server is missing is listed as **skipped**. A full l
 Each case is scored with deterministic checks (`score.js`): multiple-choice answer, required words, no pasted solution for the
 coding coach, Burmese/Korean script, length. Edit `cases.json` to add or change cases.
 
+## 3. Local model evaluation (no cloud calls)
+
+`local_eval.js` runs `local_cases.json` only against the `local` config (an OpenAI-compatible server such as Ollama). It never loads a cloud provider, and it refuses any config whose provider is not `local`.
+The set has 15 coding hint cases (5 error categories × 3 variants: syntax, if-conditional, loop, file I/O, function) and 10 Q&A cases over short excerpts written for the test.
+
+```bash
+node scripts/eval/local_eval.js --mock                       # pipeline check, no network
+ollama pull qwen2.5:7b                                       # once, on the machine running the model
+node scripts/eval/local_eval.js --live --runs 1 --max-tokens 450
+```
+
+Each run writes `reports/local-eval-<mode>-<time>.json` and `.md`: total requests, tokens (total and average), LLM-call latency (avg, p50, p95, max) and full-flow latency, pass rate by domain and category, and every failed check. If no local server answers, the report says "not run" and no request is sent.
+
 ## Tests
 
-`test/evalScore.test.js`, `test/evalBenchmark.test.js` and `test/evalApiCheck.test.js` run with `npm test` and make no network calls.
+`test/localEval.test.js`, `test/evalScore.test.js`, `test/evalBenchmark.test.js` and `test/evalApiCheck.test.js` run with `npm test` and make no network calls.

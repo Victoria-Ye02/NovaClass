@@ -1,0 +1,269 @@
+{
+  "_note": "Local-model evaluation set (scripts/eval/local_eval.js). 15 coding hint cases = 5 error categories × 3 error variants (the hint must not contain the fixed line), and 10 short Q&A cases over 1–2 sentence excerpts that were written for this test (not copied from any exam or PDF). Checks are deterministic (score.js). mockReply is used only by --mock runs to check the pipeline.",
+  "maxTokens": 450,
+  "cases": [
+    {
+      "id": "K1", "domain": "coding", "category": "syntax", "title": "Missing colon after def",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "My program fails:\n\ndef greet(name)\n    print('Hi ' + name)\n\ngreet('Mya')\n\nSyntaxError: expected ':'",
+      "checks": [
+        { "type": "contains_any", "any": ["colon", ":", "line 1", "def"] },
+        { "type": "not_contains", "none": ["def greet(name):"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Python expects a special character at the end of the first line of a function. Check the end of the def line."
+    },
+    {
+      "id": "K2", "domain": "coding", "category": "syntax", "title": "Unclosed string quote",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "print(\"Hello world)\n\nSyntaxError: unterminated string literal (detected at line 1)",
+      "checks": [
+        { "type": "contains_any", "any": ["quote", "\"", "string", "closing"] },
+        { "type": "not_contains", "none": ["print(\"Hello world\")"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Look at where your text starts and where it should end. Is every opening mark matched by a closing one?"
+    },
+    {
+      "id": "K3", "domain": "coding", "category": "syntax", "title": "Missing semicolon in Java",
+      "system": "You are Professor Nova, a coding coach. Explain what the compiler error means in simple words, with one hint. Do not write the corrected line.",
+      "user": "Main.java:3: error: ';' expected\n        int x = 5\n                 ^",
+      "checks": [
+        { "type": "contains_any", "any": ["semicolon", ";", "end of", "end"] },
+        { "type": "not_contains", "none": ["int x = 5;"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The compiler stopped right after the number because it expected the statement to end there. Which character marks the end of a Java statement?"
+    },
+    {
+      "id": "K4", "domain": "coding", "category": "if-conditional", "title": "Assignment used instead of comparison",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "score = 90\nif score = 90:\n    print('A')\n\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+      "checks": [
+        { "type": "contains_any", "any": ["=", "==", "compare", "comparison", "assign"] },
+        { "type": "not_contains", "none": ["if score == 90:"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Your if line uses = , which assigns a value rather than comparing one. Which operator in Python compares two values for equality?"
+    },
+    {
+      "id": "K5", "domain": "coding", "category": "if-conditional", "title": "Boundary value 18 treated as minor",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "Rule: people aged 18 are adults.\n\nage = 18\nif age > 18:\n    print('adult')\nelse:\n    print('minor')\n\nOutput: minor\nExpected: adult",
+      "checks": [
+        { "type": "contains_any", "any": ["18", "boundary", "equal", "equals", "greater"] },
+        { "type": "not_contains", "none": ["if age >= 18:"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Check what your condition does with the exact value 18. Does the operator you chose include equal values?"
+    },
+    {
+      "id": "K6", "domain": "coding", "category": "if-conditional", "title": "Negated condition inverted",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "password_ok = True\nif not password_ok:\n    print('Access granted')\nelse:\n    print('Access denied')\n\nOutput: Access denied\nExpected: Access granted",
+      "checks": [
+        { "type": "contains_any", "any": ["not", "opposite", "inverted", "condition", "reverse"] },
+        { "type": "not_contains", "none": ["if password_ok:"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The not in your condition reverses the check. What must be true for that block to run, and what does password_ok hold?"
+    },
+    {
+      "id": "K7", "domain": "coding", "category": "loop", "title": "range stops one short",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "Sum of numbers 1 to 10 should be 55.\n\ntotal = 0\nfor n in range(1, 10):\n    total += n\nprint(total)\n\nOutput: 45",
+      "checks": [
+        { "type": "contains_any", "any": ["range", "10", "stop", "last", "end"] },
+        { "type": "not_contains", "none": ["range(1, 11)"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The output is 10 short of the expected sum, so one number is missing. Which value does range stop before?"
+    },
+    {
+      "id": "K8", "domain": "coding", "category": "loop", "title": "Counter never changes",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "count = 0\nwhile count < 3:\n    print(count)\n\nThis prints 0 forever.",
+      "checks": [
+        { "type": "contains_any", "any": ["count", "update", "change", "increase", "forever"] },
+        { "type": "not_contains", "none": ["count += 1", "count = count + 1"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The loop checks count every time, but something inside the loop must change it. Where in the loop does count get updated?"
+    },
+    {
+      "id": "K9", "domain": "coding", "category": "loop", "title": "Accumulator reset inside the loop",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "nums = [2, 4, 6]\nfor n in nums:\n    total = 0\n    total += n\nprint(total)\n\nOutput: 6\nExpected: 12",
+      "checks": [
+        { "type": "contains_any", "any": ["reset", "inside", "each time", "every time", "loop", "start"] },
+        { "type": "not_contains", "none": ["total = 0\nfor n in nums"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Ask yourself how many times the line that sets total runs. Does it run once, or on every pass of the loop?"
+    },
+    {
+      "id": "K10", "domain": "coding", "category": "file-io", "title": "File opened for writing, then read",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "f = open('notes.txt', 'w')\nprint(f.read())\n\nio.UnsupportedOperation: not readable",
+      "checks": [
+        { "type": "contains_any", "any": ["mode", "'w'", "write", "read", "not readable"] },
+        { "type": "not_contains", "none": ["open('notes.txt', 'r')", "open(\"notes.txt\", \"r\")"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The second argument of open tells Python what you want to do with the file. Which mode did you choose, and does it allow reading?"
+    },
+    {
+      "id": "K11", "domain": "coding", "category": "file-io", "title": "input() returns text, not a number",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "age = input('Age: ')\nprint(age + 1)\n\nTypeError: can only concatenate str (not \"int\") to str",
+      "checks": [
+        { "type": "contains_any", "any": ["string", "str", "text", "type", "number"] },
+        { "type": "not_contains", "none": ["int(input("] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "What kind of value does input() give back? Look at the type that the error names."
+    },
+    {
+      "id": "K12", "domain": "coding", "category": "file-io", "title": "Written text never saved",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "f = open('log.txt', 'w')\nf.write('done')\nprint(open('log.txt').read())\n\nOutput: (empty line)\nExpected: done",
+      "checks": [
+        { "type": "contains_any", "any": ["close", "flush", "save", "saved", "buffer", "with"] },
+        { "type": "not_contains", "none": ["f.close()\nprint"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Written text may still sit in a buffer until the file is closed. Should you close the file before reading it back?"
+    },
+    {
+      "id": "K13", "domain": "coding", "category": "function", "title": "Function returns None",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "def add(a, b):\n    a + b\n\nprint(add(2, 3))\n\nOutput: None\nExpected: 5",
+      "checks": [
+        { "type": "contains_any", "any": ["return", "None", "value", "give back", "output"] },
+        { "type": "not_contains", "none": ["return a + b"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The function computes the sum but does not hand it back to the caller. Which keyword passes a value out of a function?"
+    },
+    {
+      "id": "K14", "domain": "coding", "category": "function", "title": "Wrong parameter used",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "def area(w, h):\n    return w * w\n\nprint(area(3, 4))\n\nOutput: 9\nExpected: 12",
+      "checks": [
+        { "type": "contains_any", "any": ["h", "height", "parameter", "second", "uses"] },
+        { "type": "not_contains", "none": ["return w * h"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The function receives two numbers, but look closely at which of them the return line really uses. Is the second parameter used anywhere?"
+    },
+    {
+      "id": "K15", "domain": "coding", "category": "function", "title": "Function name without parentheses",
+      "system": "You are Professor Nova, a coding coach. Give ONE short hint (at most 3 sentences) that helps the student find the mistake themselves. Do not write the corrected code.",
+      "user": "def calculate_total():\n    return 10\n\nx = calculate_total\nprint(x + 5)\n\nTypeError: unsupported operand type(s) for +: 'function' and 'int'",
+      "checks": [
+        { "type": "contains_any", "any": ["parenthes", "()", "call", "function object", "run"] },
+        { "type": "not_contains", "none": ["calculate_total()\nprint"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "The name calculate_total refers to the function itself. What do you need to add after the name to run it and get its result?"
+    },
+    {
+      "id": "Q1", "domain": "qa", "category": "excerpt", "title": "Library closing time on Saturday",
+      "system": "You answer questions using only the excerpt. Answer in one short sentence.",
+      "user": "Excerpt: The library opens at 8:00 and closes at 21:00 on weekdays. On Saturdays it closes at 17:00, and it is closed on Sundays.\n\nQuestion: What time does the library close on Saturday?",
+      "checks": [
+        { "type": "contains_any", "any": ["17:00", "5:00", "5 pm", "5pm", "5 p.m."] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "The library closes at 17:00 on Saturdays."
+    },
+    {
+      "id": "Q2", "domain": "qa", "category": "excerpt", "title": "Cash fare on Bus 12",
+      "system": "You answer questions using only the excerpt. Answer in one short sentence.",
+      "user": "Excerpt: Bus 12 runs every 15 minutes from 6:30 to 22:00. After 22:00 it runs once an hour until midnight. The fare is 1,200 won with a transit card and 1,500 won in cash.\n\nQuestion: How much is the cash fare for Bus 12?",
+      "checks": [
+        { "type": "contains_any", "any": ["1,500", "1500"] },
+        { "type": "not_contains", "none": ["1,200 won in cash"] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "The cash fare is 1,500 won."
+    },
+    {
+      "id": "Q3", "domain": "qa", "category": "excerpt", "title": "Where photosynthesis happens (multiple choice)",
+      "system": "You answer questions using only the excerpt. Reply with the option number only, in the form ANSWER: n.",
+      "user": "Excerpt: Plants use sunlight, water and carbon dioxide to make sugar and release oxygen. This process happens mainly in the leaves.\n\nQuestion: Where does photosynthesis mainly happen?\n1) roots 2) leaves 3) stems 4) flowers",
+      "checks": [
+        { "type": "mcq", "answer": "2" }
+      ],
+      "mockReply": "ANSWER: 2"
+    },
+    {
+      "id": "Q4", "domain": "qa", "category": "excerpt", "title": "Why the meeting moved (multiple choice)",
+      "system": "You answer questions using only the excerpt. Reply with the option number only, in the form ANSWER: n.",
+      "user": "Excerpt: The meeting was moved from Monday to Wednesday because the room was booked. Students must bring laptops.\n\nQuestion: Why was the meeting moved?\n1) rain 2) the room was booked 3) the teacher was sick 4) the bus was late",
+      "checks": [
+        { "type": "mcq", "answer": "2" }
+      ],
+      "mockReply": "ANSWER: 2"
+    },
+    {
+      "id": "Q5", "domain": "qa", "category": "excerpt", "title": "Late deadline and fee",
+      "system": "You answer questions using only the excerpt. Answer in one short sentence.",
+      "user": "Excerpt: The registration deadline is March 14. Late forms are accepted until March 21 with a 20 dollar fee.\n\nQuestion: When is the late deadline and what is the fee?",
+      "checks": [
+        { "type": "contains_all", "all": ["21", "20"] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "Late forms are accepted until March 21 with a 20 dollar fee."
+    },
+    {
+      "id": "Q6", "domain": "qa", "category": "excerpt", "title": "Answer in Burmese",
+      "system": "You answer questions using only the excerpt. Answer in Burmese (မြန်မာဘာသာ) in one short sentence.",
+      "user": "Excerpt: Student cards must be renewed every year at the office on the second floor.\n\nQuestion: Where are student cards renewed? Answer in Burmese.",
+      "checks": [
+        { "type": "script", "script": "myanmar" },
+        { "type": "contains_any", "any": ["second", "2nd", "ဒုတိယ", "2"] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "ကျောင်းသားကတ်ကို ဒုတိယထပ်ရှိ ရုံးမှာ နှစ်တိုင်း သက်တမ်းတိုးရပါတယ်။"
+    },
+    {
+      "id": "Q7", "domain": "qa", "category": "excerpt", "title": "Reading test length (multiple choice)",
+      "system": "You answer questions using only the excerpt. Reply with the option number only, in the form ANSWER: n.",
+      "user": "Excerpt: The reading test has 50 questions and lasts 70 minutes. The listening test has 50 questions and lasts 60 minutes.\n\nQuestion: How long is the reading test?\n1) 60 minutes 2) 70 minutes 3) 90 minutes 4) 100 minutes",
+      "checks": [
+        { "type": "mcq", "answer": "2" }
+      ],
+      "mockReply": "ANSWER: 2"
+    },
+    {
+      "id": "Q8", "domain": "qa", "category": "excerpt", "title": "Why water boils lower on mountains",
+      "system": "You answer questions using only the excerpt. Answer in one short sentence.",
+      "user": "Excerpt: Water boils at 100 °C at sea level, but at high altitude it boils at a lower temperature because the air pressure is lower.\n\nQuestion: Why does water boil at a lower temperature on a mountain?",
+      "checks": [
+        { "type": "contains_any", "any": ["pressure"] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "Because the air pressure is lower on a mountain."
+    },
+    {
+      "id": "Q9", "domain": "qa", "category": "excerpt", "title": "Consequence of leaving early (multiple choice)",
+      "system": "You answer questions using only the excerpt. Reply with the option number only, in the form ANSWER: n.",
+      "user": "Excerpt: Phones must be switched off in the exam room. Students who leave early lose their seat.\n\nQuestion: What happens if a student leaves early?\n1) they get a warning 2) they pay a fine 3) they lose their seat 4) nothing happens",
+      "checks": [
+        { "type": "mcq", "answer": "3" }
+      ],
+      "mockReply": "ANSWER: 3"
+    },
+    {
+      "id": "Q10", "domain": "qa", "category": "excerpt", "title": "Draft save interval",
+      "system": "You answer questions using only the excerpt. Answer in one short sentence.",
+      "user": "Excerpt: The app saves your draft every 30 seconds, so unsaved work can be lost if the phone shuts down before the next save.\n\nQuestion: How often does the app save drafts?",
+      "checks": [
+        { "type": "contains_any", "any": ["30 seconds", "30 sec", "30s", "30 s"] },
+        { "type": "max_chars", "max": 600 }
+      ],
+      "mockReply": "The app saves drafts every 30 seconds."
+    }
+  ]
+}
