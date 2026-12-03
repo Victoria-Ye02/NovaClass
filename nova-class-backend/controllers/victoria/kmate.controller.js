@@ -662,6 +662,10 @@ function stepLeaksAnswer(step, homework) {
   return fragments.some(fragment => (fragment.match(/[A-Za-z_][A-Za-z0-9_]{3,}/g) || []).some(w => words.has(w.toLowerCase())));
 }
 
+// Sent with a question once the student's code has been checked as correct: no more hints toward
+// the answer, even when the student asks for one.
+const SOLVED_NOTE = "\n\nIMPORTANT: the student's code was already checked and SOLVES this homework. Do not give hints, steps or code toward the solution. If they ask for a hint or the next step, tell them warmly that the problem is already solved; you may explain their own code, suggest a small improvement (naming, readability, edge cases) or invite them to try a new problem.";
+
 // POST /api/kmate/code-coach { homework, code, action }
 exports.codeCoach = async (req, res) => {
   const homework = (req.body.homework || "").trim();
@@ -707,7 +711,7 @@ exports.codeCoach = async (req, res) => {
         temperature: 0.3,
         messages: [
           { role: "system", content: CODE_ASK_PROMPT.replaceAll("{{LANGUAGE}}", languageName) },
-          { role: "user", content: `Coding homework:\n${homework.slice(0, 5000) || "(not provided)"}\n\nStudent's current code:\n\`\`\`\n${code.slice(0, 4000) || "(not written yet)"}\n\`\`\`${earlier ? `\n\nEarlier in this chat:\n${earlier}` : ""}\n\nStudent's question: ${question}` },
+          { role: "user", content: `Coding homework:\n${homework.slice(0, 5000) || "(not provided)"}\n\nStudent's current code:\n\`\`\`\n${code.slice(0, 4000) || "(not written yet)"}\n\`\`\`${earlier ? `\n\nEarlier in this chat:\n${earlier}` : ""}${req.body.solved === true ? SOLVED_NOTE : ""}\n\nStudent's question: ${question}` },
         ],
       }, req.body.language);
       const ask = parseAskJson(completion.choices[0].message.content);
@@ -895,6 +899,7 @@ exports.history = async (req, res) => {
 
 // ---- K-Mate TOPIK practice quiz --------------------------------------------------------------
 const quizStore = require("../../services/topik/quizStore");
+const pastExams = require("../../services/topik/pastExams");
 const { typeByKey, difficultyByKey, publicOptions } = require("../../services/topik/questionTypes");
 const { domainByKey, rangeByKey, rangesForQuestionSpan, rangeForQuestionNumber } = require("../../services/topik/questionRanges");
 const { patternFor } = require("../../services/topik/rangePatterns");
@@ -905,7 +910,7 @@ const EXPLAIN_LANGUAGE = { my: "Burmese (Myanmar)", ko: "Korean", vi: "Vietnames
 // Asks the model for multiple-choice questions. `focus` is a list of weak points (e.g. "-(으)ㄴ 지 + time");
 // when given, every question must test one of them, in a new sentence (not a copy of an earlier question).
 // One request to the model for a few questions. (makeQuizQuestions below cuts a big set into several of these.)
-async function makeQuizBatch({ topic, count, language, focus = [], type, difficulty, domain, range, startQuestion, endQuestion }) {
+async function makeQuizBatch({ topic, count, language, focus = [], type, difficulty, domain, range, startQuestion, endQuestion, pastExamples = false }) {
   const questionCount = Math.min(Math.max(parseInt(count, 10) || 5, 1), 50);
   const questionType = typeByKey(type);
   const examDomain = domainByKey(domain);
@@ -929,11 +934,18 @@ async function makeQuizBatch({ topic, count, language, focus = [], type, difficu
   const typeRule = questionType
     ? `\nEvery question is a TOPIK II "${questionType.label}" (${questionType.ko}) question, written like the real exam: ${questionType.format}${questionType.styleRules ? `\n${questionType.styleRules}` : ""}${questionType.levelNotes?.[level?.key] ? `\n${questionType.levelNotes[level.key]}` : ""}`
     : "";
-  const levelRule = level ? `\nDifficulty: ${level.label} — ${level.level}` : "";
+  const levelRule = level ? `\nDifficulty: ${level.label} — ${level.level}${level.explain ? `\nExplanations: ${level.explain}` : ""}` : "";
   const focusRule = focus.length
     ? `\nThe student keeps getting these points wrong, so EVERY question must test one of them (spread them out), in a NEW sentence and with different wrong options than before:\n${focus.map(f => `- ${f}`).join("\n")}\nKeep the difficulty the same or slightly easier, and make the explanation say exactly what to look for. In "weakness" copy the listed point EXACTLY as written above (same words, same language) so progress on it can be tracked.`
     : "";
-  const prompt = `You are the "Smart Drill" engine of a TOPIK preparation platform. Generate ${questionCount} brand-new, customized multiple-choice practice questions about: ${topic}, following the official TOPIK exam patterns.${typeRule}${domainRule}${levelRule}${focusRule}
+  // Smart Drill: real past questions of these numbers as examples of the format (services/topik/pastExams.js)
+  const exampleNumbers = examDomain && Number.isInteger(Number(startQuestion)) && Number.isInteger(Number(endQuestion))
+    ? Array.from({ length: Math.min(Number(endQuestion) - Number(startQuestion) + 1, 10) }, (_, i) => Number(startQuestion) + i) : [];
+  const examples = pastExamples && exampleNumbers.length ? pastExams.examplesText(examDomain.key, exampleNumbers) : "";
+  const exampleRule = examples
+    ? `\nReal TOPIK II past questions of these numbers, ONLY as examples of the format. Match their instruction line, text type, passage length, option style and difficulty, but write a completely new situation, new sentences and new options (never reuse their wording or topic):\n${examples}`
+    : "";
+  const prompt = `You are the "Smart Drill" engine of a TOPIK preparation platform. Generate ${questionCount} brand-new, customized multiple-choice practice questions about: ${topic}, following the official TOPIK exam patterns.${typeRule}${domainRule}${exampleRule}${levelRule}${focusRule}
 
 Rules:
 1. Do NOT copy past exam questions. Write NEW, original questions that test the same grammar rule, vocabulary or reading pattern.
@@ -1040,6 +1052,9 @@ async function makeQuizQuestions(args) {
   await store;
   return numbers.map(n => byNumber.get(n)).filter(Boolean);
 }
+
+// Smart Drill (drill.controller.js) asks for its questions through the same bank-then-model pipeline.
+exports.makeQuizQuestions = makeQuizQuestions;
 
 // Writes and stores questions for these numbers ahead of time (scripts/warm_question_bank.js); returns how many were stored.
 exports.fillQuestionBank = async ({ domain, difficulty = "", language = "en", numbers }) => {

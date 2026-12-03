@@ -8,6 +8,7 @@ import KMate from "./pages/victoria/KMate";
 import GrammarMeaning from "./pages/victoria/GrammarMeaning";
 import TopikBooster from "./pages/victoria/TopikBooster";
 import SmartDrill from "./pages/victoria/SmartDrill";
+import WritingClinicPage from "./pages/victoria/writing/WritingClinicPage";
 import Classroom from "./pages/victoria/Classroom";
 import ClassDetail from "./pages/victoria/ClassDetail";
 import MaterialPreview from "./pages/victoria/MaterialPreview";
@@ -41,6 +42,7 @@ function AppRoutes() {
         <Route path="/topik-hub/grammar" element={<ProtectedRoute><GrammarMeaning /></ProtectedRoute>} />
         <Route path="/topik-hub/booster" element={<ProtectedRoute><TopikBooster /></ProtectedRoute>} />
         <Route path="/topik-hub/smart-drill" element={<ProtectedRoute><SmartDrill /></ProtectedRoute>} />
+        <Route path="/topik-hub/writing" element={<ProtectedRoute><WritingClinicPage /></ProtectedRoute>} />
         <Route path="/topik-qr" element={<ProtectedRoute><TopikQr /></ProtectedRoute>} />
         <Route path="/classroom" element={<ProtectedRoute><Classroom /></ProtectedRoute>} />
         <Route path="/classroom/:id" element={<ProtectedRoute><ClassDetail /></ProtectedRoute>} />

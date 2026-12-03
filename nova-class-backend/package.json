@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "test": "NODE_ENV=test node --test test/**/*.test.js"
+    "test": "NODE_ENV=test node --test test/**/*.test.js",
+    "study:export": "node scripts/export_study_data.mjs",
+    "api:check": "node scripts/eval/api_check.js",
+    "bench": "node scripts/eval/benchmark.js"
   },
   "keywords": [],
   "author": "",

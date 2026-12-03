@@ -35,10 +35,15 @@ const QUESTION_TYPES = [
     format: "a short text with several concrete facts; the four options are statements about it, and only one matches the text." },
 ];
 
+// `level` sets how hard a question is; `explain` sets how its explanation is written for a learner aiming at that level
+// (Smart Drill's "Level 3~4" is medium, "Level 5~6" is hard).
 const DIFFICULTIES = [
-  { key: "easy", label: "Easy", level: "about TOPIK level 3: common everyday vocabulary and basic grammar; short sentences; wrong options that are clearly different." },
-  { key: "medium", label: "Medium", level: "about TOPIK level 4: everyday and some formal topics, intermediate grammar and connectives; wrong options that look plausible." },
-  { key: "hard", label: "Hard", level: "about TOPIK level 5-6: abstract or formal topics, advanced grammar and idioms, longer sentences; wrong options that differ only in a nuance." },
+  { key: "easy", label: "Easy", level: "about TOPIK level 3: common everyday vocabulary and basic grammar; short sentences; wrong options that are clearly different.",
+    explain: "Explain in short, simple sentences: the clue word in the text, what it means, and why that makes the answer right. Avoid grammar jargon." },
+  { key: "medium", label: "Medium", level: "about TOPIK level 3-4: everyday and some formal topics, intermediate grammar and connectives; wrong options that look plausible.",
+    explain: "Explain for a level 3~4 learner: name the clue or grammar pattern, give its meaning, and say in one line why the closest wrong option does not fit." },
+  { key: "hard", label: "Hard", level: "about TOPIK level 5-6: abstract or formal topics, advanced grammar and idioms, longer sentences; wrong options that differ only in a nuance.",
+    explain: "Explain for a level 5~6 learner: point to the exact nuance (cause vs result, scope, attitude, register) that separates the answer from the closest wrong option, and name any advanced expression used." },
 ];
 
 const typeByKey = key => QUESTION_TYPES.find(t => t.key === key) || null;

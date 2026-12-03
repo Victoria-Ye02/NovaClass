@@ -1,3 +1,4 @@
+const { rangeForQuestionNumber } = require("./questionRanges");
 // MySQL storage for K-Mate TOPIK: the practice quiz (every attempt and answer, with the grammar / vocabulary point
 // it tested), the exam-mode results synced from Thine's exam service (see examSync.js), and ONE weakness profile per
 // student built from both. The tables are created on first use (CREATE TABLE IF NOT EXISTS), so there is no separate
@@ -151,6 +152,25 @@ async function refreshWeaknessProfiles(pool, userId) {
   );
 }
 
+/** Answers per exam number -> per question type (its number range), weakest first. */
+function groupByType(rows) {
+  const types = new Map();
+  for (const r of rows || []) {
+    const range = rangeForQuestionNumber(r.domain, Number(r.question_number));
+    if (!range) continue;
+    const key = `${r.domain}:${range.key}`;
+    const [lo, hi] = String(range.range).split("~").map(Number);
+    const t = types.get(key) || { domain: r.domain, typeKey: range.key, label: `${range.range}번 · ${range.ko}`, start: lo, end: Number.isInteger(hi) ? hi : lo, asked: 0, wrong: 0, lastSeen: null };
+    t.asked += Number(r.asked);
+    t.wrong += Number(r.wrong);
+    if (!t.lastSeen || String(r.last_seen) > String(t.lastSeen)) t.lastSeen = r.last_seen;
+    types.set(key, t);
+  }
+  return [...types.values()].filter(t => t.wrong > 0)
+    .map(t => ({ ...t, accuracy: Math.round(((t.asked - t.wrong) / t.asked) * 100) }))
+    .sort((a, b) => b.wrong - a.wrong || a.accuracy - b.accuracy || String(b.lastSeen).localeCompare(String(a.lastSeen)));
+}
+
 // The points a student gets wrong most, from quiz practice and exams together, with how often they were asked and
 // how well they were answered. `source` says where a point comes from; exam points also carry their skill area.
 async function weaknessSummary(pool, userId, limit = 8) {
@@ -182,8 +202,19 @@ async function weaknessSummary(pool, userId, limit = 8) {
       LIMIT ?`,
     [userId, limit]
   );
+  // the same answers grouped by TOPIK question type (the number range a number belongs to, e.g. 읽기 13~15번 문장 순서 배열):
+  // the weakest types are what Smart Drill offers to practise next, over that type's whole range
+  const [byNumber] = await pool.query(
+    `SELECT domain, question_number, COUNT(*) AS asked, SUM(1 - is_correct) AS wrong, MAX(created_at) AS last_seen
+       FROM topik_quiz_answers
+      WHERE user_id = ? AND question_number IS NOT NULL AND domain IS NOT NULL
+      GROUP BY domain, question_number`,
+    [userId]
+  );
+  const weakTypes = groupByType(byNumber).slice(0, limit);
   return {
     attempts: Number(quiz[0]?.attempts || 0),
+    weakTypes,
     averageScore: Number(quiz[0]?.averageScore || 0),
     examSessions: Number(exam[0]?.sessions || 0),
     examAverage: Number(exam[0]?.averageScore || 0),
@@ -207,4 +238,4 @@ async function weaknessSummary(pool, userId, limit = 8) {
   };
 }
 
-module.exports = { ensureTables, saveAttempt, refreshWeaknessProfiles, weaknessSummary, cleanWeakness, TABLES };
+module.exports = { ensureTables, saveAttempt, refreshWeaknessProfiles, weaknessSummary, cleanWeakness, TABLES, groupByType };

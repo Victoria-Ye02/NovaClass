@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -12,7 +12,12 @@ import API from "../../services/api";
 import SmartDrill from "./SmartDrill";
 import { toAsciiDigits, clampQuestion } from "./questionNumber";
 
-afterEach(cleanup);
+function memoryStorage() {
+  const data = new Map();
+  return { getItem: k => (data.has(k) ? data.get(k) : null), setItem: (k, v) => { data.set(k, String(v)); }, removeItem: k => { data.delete(k); }, clear: () => data.clear() };
+}
+beforeEach(() => { vi.stubGlobal("sessionStorage", memoryStorage()); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("Smart Drill page", () => {
   it("shows only skill, question span, and a single start-practice action", async () => {
@@ -31,29 +36,28 @@ describe("Smart Drill page", () => {
     expect(screen.getByRole("button", { name: /Start Smart Practice/ })).toBeTruthy();
   });
 
-  it("makes one question for every selected number and lets the student submit all answers together", async () => {
+  it("starts ① AI 변형 with one question per selected number and grades each answer on the server as it is picked", async () => {
     API.get.mockImplementation(async url => url === "/kmate/quiz/options"
       ? { data: { types: [], difficulties: [] } }
       : { data: { attempts: 0, averageScore: 0, weaknesses: [] } });
-    API.post.mockResolvedValue({ data: { questions: [
-      { question: "첫 번째 문제", options: ["A) 하나", "B) 둘", "C) 셋", "D) 넷"], answer: "A", explanation: "설명" },
-      { question: "두 번째 문제", options: ["A) 하나", "B) 둘", "C) 셋", "D) 넷"], answer: "B", explanation: "설명" },
-    ] } });
+    API.post.mockImplementation(async url => url === "/kmate/drill/check"
+      ? { data: { correct: true, answer: "A", explanation: "설명", tip: "" } }
+      : { data: { items: [
+        { id: "dq_00000000000000000001", domain: "reading", number: 6, typeLabel: "5~8번 · 주제", question: "첫 번째 문제", passage: "", options: ["A) 하나", "B) 둘", "C) 셋", "D) 넷"] },
+        { id: "dq_00000000000000000002", domain: "reading", number: 7, typeLabel: "5~8번 · 주제", question: "두 번째 문제", passage: "", options: ["A) 하나", "B) 둘", "C) 셋", "D) 넷"] },
+      ], total: 2, shortage: [] } });
     render(<MemoryRouter><SmartDrill /></MemoryRouter>);
     fireEvent.click(await screen.findByRole("button", { name: /Reading/ }));
     fireEvent.change(screen.getByTestId("range-start"), { target: { value: "6" } });
     fireEvent.change(screen.getByTestId("range-end"), { target: { value: "23" } });
     fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
     await screen.findByText(/첫 번째 문제/);
-    expect(API.post).toHaveBeenCalledWith("/kmate/quiz/generate", expect.objectContaining({ count: 18, startQuestion: 6, endQuestion: 23 }));
-    expect(screen.getAllByTestId("drill-question")).toHaveLength(2);
-    expect(screen.getAllByTestId("drill-number").map(n => n.textContent)).toEqual(["Question 1", "Question 2"]);          // no numbers from the server: counted from 1
-    expect(screen.queryByRole("button", { name: /Next/ })).toBeNull();
-    const check = screen.getByRole("button", { name: /Check my answers/ });
-    expect(check.disabled).toBe(true);
-    fireEvent.click(within(screen.getAllByTestId("drill-question")[0]).getByRole("button", { name: /하나/ }));
-    fireEvent.click(within(screen.getAllByTestId("drill-question")[1]).getByRole("button", { name: /둘/ }));
-    expect(check.disabled).toBe(false);
+    expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", { domain: "reading", start: 6, end: 23, difficulty: "hard", language: "en" });
+    expect(screen.getAllByTestId("drill-item")).toHaveLength(2);
+    expect(screen.queryByText("설명")).toBeNull();                                   // no answer or explanation before grading
+    fireEvent.click(within(screen.getAllByTestId("drill-item")[0]).getByRole("button", { name: /하나/ }));
+    expect(await screen.findByText("설명")).toBeTruthy();
+    expect(API.post).toHaveBeenCalledWith("/kmate/drill/check", { id: "dq_00000000000000000001", answer: "A" });
   });
 
   describe("the question number boxes", () => {
@@ -108,13 +112,13 @@ describe("Smart Drill page", () => {
       }
     });
 
-    it("sends the Burmese-typed span as numbers, one question per number", async () => {
+    it("sends the Burmese-typed span as numbers to ① AI 변형", async () => {
       await openReading();
-      API.post.mockResolvedValue({ data: { questions: [{ question: "문제", options: ["A) a", "B) b", "C) c", "D) d"], answer: "A", explanation: "…" }] } });
+      API.post.mockResolvedValue({ data: { items: [], total: 0, shortage: [6, 7, 8] } });
       fireEvent.change(screen.getByTestId("range-start"), { target: { value: "၆" } });
       fireEvent.change(screen.getByTestId("range-end"), { target: { value: "၈" } });
       fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
-      await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/quiz/generate", expect.objectContaining({ count: 3, startQuestion: 6, endQuestion: 8 })));
+      await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 6, end: 8 })));
     });
   });
 
@@ -131,33 +135,36 @@ describe("Smart Drill page", () => {
 
   it("shows one ※ in front of the instruction even when the model wrote its own", async () => {
     API.get.mockImplementation(async url => url === "/kmate/quiz/options" ? { data: { types: [], difficulties: [] } } : { data: { attempts: 0, averageScore: 0, weaknesses: [] } });
-    API.post.mockResolvedValue({ data: { questions: [{ question: "※ ※ [1~2] 다음을 듣고 알맞은 그림을 고르십시오.", passage: "남자: 안녕하세요.", domain: "listening", options: ["A) a", "B) b", "C) c", "D) d"], answer: "A", explanation: "…" }] } });
+    API.post.mockResolvedValue({ data: { items: [{ id: "dq_00000000000000000003", domain: "listening", number: 1, typeLabel: "1~3번 · 그림", question: "※ ※ [1~2] 다음을 듣고 알맞은 그림을 고르십시오.", passage: "남자: 안녕하세요.", options: ["A) a", "B) b", "C) c", "D) d"] }], total: 1, shortage: [] } });
     render(<MemoryRouter><SmartDrill /></MemoryRouter>);
     fireEvent.click(await screen.findByRole("button", { name: /Listening/ }));
     fireEvent.change(screen.getByTestId("range-start"), { target: { value: "1" } });
     fireEvent.change(screen.getByTestId("range-end"), { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
     expect((await screen.findByTestId("drill-instruction")).textContent).toBe("※ [1~2] 다음을 듣고 알맞은 그림을 고르십시오.");
+    expect(screen.getByTestId("quiz-listening")).toBeTruthy();                       // a Listen button, script hidden until answered
+    expect(screen.queryByTestId("quiz-script")).toBeNull();
   });
 
-  it("numbers the questions as the exam does (the number the server sent) and shows the instruction as a small ※ line above the text", async () => {
+  it("labels each question with its exam number and type, and shows the ※ instruction above the text", async () => {
     API.get.mockImplementation(async url => url === "/kmate/quiz/options" ? { data: { types: [], difficulties: [] } } : { data: { attempts: 0, averageScore: 0, weaknesses: [] } });
-    API.post.mockResolvedValue({ data: { questions: [
-      { number: 6, domain: "reading", question: "무엇에 대한 글입니까?", passage: "신선한 우유, 오늘 아침에 짠 우유입니다.", options: ["A) 우유", "B) 빵", "C) 물", "D) 차"], answer: "A", explanation: "…" },
-      { number: 7, domain: "reading", question: "다음 글의 내용과 같은 것을 고르십시오.", passage: "도서관은 오후 6시까지 엽니다.", options: ["A) 1", "B) 2", "C) 3", "D) 4"], answer: "B", explanation: "…" },
-    ] } });
+    API.post.mockResolvedValue({ data: { items: [
+      { id: "dq_00000000000000000006", number: 6, domain: "reading", typeLabel: "5~8번 · 광고·안내문 주제", question: "무엇에 대한 글입니까?", passage: "신선한 우유, 오늘 아침에 짠 우유입니다.", options: ["A) 우유", "B) 빵", "C) 물", "D) 차"] },
+      { id: "dq_00000000000000000007", number: 7, domain: "reading", typeLabel: "5~8번 · 광고·안내문 주제", question: "다음 글의 내용과 같은 것을 고르십시오.", passage: "도서관은 오후 6시까지 엽니다.", options: ["A) 1", "B) 2", "C) 3", "D) 4"] },
+    ], total: 2, shortage: [] } });
     render(<MemoryRouter><SmartDrill /></MemoryRouter>);
     fireEvent.click(await screen.findByRole("button", { name: /Reading/ }));
     fireEvent.change(screen.getByTestId("range-start"), { target: { value: "6" } });
     fireEvent.change(screen.getByTestId("range-end"), { target: { value: "7" } });
     fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
     await screen.findByText("신선한 우유, 오늘 아침에 짠 우유입니다.");
-    expect(screen.getAllByTestId("drill-number").map(n => n.textContent)).toEqual(["Question 6", "Question 7"]);
-    const first = screen.getAllByTestId("drill-question")[0];
-    expect(within(first).getByTestId("drill-instruction").textContent).toBe("※ 무엇에 대한 글입니까?");
-    const order = [...first.children].map(c => c.dataset.testid);
-    expect(order.indexOf("drill-instruction")).toBeLessThan(order.indexOf("quiz-passage"));       // the instruction comes first, then the text
-    expect(API.post).toHaveBeenCalledWith("/kmate/quiz/generate", expect.objectContaining({ count: 2, startQuestion: 6, endQuestion: 7 }));
+    expect(screen.getAllByTestId("drill-number").map(n => n.textContent)).toEqual(["1. 6번 유형 · 광고·안내문 주제 · AI 연습", "2. 7번 유형 · 광고·안내문 주제 · AI 연습"]);
+    const first = screen.getAllByTestId("drill-item")[0];
+    const instruction = within(first).getByTestId("drill-instruction");
+    expect(instruction.textContent).toBe("※ 무엇에 대한 글입니까?");
+    const passage = within(first).getByTestId("quiz-passage");
+    expect(instruction.compareDocumentPosition(passage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // the instruction comes first, then the text
+    expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 6, end: 7 }));
   });
 });
 
@@ -199,8 +206,8 @@ describe("missed question numbers", () => {
     render(<MemoryRouter><SmartDrill /></MemoryRouter>);
     const list = await screen.findByTestId("missed-numbers");
     expect(within(list).getAllByRole("listitem")).toHaveLength(2);
-    expect(within(list).getByText("📖 Reading Q13")).toBeTruthy();
-    expect(within(list).getByText("🎧 Listening Q7")).toBeTruthy();
+    expect(within(list).getByText("Reading Q13")).toBeTruthy();
+    expect(within(list).getByText("Listening Q7")).toBeTruthy();
     expect(screen.queryByText("피동 표현")).toBeNull();
     expect(screen.getByText("2 to review", { selector: "span" })).toBeTruthy();
   });
@@ -215,5 +222,126 @@ describe("missed question numbers", () => {
     await screen.findByText(/연습 A/);
     expect(API.post).toHaveBeenCalledWith("/kmate/quiz/generate", expect.objectContaining({ domain: "reading", startQuestion: 13, endQuestion: 13, count: 8 }));
     expect(screen.getAllByTestId("drill-number").map(n => n.textContent)).toEqual(["Question 13", "Question 13"]);
+  });
+});
+
+describe("Smart Drill: what came over from captain-teemo", () => {
+  const items = [{ id: "dq_00000000000000000009", domain: "reading", number: 13, typeLabel: "13~15번 · 문장 순서 배열", question: "순서", passage: "", options: ["A) 가", "B) 나", "C) 다", "D) 라"] }];
+  const withWeak = weak => API.get.mockImplementation(async url => url === "/kmate/quiz/options"
+    ? { data: { types: [], difficulties: [] } }
+    : { data: { attempts: 3, averageScore: 40, weaknesses: [], missedNumbers: [], ...weak } });
+  beforeEach(() => { API.post.mockResolvedValue({ data: { items, total: 1, shortage: [] } }); });
+
+  it("lists the weakest question types and drills one over its whole number range", async () => {
+    withWeak({ weakTypes: [{ domain: "reading", typeKey: "r-13-15", label: "13~15번 · 문장 순서 배열", start: 13, end: 15, asked: 4, wrong: 3, accuracy: 25 }] });
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    const card = await screen.findByTestId("weak-types");
+    await waitFor(() => expect(card.textContent).toContain("13~15번 · 문장 순서 배열"));
+    expect(card.textContent).toContain("3 wrong of 4 (25%)");
+    fireEvent.click(within(card).getByRole("button", { name: "Drill 13~15번 · 문장 순서 배열" }));
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ domain: "reading", start: 13, end: 15 })));
+  });
+
+  it("asks for 2 questions per number when that is chosen", async () => {
+    withWeak({});
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole("button", { name: /Reading/ }));
+    fireEvent.change(screen.getByTestId("range-start"), { target: { value: "1" } });
+    fireEvent.change(screen.getByTestId("range-end"), { target: { value: "3" } });
+    fireEvent.click(within(screen.getByTestId("per-number")).getByRole("button", { name: "2" }));
+    expect(screen.getByText(/6 questions/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 1, end: 3, perNumber: 2 })));
+  });
+
+  it("opened from a wrong past-exam answer (?domain=&start=&end=) it starts that number's drill straight away", async () => {
+    withWeak({});
+    render(<MemoryRouter initialEntries={["/topik-hub/smart-drill?domain=listening&start=7&end=7"]}><SmartDrill /></MemoryRouter>);
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ domain: "listening", start: 7, end: 7 })));
+    expect(await screen.findByTestId("drill-flow")).toBeTruthy();
+  });
+
+  it("an address that is not a valid range just shows the settings", async () => {
+    withWeak({});
+    render(<MemoryRouter initialEntries={["/topik-hub/smart-drill?domain=reading&start=40&end=3"]}><SmartDrill /></MemoryRouter>);
+    expect(await screen.findByRole("button", { name: /Start Smart Practice/ })).toBeTruthy();
+    expect(API.post).not.toHaveBeenCalledWith("/kmate/drill/variants", expect.anything());
+  });
+});
+
+describe("Smart Drill: level, sets and 약한 부분", () => {
+  const item = n => ({ id: `dq_${String(n).padStart(20, "0")}`, domain: "reading", number: n, typeLabel: `${n}번 · 유형`, question: `문제 ${n}`, passage: "", options: ["A) 가", "B) 나", "C) 다", "D) 라"] });
+  const withWeak = weak => API.get.mockImplementation(async url => url === "/kmate/quiz/options"
+    ? { data: { types: [], difficulties: [] } }
+    : { data: { attempts: 3, averageScore: 40, weaknesses: [], missedNumbers: [], ...weak } });
+
+  it("runs a range that needs more than 20 new questions as sets, and offers the next set when one is done", async () => {
+    withWeak({});
+    API.post.mockImplementation(async (url, body) => url === "/kmate/drill/check"
+      ? { data: { correct: true, answer: "A", explanation: "…" } }
+      : { data: { items: [item(body.start)], total: 1, shortage: [] } });
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole("button", { name: /Reading/ }));
+    fireEvent.change(screen.getByTestId("range-start"), { target: { value: "1" } });
+    fireEvent.change(screen.getByTestId("range-end"), { target: { value: "25" } });
+    expect(screen.getByTestId("set-plan").textContent).toMatch(/2 sets: Q1~20 · Q21~25/);
+    fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 1, end: 20 })));
+    expect((await screen.findByTestId("drill-meta")).textContent).toMatch(/Set 1 of 2/);
+
+    fireEvent.click(within(await screen.findByTestId("drill-item")).getByRole("button", { name: /가/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "결과 보기" }));
+    fireEvent.click(await screen.findByTestId("next-set"));
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 21, end: 25 })));
+    expect((await screen.findByTestId("drill-meta")).textContent).toMatch(/Set 2 of 2/);
+  });
+
+  it("says which numbers the per-request limit left out, apart from ones the AI could not write", async () => {
+    withWeak({});
+    API.post.mockResolvedValue({ data: { items: [item(6)], total: 1, shortage: [7, 9], overLimit: [9], limit: 20 } });
+    render(<MemoryRouter initialEntries={["/topik-hub/smart-drill?domain=reading&start=6&end=9"]}><SmartDrill /></MemoryRouter>);
+    expect((await screen.findByTestId("over-limit")).textContent).toMatch(/최대 20개.*9번/);
+    expect(screen.getByText(/일부 번호\(7번\)/)).toBeTruthy();
+  });
+
+  it("Level 3~4 warns when reading goes past Q38, fixes the range in one click, and is locked while a drill runs", async () => {
+    withWeak({});
+    API.post.mockResolvedValue({ data: { items: [item(1)], total: 1, shortage: [] } });
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole("button", { name: /Level 3~4/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Reading/ }));             // the whole section, Q1~50
+    expect(screen.getByTestId("level-advice").textContent).toMatch(/Q39~50/);
+    fireEvent.click(screen.getByRole("button", { name: "Use Q1~38" }));
+    expect(screen.getByTestId("range-end").value).toBe("38");
+    expect(screen.queryByTestId("level-advice")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Start Smart Practice/ }));
+    await waitFor(() => expect(API.post).toHaveBeenCalledWith("/kmate/drill/variants", expect.objectContaining({ start: 1, end: 20, difficulty: "medium" })));
+    expect(within(screen.getByTestId("level-picker")).getByRole("button", { name: /Level 5~6/ }).disabled).toBe(true);
+    expect(screen.getByTestId("drill-meta").textContent).toMatch(/Level 3~4/);
+  });
+
+  it("the level guide's focus range fills the section and numbers", async () => {
+    withWeak({});
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole("button", { name: /Level 3~4/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Focus range 듣기 Q1~30" }));
+    expect(screen.getByRole("button", { name: /Listening/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByTestId("range-start").value).toBe("1");
+    expect(screen.getByTestId("range-end").value).toBe("30");
+  });
+
+  it("약한 부분 holds weak types, missed numbers and past-exam points in one card", async () => {
+    withWeak({
+      weakTypes: [{ domain: "reading", typeKey: "r-13-15", label: "13~15번 · 문장 순서 배열", start: 13, end: 15, asked: 4, wrong: 3, accuracy: 25 }],
+      missedNumbers: [{ domain: "reading", number: 13, asked: 4, wrong: 3, accuracy: 25 }],
+      weaknesses: [{ source: "quiz", weakness: "피동 표현", asked: 4, wrong: 3, accuracy: 25 }, { source: "exam", skillArea: "listening", weakness: "lecture main idea", asked: 5, wrong: 4, accuracy: 20 }],
+    });
+    render(<MemoryRouter><SmartDrill /></MemoryRouter>);
+    const card = await screen.findByTestId("weak-areas");
+    await waitFor(() => expect(within(card).getByTestId("weak-types")).toBeTruthy());
+    expect(within(card).getByTestId("missed-numbers")).toBeTruthy();
+    expect(within(card).getByTestId("exam-points").textContent).toMatch(/기출.*lecture main idea/);
+    expect(within(card).queryByText("피동 표현")).toBeNull();                    // the same mistakes as the numbers
   });
 });

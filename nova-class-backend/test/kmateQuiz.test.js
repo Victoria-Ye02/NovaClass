@@ -308,6 +308,8 @@ test("quizWeaknesses lists quiz and exam weak points together, most-missed first
   await controller.quizWeaknesses(req, res);
   assert.deepEqual(res.body, {
     attempts: 5, averageScore: 62, examSessions: 2, examAverage: 6,
+    // the same answers by question type: 13번 belongs to 13~15번 문장 순서 배열
+    weakTypes: [{ domain: "reading", typeKey: "r-13-15", label: "13~15번 · 문장 순서 배열", start: 13, end: 15, asked: 4, wrong: 3, lastSeen: "2026-10-13T09:00:00.000Z", accuracy: 25 }],
     missedNumbers: [{ domain: "reading", number: 13, asked: 4, wrong: 3, accuracy: 25, lastSeen: "2026-10-13T09:00:00.000Z" }],
     weaknesses: [
       { weakness: "long article comprehension", source: "exam", skillArea: "reading", asked: 16, wrong: 16, accuracy: 0, lastSeen: "2026-10-13T11:00:00.000Z" },
@@ -347,6 +349,17 @@ test("generateQuiz writes the chosen question type and difficulty into the reque
   assert.match(prompt, /"Sentence order" \(문장 순서\)/);
   assert.match(prompt, /\(가\) \(나\) \(다\) \(라\)/);               // the real exam format of that type
   assert.match(prompt, /Difficulty: Hard — about TOPIK level 5-6/);
+  assert.match(prompt, /Explanations: Explain for a level 5~6 learner/);  // the explanation is written for the target level
+});
+
+test("Level 3~4 (medium) asks for level 3-4 questions with explanations a level 3~4 learner can follow", async t => {
+  const { controller, calls } = load(t, MODEL_QUESTIONS);
+  const { req, res } = http({ topic: "grammar", count: 2, language: "en", difficulty: "medium" });
+  await controller.generateQuiz(req, res);
+  const prompt = calls[0].messages[0].content;
+  assert.match(prompt, /Difficulty: Medium — about TOPIK level 3-4/);
+  assert.match(prompt, /Explanations: Explain for a level 3~4 learner/);
+  assert.doesNotMatch(prompt, /level 5~6 learner/);
 });
 
 test("an unknown type or difficulty is ignored, not passed to the model", async t => {

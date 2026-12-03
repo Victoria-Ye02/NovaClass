@@ -21,4 +21,10 @@ router.get("/quiz/explain",    auth, explainWeakPoint);
 router.get("/grammar/explain", auth, explainGrammar);
 router.post("/tts",            auth, sentenceAudio);
 
+// Smart Drill: ① AI 변형, ② 약점 반복, one-question grading (answers stay on the server)
+const drill = require("../../controllers/victoria/drill.controller");
+router.post("/drill/variants", auth, drill.variants);
+router.post("/drill/review",   auth, drill.review);
+router.post("/drill/check",    auth, drill.check);
+
 module.exports = router;
