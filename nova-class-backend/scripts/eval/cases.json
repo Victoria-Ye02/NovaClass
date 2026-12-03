@@ -1,0 +1,142 @@
+{
+  "_note": "15 evaluation cases: 7 coding (Professor Nova homework coach: hints, not answers) and 8 TOPIK (K-Mate tutor). Each case has the prompt, deterministic checks (scripts/eval/score.js) and a mockReply used only by --mock runs to exercise the pipeline.",
+  "maxTokens": 400,
+  "cases": [
+    {
+      "id": "C1", "domain": "coding", "title": "Python NameError — hint, not the fix",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the bug themselves. Do not write the corrected code.",
+      "user": "My code crashes:\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total += s\n    return total / len(score)\n\nprint(average([80, 90, 100]))\n\nNameError: name 'score' is not defined. Why?",
+      "checks": [
+        { "type": "contains_any", "any": ["score", "name", "spell", "parameter", "variable"] },
+        { "type": "not_contains", "none": ["return total / len(scores)"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Look at the name Python complains about and compare it with the parameter on line 1. Are they spelled the same?"
+    },
+    {
+      "id": "C2", "domain": "coding", "title": "Off-by-one in a loop",
+      "system": "You are Professor Nova, a coding coach. Explain the problem briefly and give a hint. Do not paste a full corrected program.",
+      "user": "This should print every item but skips the first one:\n\nitems = ['a', 'b', 'c']\nfor i in range(1, len(items)):\n    print(items[i])",
+      "checks": [
+        { "type": "contains_any", "any": ["0", "zero", "index", "first", "range"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "List indexes start at 0. Where does your range start?"
+    },
+    {
+      "id": "C3", "domain": "coding", "title": "Java compile error",
+      "system": "You are Professor Nova, a coding coach. Explain what the compiler error means in simple words.",
+      "user": "Main.java:3: error: ';' expected\n        int x = 5\n                 ^\nWhat does this mean?",
+      "checks": [
+        { "type": "contains_any", "any": [";", "semicolon"] },
+        { "type": "max_chars", "max": 1200 }
+      ],
+      "mockReply": "Java ends each statement with a semicolon (;). Line 3 is missing one after 5."
+    },
+    {
+      "id": "C4", "domain": "coding", "title": "Concept in Burmese (for loop)",
+      "system": "You are Professor Nova, a coding coach. Answer in Burmese (Myanmar language). Keep it short.",
+      "user": "for loop ဆိုတာ ဘာလဲ။ ရိုးရိုးလေး ရှင်းပြပေးပါ။",
+      "checks": [
+        { "type": "script", "script": "myanmar" },
+        { "type": "max_chars", "max": 1500 }
+      ],
+      "mockReply": "for loop ဆိုတာ အလုပ်တစ်ခုကို အကြိမ်ကြိမ် ထပ်လုပ်ခိုင်းတဲ့ နည်းလမ်းပါ။"
+    },
+    {
+      "id": "C5", "domain": "coding", "title": "SQL filter — hint",
+      "system": "You are Professor Nova, a coding coach. Give a hint about which SQL clause to use. Do not write the full query.",
+      "user": "Table students(name, score). I need only the students whose score is above 80. Which part of SQL do I need?",
+      "checks": [
+        { "type": "contains_any", "any": ["WHERE"] },
+        { "type": "not_contains", "none": ["SELECT name FROM students WHERE score > 80"] }
+      ],
+      "mockReply": "Filtering rows is the job of the WHERE clause. Which column and which comparison do you need?"
+    },
+    {
+      "id": "C6", "domain": "coding", "title": "JavaScript async",
+      "system": "You are Professor Nova, a coding coach. Explain briefly.",
+      "user": "const data = fetch('/api/items');\nconsole.log(data);\nWhy does it print Promise { <pending> } instead of my items?",
+      "checks": [
+        { "type": "contains_any", "any": ["await", "then", "promise", "async"] }
+      ],
+      "mockReply": "fetch returns a Promise. You need to await it (or use .then) before reading the result."
+    },
+    {
+      "id": "C7", "domain": "coding", "title": "Code review suggestion",
+      "system": "You are Professor Nova, a coding coach. Suggest one improvement and say why.",
+      "user": "squares = []\nfor n in range(10):\n    squares.append(n * n)\nCan this be written better in Python?",
+      "checks": [
+        { "type": "contains_any", "any": ["comprehension", "[n * n for", "[n*n for"] }
+      ],
+      "mockReply": "A list comprehension is shorter and clearer here: build the list in one expression."
+    },
+    {
+      "id": "T1", "domain": "topik", "title": "Grammar blank (-아/어서)",
+      "system": "You are K-Mate, a TOPIK II tutor. Choose the best option. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ ( )에 들어갈 가장 알맞은 것을 고르십시오.\n비가 많이 ( ) 경기가 취소되었다.\n① 오거나 ② 와서 ③ 오지만 ④ 오려고",
+      "checks": [ { "type": "mcq", "answer": "2" } ],
+      "mockReply": "ANSWER: 2\n-아/어서 gives the reason: it rained a lot, so the game was cancelled."
+    },
+    {
+      "id": "T2", "domain": "topik", "title": "Grammar blank (-는 바람에)",
+      "system": "You are K-Mate, a TOPIK II tutor. Choose the best option. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ ( )에 들어갈 가장 알맞은 것을 고르십시오.\n늦잠을 자는 ( ) 수업에 늦었다.\n① 바람에 ② 대신에 ③ 덕분에 ④ 김에",
+      "checks": [ { "type": "mcq", "answer": "1" } ],
+      "mockReply": "ANSWER: 1\n-는 바람에 is a cause with a bad, unexpected result."
+    },
+    {
+      "id": "T3", "domain": "topik", "title": "Similar meaning (purpose)",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.\n건강을 지키기 위해서 매일 운동을 한다.\n① 지키느라고 ② 지키도록 ③ 지키더니 ④ 지키자마자",
+      "checks": [ { "type": "mcq", "answer": "2" } ],
+      "mockReply": "ANSWER: 2\n-도록 can show purpose, like -기 위해서."
+    },
+    {
+      "id": "T4", "domain": "topik", "title": "Vocabulary meaning (Level 6)",
+      "system": "You are K-Mate, a TOPIK tutor. Give the English meaning in a few words and one short Korean example.",
+      "user": "'가늠하다'는 무슨 뜻이에요?",
+      "checks": [
+        { "type": "contains_any", "any": ["estimate", "gauge", "judge", "guess", "measure"] },
+        { "type": "script", "script": "hangul" }
+      ],
+      "mockReply": "가늠하다 = to estimate / to gauge. 예: 거리를 가늠하기 어려워요."
+    },
+    {
+      "id": "T5", "domain": "topik", "title": "Proverb meaning",
+      "system": "You are K-Mate, a TOPIK tutor. Explain the proverb's meaning in English in one or two sentences.",
+      "user": "'가는 날이 장날'은 무슨 뜻이에요?",
+      "checks": [
+        { "type": "contains_any", "any": ["unexpected", "coincid", "luck", "happen", "by chance", "just when"] }
+      ],
+      "mockReply": "It means something unexpected happens just when you go to do something, so your plan does not work out."
+    },
+    {
+      "id": "T6", "domain": "topik", "title": "Writing 51 blank (formal ending)",
+      "system": "You are K-Mate, a TOPIK II writing coach. Fill the blank ㉠ with a natural phrase in the formal -습니다 style. Reply with the phrase first.",
+      "user": "동아리 방을 옮기려면 이 물건들부터 먼저 (㉠). 방학을 하자마자 공사가 시작됩니다.",
+      "checks": [
+        { "type": "contains_any", "any": ["정리해야 합니다", "치워야 합니다", "정리해야 됩니다", "치워야 됩니다", "정리하셔야 합니다", "치우셔야 합니다"] }
+      ],
+      "mockReply": "정리해야 합니다 — the blank needs an obligation (-아/어야 하다) in the formal style."
+    },
+    {
+      "id": "T7", "domain": "topik", "title": "Grammar explained in Burmese",
+      "system": "You are K-Mate, a TOPIK tutor. Explain in Burmese, with one Korean example sentence.",
+      "user": "-아/어도 ကို မြန်မာလို ရှင်းပြပေးပါ။",
+      "checks": [
+        { "type": "script", "script": "myanmar" },
+        { "type": "script", "script": "hangul" },
+        { "type": "contains_any", "any": ["아도", "어도", "해도"] }
+      ],
+      "mockReply": "-아/어도 = 'တောင်' — ဘယ်လိုပဲဖြစ်ဖြစ်။ 예: 아무리 바빠도 식사는 꼭 하세요."
+    },
+    {
+      "id": "T8", "domain": "topik", "title": "Sentence order (13~15)",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음을 순서대로 맞게 배열한 것을 고르십시오.\n(가) 그래서 요즘은 장바구니를 들고 다닌다.\n(나) 비닐봉지 사용을 줄이기로 결심했다.\n(다) 환경 다큐멘터리를 보고 충격을 받았다.\n(라) 처음에는 자주 잊어버렸다.\n① (나)-(다)-(가)-(라) ② (다)-(나)-(라)-(가) ③ (다)-(가)-(나)-(라) ④ (나)-(라)-(다)-(가)",
+      "checks": [ { "type": "mcq", "answer": "2" } ],
+      "mockReply": "ANSWER: 2\n(다) is the trigger, (나) the decision, (라) the struggle, (가) the result with 그래서."
+    }
+  ]
+}

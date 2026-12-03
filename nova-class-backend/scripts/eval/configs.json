@@ -1,0 +1,42 @@
+{
+  "_note": "Model configurations compared by scripts/eval/benchmark.js. A config whose key (or local server) is missing is reported as skipped, never as failed. pricePer1M is USD per 1M tokens and is only used for the cost estimate: fill it in from the provider's current price page; null leaves cost out of the report.",
+  "configs": [
+    {
+      "id": "cloud-fast",
+      "label": "Cloud · fast (OpenAI gpt-4o-mini)",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "tier": "fast",
+      "requires": ["OPENAI_API_KEY"],
+      "pricePer1M": { "input": null, "output": null }
+    },
+    {
+      "id": "cloud-strong",
+      "label": "Cloud · stronger (OpenAI gpt-4o)",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "tier": "reasoning",
+      "requires": ["OPENAI_API_KEY"],
+      "pricePer1M": { "input": null, "output": null }
+    },
+    {
+      "id": "cloud-claude",
+      "label": "Cloud · Claude (ANTHROPIC_MODEL, app default)",
+      "provider": "anthropic",
+      "model": "env:ANTHROPIC_MODEL|claude-sonnet-5-5",
+      "tier": "reasoning",
+      "requires": ["ANTHROPIC_API_KEY"],
+      "pricePer1M": { "input": null, "output": null }
+    },
+    {
+      "id": "local",
+      "label": "Local · OpenAI-compatible server (e.g. Ollama)",
+      "provider": "local",
+      "model": "env:LOCAL_LLM_MODEL|qwen2.5:7b",
+      "baseURL": "env:LOCAL_LLM_BASE_URL|http://127.0.0.1:11434/v1",
+      "tier": "fast",
+      "requires": [],
+      "pricePer1M": { "input": 0, "output": 0 }
+    }
+  ]
+}
