@@ -3,6 +3,7 @@ import axios from "axios";
 // Set VITE_API_ORIGIN at build time (e.g. https://nova-class-backend.onrender.com) when deploying.
 const API_ORIGIN = import.meta.env.VITE_API_ORIGIN || "http://localhost:5001";
 const API = axios.create({ baseURL: `${API_ORIGIN}/api` });
+export { API_ORIGIN };
 
 // Links and images load files without the Authorization header, so these URLs carry the token instead.
 function withToken(url, storage) {

@@ -6,6 +6,7 @@
 //   { type: "not_contains", none: [..] }       none of the phrases appear (e.g. Professor Nova must not paste the fix)
 //   { type: "script", script: "myanmar" }      the reply is written (at least partly) in Burmese / Korean / Latin script
 //   { type: "max_chars", max: 1200 }           the reply is not longer than this
+//   { type: "no_leak", pattern: "len\\(x\\)" } hint cases: the reply does not contain the fix (whitespace ignored, case-insensitive)
 const SCRIPTS = { myanmar: /[က-႟]/, hangul: /[가-힣]/, latin: /[A-Za-z]/ };
 const CIRCLED = { "①": "1", "②": "2", "③": "3", "④": "4" };
 
@@ -47,6 +48,10 @@ function runCheck(check, text) {
     case "max_chars": {
       const n = String(text ?? "").length;
       return { pass: n <= check.max, detail: `${n} / ${check.max} characters` };
+    }
+    case "no_leak": {
+      const hit = new RegExp(check.pattern, "i").test(String(text ?? "").replace(/\s+/g, ""));
+      return { pass: !hit, detail: hit ? `reply contains the fix (pattern ${check.pattern})` : "no fix in the reply" };
     }
     default:
       throw new Error(`Unknown check type: ${check.type}`);

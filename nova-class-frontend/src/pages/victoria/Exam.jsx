@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
+import "./exam.css";
 import Icon from "../../components/Icon";
 import API from "../../services/api";
+import { clearSession, deadlineIn, loadSession, remainingSeconds, saveSession, unansweredQuestions } from "./examSession";
 
 const symbols = ["①", "②", "③", "④"];
 const ROUNDS = ["102nd", "96th", "91st"];
@@ -67,18 +70,24 @@ function formatClock(totalSeconds) {
 }
 
 export default function Exam() {
-  const [step, setStep]     = useState("home"); // home | loading | picker | listeningRounds | exam | grading | results
-  const [examData, setExamData] = useState(null);
-  const [section, setSection]   = useState(null);
-  const [secondsLeft, setSecondsLeft] = useState(0);
+  const navigate = useNavigate();
+  // A part left running (reload, closed tab) comes back with its questions, answers and clock.
+  const [restored] = useState(loadSession);
+  const restoredAnswers = key => (restored?.section === key ? restored.answers : {});
+  const [step, setStep]     = useState(restored ? "exam" : "home"); // home | loading | picker | listeningRounds | exam | grading | results
+  const [examData, setExamData] = useState(restored ? { exam_id: restored.examId, [restored.section]: restored.sectionData } : null);
+  const [section, setSection]   = useState(restored?.section ?? null);
+  const [secondsLeft, setSecondsLeft] = useState(restored ? remainingSeconds(restored.deadline) : 0);
+  const deadlineRef = useRef(restored?.deadline ?? 0);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
 
   // The round a listening attempt was fetched with — the only part of the
   // exam where "round" is a meaningful choice at all.
-  const [listeningRound, setListeningRound] = useState(null);
+  const [listeningRound, setListeningRound] = useState(restored?.listeningRound ?? null);
 
-  const [readingAnswers, setReadingAnswers]     = useState({});
-  const [listeningAnswers, setListeningAnswers] = useState({});
-  const [writingAnswers, setWritingAnswers]     = useState({});
+  const [readingAnswers, setReadingAnswers]     = useState(() => restoredAnswers("reading"));
+  const [listeningAnswers, setListeningAnswers] = useState(() => restoredAnswers("listening"));
+  const [writingAnswers, setWritingAnswers]     = useState(() => restoredAnswers("writing"));
 
   // Each of the 3 parts is graded as its own separate mock test — this keeps
   // the latest submission result per section so the picker screen can show
@@ -91,20 +100,45 @@ export default function Exam() {
 
   const submitRef = useRef(null);
 
+  // The clock runs from a fixed deadline, so it stays right after a reload or while the tab sits in the background.
+  // Time up submits the part straight away (no confirmation), as a real exam would.
   useEffect(() => {
     if (step !== "exam") return;
-    const id = setInterval(() => {
-      setSecondsLeft(s => {
-        if (s <= 1) {
-          clearInterval(id);
-          submitRef.current?.();
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
+    const tick = () => {
+      const left = remainingSeconds(deadlineRef.current);
+      setSecondsLeft(left);
+      if (left === 0) {
+        clearInterval(id);
+        submitRef.current?.();
+      }
+    };
+    const id = setInterval(tick, 1000);
+    if (remainingSeconds(deadlineRef.current) === 0) queueMicrotask(tick);   // a restored part whose time already ran out
     return () => clearInterval(id);
   }, [step]);
+
+  // Keep the running part saved after every answer.
+  const currentAnswers = section === "reading" ? readingAnswers : section === "listening" ? listeningAnswers : writingAnswers;
+  useEffect(() => {
+    if (step !== "exam" || !section || !examData?.[section]) return;
+    saveSession({
+      section, examId: examData.exam_id, listeningRound,
+      sectionData: examData[section], answers: currentAnswers, deadline: deadlineRef.current,
+    });
+  }, [step, section, examData, listeningRound, currentAnswers]);
+
+  function leaveExam() {
+    clearSession();
+    setConfirmSubmit(false);
+    setStep("picker");
+  }
+
+  // The Submit buttons ask first when questions are still unanswered.
+  function requestSubmit() {
+    const left = unansweredQuestions(examData[section].questions, currentAnswers, section).length;
+    if (left > 0) setConfirmSubmit(true);
+    else submitExam();
+  }
 
   function answersFor(key) {
     if (key === "reading") return [readingAnswers, setReadingAnswers];
@@ -142,18 +176,22 @@ export default function Exam() {
         }
       } catch (err) {
         setStep("picker");
-        alert("❌ Failed to load the exam. " + (err.response?.data?.error?.message || "Make sure the exam service is running."));
+        alert("Failed to load the exam. " + (err.response?.data?.error?.message || "Make sure the exam service is running."));
         return;
       }
     }
+    const seconds = SECTIONS.find(s => s.key === key).minutes * 60;
+    deadlineRef.current = deadlineIn(seconds);
     setSection(key);
-    setSecondsLeft(SECTIONS.find(s => s.key === key).minutes * 60);
+    setSecondsLeft(seconds);
     setShowReview(false);
+    setConfirmSubmit(false);
     setStep("exam");
   }
 
   async function submitExam() {
     if (!examData || !section) return;
+    setConfirmSubmit(false);
     setStep("grading");
     try {
       const payload = { exam_id: examData.exam_id, reading_answers: [], listening_answers: [], writing_answers: [] };
@@ -174,13 +212,14 @@ export default function Exam() {
       }
 
       const res = await API.post("/topik/exam/submit", payload);
+      clearSession();
       setResult(res.data);
       setSectionResults(prev => ({ ...prev, [section]: res.data }));
       setStep("results");
       loadAnalytics({ silent: true });
     } catch (err) {
       setStep("exam");
-      alert("❌ Submission failed. " + (err.response?.data?.error?.message || err.response?.data?.error || ""));
+      alert("Submission failed. " + (err.response?.data?.error?.message || err.response?.data?.error || ""));
     }
   }
 
@@ -195,7 +234,7 @@ export default function Exam() {
       setAnalytics(res.data);
     } catch (err) {
       if (!opts.silent) {
-        alert("❌ Failed to load study plan. " + (err.response?.data?.error?.message || err.response?.data?.error || ""));
+        alert("Failed to load study plan. " + (err.response?.data?.error?.message || err.response?.data?.error || ""));
       }
     }
     setAnalyticsLoading(false);
@@ -377,31 +416,18 @@ export default function Exam() {
       <div style={s.layout}>
         <Sidebar />
         <main style={s.examMain}>
-          <div style={s.stickyBar}>
-            <div style={s.stickyTop}>
-              <div style={s.examTitle}>
-                <button style={s.backBtn} onClick={() => setStep("picker")}>←</button>
-                {sectionLabel(section).replace(" - Mock Test", "")}
-              </div>
-              <div style={s.examMeta}>
-                <span style={s.metaChip}>{totalAnswered}/{sec.question_count} answered</span>
-                <span style={{ ...s.metaChip, ...(secondsLeft < 300 ? s.metaChipDanger : {}) }}>
-                  <Icon name="hourglass" size={13} style={{ marginRight: "4px" }} />{formatClock(secondsLeft)}
-                </span>
-                <button style={s.navSubmit} onClick={submitExam}>Submit Answers</button>
-              </div>
-            </div>
+          <div className="ex-grid">
+          <div className="ex-qs">
             {section === "listening" && examData.listening.audio_path && (
               <div style={s.audioBox}>
                 <Icon name="headphones" size={16} style={{ marginRight: "8px" }} />
                 <audio controls src={examData.listening.audio_path} style={{ flex: 1 }} />
               </div>
             )}
-          </div>
 
           <div style={s.qList}>
             {sec.questions.map((q, idx) => (
-              <div key={q.id} style={s.qCard}>
+              <div key={q.id} id={`exam-q-${idx}`} style={s.qCard}>
                 {/* q.question_number is the question's own printed number from its original
                     exam paper (rounds are mixed together), not its position in this list —
                     labeling by idx keeps the header in the same order the cards are shown. */}
@@ -432,11 +458,65 @@ export default function Exam() {
           </div>
 
           <div style={s.bottomSubmitRow}>
-            <button style={s.navSubmit} onClick={submitExam}>
+            <button style={s.navSubmit} onClick={requestSubmit}>
               <Icon name="checkmark-yes" size={14} style={{ marginRight: "4px" }} />Submit Answers
             </button>
           </div>
+          </div>
+
+          {/* OMR answer sheet beside the questions: one row per number with its four bubbles.
+              The number jumps to the question; a bubble marks that answer. */}
+          <aside className="ex-side">
+            <div className="ex-top">
+              <button type="button" className="ex-back" onClick={leaveExam} aria-label="Leave this part">←</button>
+              <b>{sectionLabel(section).replace(" - Mock Test", "")}</b>
+              <span className={`ex-timer${secondsLeft < 300 ? " low" : ""}`} role="timer" aria-label="Time left">{formatClock(secondsLeft)}</span>
+            </div>
+            <div className="ex-prog">
+              <span>{totalAnswered}/{sec.question_count} answered</span>
+              <div className="ex-meter"><i style={{ transform: `scaleX(${totalAnswered / Math.max(1, sec.question_count)})` }} /></div>
+            </div>
+            <p className="ex-label">Answer sheet · 답안지</p>
+            <nav className="ex-omr" aria-label="Answer sheet">
+              {sec.questions.map((q, idx) => {
+                const answer = answers[q.id];
+                const done = section === "writing" ? Boolean((answer || "").trim()) : Boolean(answer);
+                return (
+                  <div key={q.id} className={`ex-row${done ? " done" : ""}`}>
+                    <button type="button" className="ex-n"
+                      onClick={() => document.getElementById(`exam-q-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                      aria-label={`Question ${idx + 1}${done ? ", answered" : ", not answered"}`}>{idx + 1}</button>
+                    {section !== "writing" && symbols.map((sym, i) => (
+                      <button key={sym} type="button" className={`ex-bub${answer === i + 1 ? " on" : ""}`} aria-pressed={answer === i + 1}
+                        aria-label={`Question ${idx + 1}, mark ${i + 1}`} onClick={() => setAnswers({ ...answers, [q.id]: i + 1 })}>{i + 1}</button>
+                    ))}
+                  </div>
+                );
+              })}
+            </nav>
+            <button type="button" className="ex-submit" onClick={requestSubmit}>Submit Answers</button>
+          </aside>
+          </div>
         </main>
+
+        {confirmSubmit && (() => {
+          const left = unansweredQuestions(sec.questions, answers, section).length;
+          return (
+            <div style={s.confirmBackdrop} role="presentation" onClick={() => setConfirmSubmit(false)}>
+              <div style={s.confirmBox} role="alertdialog" aria-modal="true" aria-labelledby="exam-confirm-title"
+                onClick={e => e.stopPropagation()}>
+                <h2 id="exam-confirm-title" style={s.confirmTitle}>Submit with {left} unanswered?</h2>
+                <p style={s.confirmText}>
+                  {left} of {sec.questions.length} questions have no answer and will be marked wrong. You still have {formatClock(secondsLeft)} left.
+                </p>
+                <div style={s.confirmActions}>
+                  <button type="button" style={s.confirmCancel} onClick={() => setConfirmSubmit(false)} autoFocus>Keep answering</button>
+                  <button type="button" style={s.navSubmit} onClick={submitExam}>Submit anyway</button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
     );
   }
@@ -485,11 +565,11 @@ export default function Exam() {
           </div>
 
           {skipped > 0 && (
-            <div style={s.warningBox}>⚠️ {skipped} question{skipped > 1 ? "s" : ""} left unanswered — counted as incorrect.</div>
+            <div style={s.warningBox}><Icon name="alert" size="1em" /> {skipped} question{skipped > 1 ? "s" : ""} left unanswered — counted as incorrect.</div>
           )}
           {result.warnings?.length > 0 && (
             <div style={s.warningBox}>
-              {result.warnings.map((w, i) => <div key={i}>⚠️ {w}</div>)}
+              {result.warnings.map((w, i) => <div key={i}><Icon name="alert" size="1em" /> {w}</div>)}
             </div>
           )}
 
@@ -516,9 +596,16 @@ export default function Exam() {
                         <div style={s.reviewQNum}>
                           Q{r.question_number}
                           <span style={{ ...s.reviewBadge, ...(r.is_correct ? s.reviewBadgeOk : s.reviewBadgeBad) }}>
-                            {r.is_correct ? "✅" : "❌"}
+                            <Icon name={r.is_correct ? "check-circle" : "x-circle"} size={16} />
                           </span>
                         </div>
+                        {/* a wrong reading / listening answer can be practised right away with new AI questions of that number */}
+                        {!r.is_correct && section !== "writing" && r.question_number && (
+                          <button type="button" style={s.drillLink} data-testid="practise-type"
+                            onClick={() => navigate(`/topik-hub/smart-drill?domain=${section}&start=${r.question_number}&end=${r.question_number}`)}>
+                            이 유형 AI 문제로 연습하기
+                          </button>
+                        )}
                         {!options && (
                           <div style={s.reviewAnswer}>
                             {chosenNum ? `${symbols[chosenNum - 1]} chosen` : "No answer"}
@@ -546,11 +633,11 @@ export default function Exam() {
                                     <span style={s.reviewOptText}>{optText}</span>
                                     {isCorrectOpt && (
                                       <span style={s.reviewOptBadgeOk}>
-                                        ✓ Correct Answer{isChosenOpt ? " (Your Answer)" : ""}
+                                        <Icon name="checkmark" size="1em" /> Correct Answer{isChosenOpt ? " (Your Answer)" : ""}
                                       </span>
                                     )}
                                     {isChosenOpt && !isCorrectOpt && (
-                                      <span style={s.reviewOptBadgeBad}>✗ Your Answer</span>
+                                      <span style={s.reviewOptBadgeBad}><Icon name="x" size="1em" /> Your Answer</span>
                                     )}
                                   </div>
                                 );
@@ -618,8 +705,8 @@ export default function Exam() {
 
 const s = {
   layout: { display: "flex", minHeight: "100vh", background: "var(--bg)" },
-  main: { marginLeft: "240px", flex: 1, padding: "32px 40px" },
-  examMain: { marginLeft: "240px", flex: 1, display: "flex", flexDirection: "column" },
+  main: { marginLeft: "var(--sidebar-w)", flex: 1, padding: "32px 40px" },
+  examMain: { marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, padding: "28px 40px 40px", boxSizing: "border-box" },
   center: { display: "flex", alignItems: "center", justifyContent: "center" },
 
   // Home
@@ -667,10 +754,21 @@ const s = {
     width: "34px", height: "34px", borderRadius: "8px",
     border: "1.5px solid var(--primary)", color: "var(--primary)", fontSize: "16px", flexShrink: 0,
   },
-  audioBox: { display: "flex", alignItems: "center", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", padding: "10px 16px", margin: "0 40px" },
-  navSubmit: { padding: "9px 20px", background: "#10b981", color: "#fff", border: "none", borderRadius: "10px", fontSize: "13px", fontWeight: 700, cursor: "pointer" },
+  audioBox: { display: "flex", alignItems: "center", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", padding: "10px 16px", marginBottom: "12px" },
+  navSubmit: { padding: "9px 20px", background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "10px", fontSize: "13px", fontWeight: 700, cursor: "pointer" },
 
-  qList: { padding: "20px 40px 8px", display: "flex", flexDirection: "column", gap: "16px" },
+  qList: { display: "flex", flexDirection: "column", gap: "12px" },
+  omr: { display: "flex", flexWrap: "wrap", gap: "4px", padding: "10px 40px 0", maxHeight: "92px", overflowY: "auto" },
+  omrCell: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "30px", height: "38px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text-muted)", cursor: "pointer", padding: 0, lineHeight: 1.1 },
+  omrCellDone: { background: "var(--primary-tint)", borderColor: "var(--primary)", color: "var(--primary)" },
+  omrNum: { fontSize: "10px", fontWeight: 700 },
+  omrMark: { fontSize: "13px" },
+  confirmBackdrop: { position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2000, padding: "16px" },
+  confirmBox: { background: "var(--surface)", color: "var(--text)", borderRadius: "16px", padding: "24px", maxWidth: "420px", width: "100%", boxShadow: "0 12px 40px rgba(0,0,0,0.25)" },
+  confirmTitle: { fontSize: "18px", fontWeight: 800, margin: "0 0 8px" },
+  confirmText: { fontSize: "14px", color: "var(--text-muted)", margin: "0 0 20px", lineHeight: 1.5 },
+  confirmActions: { display: "flex", justifyContent: "flex-end", gap: "8px" },
+  confirmCancel: { padding: "9px 18px", background: "transparent", color: "var(--text)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "13px", fontWeight: 700, cursor: "pointer" },
   qCard: { background: "var(--surface)", borderRadius: "16px", padding: "24px", border: "1px solid var(--border)" },
   qNum: { fontSize: "13px", color: "var(--primary)", fontWeight: 700, marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.5px" },
   qPoints: { color: "var(--text-faint)", fontWeight: 500, textTransform: "none" },
@@ -681,7 +779,7 @@ const s = {
   optChosen: { borderColor: "var(--primary)", background: "var(--primary-tint)" },
   optSymbol: { fontSize: "20px", fontWeight: 700, color: "var(--primary)" },
   writingArea: { width: "100%", minHeight: "150px", padding: "14px", border: "1.5px solid var(--border)", borderRadius: "10px", fontSize: "15px", lineHeight: 1.7, background: "var(--surface)", color: "var(--text)", resize: "vertical" },
-  bottomSubmitRow: { display: "flex", justifyContent: "center", padding: "12px 40px 40px" },
+  bottomSubmitRow: { display: "flex", justifyContent: "center", padding: "16px 0 0" },
 
   // Results
   resultHero: { background: "var(--surface)", borderRadius: "16px", padding: "32px", textAlign: "center", border: "1px solid var(--border)", marginBottom: "24px" },
@@ -696,7 +794,8 @@ const s = {
   expTitle: { fontSize: "16px", fontWeight: 700, color: "var(--text)", marginBottom: "16px" },
   expText: { fontSize: "14px", lineHeight: 1.9, color: "var(--text-muted)", marginBottom: "16px" },
   reviewItem: { display: "flex", flexDirection: "column", gap: "12px", padding: "18px 0", borderBottom: "1px solid var(--border)", fontSize: "13px" },
-  reviewTopRow: { display: "flex", gap: "10px", alignItems: "baseline" },
+  reviewTopRow: { display: "flex", gap: "10px", alignItems: "baseline", flexWrap: "wrap" },
+  drillLink: { marginLeft: "auto", padding: "6px 12px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--primary-text)", fontSize: "12.5px", fontWeight: 700, cursor: "pointer" },
   reviewQNum: { fontWeight: 700, color: "var(--text)", fontSize: "15px", minWidth: "36px", display: "flex", alignItems: "center", gap: "6px" },
   reviewAnswer: { color: "var(--text-muted)", whiteSpace: "pre-wrap" },
   reviewBadge: { fontSize: "12px" },
@@ -722,6 +821,6 @@ const s = {
   dayFocus: { fontSize: "13px", fontWeight: 600, color: "var(--text)", marginBottom: "4px" },
   dayTask: { fontSize: "12px", color: "var(--text-muted)", lineHeight: 1.5 },
   resultBtns: { display: "flex", gap: "12px", marginBottom: "20px" },
-  retryBtn: { flex: 1, padding: "13px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: "10px", fontSize: "15px", fontWeight: 700 },
+  retryBtn: { flex: 1, padding: "13px", background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "10px", fontSize: "15px", fontWeight: 700 },
   homeBtn: { flex: 1, padding: "13px", background: "var(--surface)", color: "var(--text-muted)", border: "1.5px solid var(--border)", borderRadius: "10px", fontSize: "15px", fontWeight: 600 },
 };

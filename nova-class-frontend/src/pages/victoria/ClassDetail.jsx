@@ -496,7 +496,7 @@ export default function ClassDetail() {
     setInviteMsg(null);
     try {
       const { data } = await API.post(`/classroom/classes/${id}/invite`, { email: inviteEmail });
-      setInviteMsg({ ok: true, text: tr({ en: `✅ ${data.user.name} has been added to the class`, my: `✅ ${data.user.name} ကို class ထဲ ထည့်ပြီးပါပြီ`, ko: `✅ ${data.user.name}님이 반에 추가되었습니다`, vi: `✅ Đã thêm ${data.user.name} vào lớp học` }) });
+      setInviteMsg({ ok: true, text: tr({ en: `${data.user.name} has been added to the class`, my: `${data.user.name} ကို class ထဲ ထည့်ပြီးပါပြီ`, ko: `${data.user.name}님이 반에 추가되었습니다`, vi: `Đã thêm ${data.user.name} vào lớp học` }) });
       setInviteEmail("");
       // refresh members
       const res = await API.get(`/classroom/classes/${id}/members`);
@@ -1120,7 +1120,7 @@ export default function ClassDetail() {
         // Teaching quietly has nothing real to work from and starts guessing
         // from just the title.
         if (matData.warning) {
-          alert(`⚠️ ${matData.warning}\n\nAI Study Mentor and Voice Teaching need readable text from the file to work correctly for this lesson.`);
+          alert(`${matData.warning}\n\nAI Study Mentor and Voice Teaching need readable text from the file to work correctly for this lesson.`);
         }
         // Optionally create a linked assignment in the same action
         if (linkedAssign && linkedAssign.title.trim()) {
@@ -1156,7 +1156,7 @@ export default function ClassDetail() {
   if (loading) return (
     <div style={layout}>
       <Sidebar />
-      <main style={{ marginLeft: "240px", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <main style={{ marginLeft: "var(--sidebar-w)", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <p style={{ color: "var(--text-faint)" }}>Loading...</p>
       </main>
     </div>
@@ -1165,7 +1165,7 @@ export default function ClassDetail() {
   if (!classInfo) return (
     <div style={layout}>
       <Sidebar />
-      <main style={{ marginLeft: "240px", padding: "32px" }}>
+      <main style={{ marginLeft: "var(--sidebar-w)", padding: "32px" }}>
         <button onClick={() => navigate("/classroom")} style={backBtn}>← Back</button>
         <p style={{ color: "#ef4444", marginTop: "16px" }}>Class not found.</p>
       </main>
@@ -1175,7 +1175,7 @@ export default function ClassDetail() {
   return (
     <div style={layout}>
       <Sidebar />
-      <div style={{ marginLeft: "240px", flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <div style={{ marginLeft: "var(--sidebar-w)", flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
 
         {/* Header */}
         <div style={topHeader}>
@@ -1212,7 +1212,7 @@ export default function ClassDetail() {
             <div style={{ marginBottom: "20px", display: "flex", flexDirection: "column", gap: "10px" }}>
               {classNotices.map(n => (
                 <div key={n.id} style={{ display: "flex", gap: "12px", background: "rgba(251,146,60,0.12)", border: "1px solid rgba(251,146,60,0.4)", borderRadius: "14px", padding: "14px 16px", alignItems: "flex-start" }}>
-                  <span style={{ fontSize: "20px", flexShrink: 0 }}>⚠️</span>
+                  <span style={{ fontSize: "20px", flexShrink: 0 }}><Icon name="alert" size="1em" /></span>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--text)" }}>{n.title}</div>
                     <div style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "4px", lineHeight: 1.5 }}>{n.message}</div>
@@ -1220,7 +1220,7 @@ export default function ClassDetail() {
                       {new Date(n.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>
-                  <button onClick={() => dismissNotice(n.id)} style={{ background: "none", border: "none", color: "#9A3412", fontSize: "14px", cursor: "pointer", flexShrink: 0, padding: "0 4px" }}>✕</button>
+                  <button onClick={() => dismissNotice(n.id)} style={{ background: "none", border: "none", color: "#9A3412", fontSize: "14px", cursor: "pointer", flexShrink: 0, padding: "0 4px" }}><Icon name="x" size="1em" /></button>
                 </div>
               ))}
             </div>
@@ -1262,7 +1262,7 @@ export default function ClassDetail() {
                     <div style={{ position: "relative", marginTop: "12px", borderRadius: "12px", overflow: "hidden", display: "inline-block", maxWidth: "100%" }}>
                       <img src={postImagePreview} alt="preview" style={{ maxWidth: "100%", maxHeight: "300px", borderRadius: "12px", display: "block" }} />
                       <button onClick={() => { setPostImage(null); URL.revokeObjectURL(postImagePreview); setPostImagePreview(null); }}
-                        style={{ position: "absolute", top: "8px", right: "8px", background: "rgba(0,0,0,0.55)", border: "none", borderRadius: "50%", width: "28px", height: "28px", color: "#fff", fontSize: "14px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+                        style={{ position: "absolute", top: "8px", right: "8px", background: "rgba(0,0,0,0.55)", border: "none", borderRadius: "50%", width: "28px", height: "28px", color: "#fff", fontSize: "14px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="x" size="1em" /></button>
                     </div>
                   )}
 
@@ -1272,7 +1272,7 @@ export default function ClassDetail() {
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                         {/* Photo button */}
                         <label style={{ display: "flex", alignItems: "center", gap: "6px", cursor: "pointer", fontSize: "13px", color: "var(--text-muted)", padding: "6px 10px", borderRadius: "8px", background: "var(--surface-alt)" }}>
-                          <span>🖼</span> Photo
+                          <span><Icon name="image" size="1em" /></span> Photo
                           <input type="file" accept="image/*" style={{ display: "none" }} onChange={e => {
                             const f = e.target.files[0];
                             if (!f) return;
@@ -1294,7 +1294,7 @@ export default function ClassDetail() {
                   {!announcement.trim() && !postImage && (
                     <div style={{ display: "flex", gap: "8px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border)" }}>
                       <label style={{ display: "flex", alignItems: "center", gap: "6px", cursor: "pointer", fontSize: "13px", color: "var(--text-muted)", padding: "7px 14px", borderRadius: "8px", background: "var(--surface-alt)", flex: 1, justifyContent: "center" }}>
-                        <span>🖼</span> Photo / Video
+                        <span><Icon name="image" size="1em" /></span> Photo / Video
                         <input type="file" accept="image/*,video/*" style={{ display: "none" }} onChange={e => {
                           const f = e.target.files[0];
                           if (!f) return;
@@ -1309,7 +1309,7 @@ export default function ClassDetail() {
                 </div>
 
                 {posts.length === 0
-                  ? <div style={{ textAlign: "center", padding: "48px 0", color: "var(--text-faint)" }}><div style={{ fontSize: "32px", marginBottom: "8px" }}>📢</div><p>No posts yet.</p></div>
+                  ? <div style={{ textAlign: "center", padding: "48px 0", color: "var(--text-faint)" }}><div style={{ fontSize: "32px", marginBottom: "8px" }}><Icon name="megaphone" size="1em" /></div><p>No posts yet.</p></div>
                   : posts.map(post => (
                     <PostCard key={post.id} post={post} myName={myName} myId={myId} isTeacher={isTeacher}
                       onEdit={p => setEditingPost({ id: p.id, content: p.content })}
@@ -1358,7 +1358,7 @@ export default function ClassDetail() {
                     <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--text)", marginBottom: "10px" }}>Important</div>
                     {posts.slice(0, 2).map(p => (
                       <div key={p.id} style={{ display: "flex", gap: "8px", alignItems: "flex-start", padding: "6px 0", borderBottom: "1px solid var(--surface-alt)" }}>
-                        <span style={{ fontSize: "13px" }}>⭐</span>
+                        <span style={{ fontSize: "13px" }}><Icon name="star-filled" size="1em" /></span>
                         <span style={{ fontSize: "12px", color: "var(--text-muted)", lineHeight: 1.4 }}>{p.content?.slice(0, 55)}{p.content?.length > 55 ? "…" : ""}</span>
                       </div>
                     ))}
@@ -1402,13 +1402,13 @@ export default function ClassDetail() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
                     {/* AI Tutor status chip */}
                     <button onClick={() => setTutorSetupOpen(true)} style={{ display: "flex", alignItems: "center", gap: "8px", background: tutorConfig?.enabled ? "rgba(34,197,94,0.12)" : "var(--surface-alt)", border: `1.5px solid ${tutorConfig?.enabled ? "rgba(34,197,94,0.4)" : "var(--border)"}`, borderRadius: "20px", padding: "6px 14px", fontSize: "12px", fontWeight: 700, color: tutorConfig?.enabled ? "#22c55e" : "var(--text-muted)", cursor: "pointer" }}>
-                      🤖 AI Tutor {tutorConfig?.enabled ? "● Active" : "Setup"}
+                      <Icon name="bot" size="1em" /> AI Tutor {tutorConfig?.enabled ? "● Active" : "Setup"}
                     </button>
                     <div style={{ display: "flex", gap: "8px" }}>
                       <button onClick={() => setAssignModal(true)} style={{ background: "var(--surface)", color: "var(--primary)", border: "1.5px solid var(--primary)", borderRadius: "8px", padding: "8px 16px", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}>
                         + Assignment
                       </button>
-                      <button onClick={() => setUploadModal(true)} style={{ background: "var(--primary)", color: "#fff", border: "none", borderRadius: "8px", padding: "8px 16px", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}>
+                      <button onClick={() => setUploadModal(true)} style={{ background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "8px", padding: "8px 16px", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}>
                         + Material
                       </button>
                     </div>
@@ -1480,7 +1480,7 @@ export default function ClassDetail() {
                             ? <div style={{ fontSize: "13px", color: "var(--text-faint)" }}>No class comments yet.</div>
                             : comments.map(c => (
                               <div key={c.id} style={{ display: "flex", gap: "10px", marginBottom: "14px" }}>
-                                <div style={{ width: "32px", height: "32px", background: "var(--primary)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "13px", fontWeight: 700, color: "#fff" }}>
+                                <div style={{ width: "32px", height: "32px", background: "var(--primary)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "13px", fontWeight: 700, color: "var(--primary-ink)" }}>
                                   {c.author_name?.[0]?.toUpperCase()}
                                 </div>
                                 <div style={{ flex: 1 }}>
@@ -1495,7 +1495,7 @@ export default function ClassDetail() {
                             ))
                           }
                           <div style={{ display: "flex", gap: "10px", marginTop: "12px", alignItems: "center" }}>
-                            <div style={{ width: "32px", height: "32px", background: "var(--primary)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "13px", fontWeight: 700, color: "#fff" }}>
+                            <div style={{ width: "32px", height: "32px", background: "var(--primary)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "13px", fontWeight: 700, color: "var(--primary-ink)" }}>
                               {members.find(m => !m.is_teacher)?.name?.[0]?.toUpperCase() || "S"}
                             </div>
                             <input placeholder="Add class comment..." value={commentInput} onChange={e => setCommentInput(e.target.value)}
@@ -1749,7 +1749,7 @@ export default function ClassDetail() {
                                       <div style={{ display: "flex", gap: "3px" }}>
                                         <button onClick={e => { e.stopPropagation(); setTopicModal({ type: "assignment", id: a.id, current: a.topic || "" }); setTopicInput(a.topic || ""); }} style={{ display: "flex", padding: "2px 6px", background: "var(--surface-alt)", border: "none", borderRadius: "6px", cursor: "pointer" }} title="Set topic"><Icon name="opened-folder" size={12} alt="" /></button>
                                         <button onClick={e => { e.stopPropagation(); openSubmissionStats(a.id); }} style={{ display: "flex", padding: "2px 6px", background: "var(--primary-tint)", border: "none", borderRadius: "6px", cursor: "pointer" }} title="Submission stats"><Icon name="bar-chart" size={12} alt="" /></button>
-                                        {a.is_draft && <button onClick={e => { e.stopPropagation(); publishDraft(a.id); }} style={{ fontSize: "10px", fontWeight: 700, color: "#fff", background: "var(--primary)", border: "none", padding: "2px 8px", borderRadius: "10px", cursor: "pointer" }}>Publish</button>}
+                                        {a.is_draft && <button onClick={e => { e.stopPropagation(); publishDraft(a.id); }} style={{ fontSize: "10px", fontWeight: 700, color: "var(--primary-ink)", background: "var(--primary)", border: "none", padding: "2px 8px", borderRadius: "10px", cursor: "pointer" }}>Publish</button>}
                                       </div>
                                     )}
                                   </div>
@@ -2260,7 +2260,7 @@ export default function ClassDetail() {
                   { key: "summary",    icon: "clipboard", title: "Auto-Summary",       desc: "Generate a 5-bullet summary of this material." },
                   { key: "quiz",       icon: "question-mark", title: "Practice Quiz",      desc: "3-question flash quiz based on this material." },
                   { key: "chat",       icon: "chat", title: "Level_Up Chat",      desc: "Ask questions at your own pace with AI powered answers." },
-                  ...(tutorConfig?.enabled ? [{ key: "tutor", icon: "bot", title: "🎓 AI Tutor", desc: "Hint-only mode — teacher configured. AI guides you with clues, never gives direct answers." }] : []),
+                  ...(tutorConfig?.enabled ? [{ key: "tutor", icon: "bot", title: "AI Tutor", desc: "Hint-only mode — teacher configured. AI guides you with clues, never gives direct answers." }] : []),
                 ].map(f => (
                   <div
                     key={f.key}
@@ -2378,7 +2378,7 @@ export default function ClassDetail() {
                             {gradesData.rows.map(row => (
                               <th key={row.student_id} style={{ padding: "10px 8px", textAlign: "center", fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", borderBottom: "1px solid var(--border)", minWidth: "90px" }}>
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-                                  <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700 }}>
+                                  <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700 }}>
                                     {row.name[0].toUpperCase()}
                                   </div>
                                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "80px", display: "block" }}>{row.name}</span>
@@ -2411,7 +2411,7 @@ export default function ClassDetail() {
                                       </div>
                                     ) : (
                                       <span style={{ fontSize: "15px", color: g?.status === "turned_in" || g?.status === "late" ? "var(--primary)" : "var(--border)" }}>
-                                        {g?.status === "turned_in" ? "✓" : g?.status === "late" ? "⏰" : "—"}
+                                        {g?.status === "turned_in" ? <Icon name="checkmark" size={15} /> : g?.status === "late" ? <Icon name="clock" size={15} /> : "—"}
                                       </span>
                                     )}
                                   </td>
@@ -2487,7 +2487,7 @@ export default function ClassDetail() {
                         ) : (
                           <div style={{ display: "flex", flexDirection: "column" }}>
                             {leaveRequests.map((req, i) => {
-                              const icons = { medical: "🩺", family: "👪", travel: "✈️", other: "📝" };
+                              const icons = { medical: "stethoscope", family: "family", travel: "plane", other: "note" };
                               const reasonLabels = { medical: tr({ en: "Medical", my: "ကျန်းမာရေး", ko: "병가", vi: "Lý do sức khỏe" }), family: tr({ en: "Family", my: "မိသားစု", ko: "가족", vi: "Gia đình" }), travel: tr({ en: "Travel", my: "ခရီးသွား", ko: "여행", vi: "Đi lại" }), other: tr({ en: "Other", my: "အခြား", ko: "기타", vi: "Khác" }) };
                               const fromD = req.from_date?.slice(0,10);
                               const toD = req.to_date?.slice(0,10);
@@ -2498,7 +2498,7 @@ export default function ClassDetail() {
                                 <div key={req.id} onClick={() => setLeaveDetailModal(req)} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 0", borderBottom: i < leaveRequests.length - 1 ? "1px solid var(--border)" : "none", cursor: "pointer", borderRadius: "8px" }}
                                   onMouseEnter={e => e.currentTarget.style.background = "var(--surface-alt)"}
                                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                                  <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", flexShrink: 0 }}>{icons[req.reason_type] || "📝"}</div>
+                                  <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", flexShrink: 0 }}><Icon name={icons[req.reason_type] || "note"} size={18} style={{ color: "var(--primary-text)" }} /></div>
                                   <div style={{ flex: 1, minWidth: 0 }}>
                                     <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--text)" }}>{req.student_name || "Student"}</div>
                                     <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "1px" }}>{reasonLabels[req.reason_type] || req.reason_type} · {dateStr}</div>
@@ -2639,7 +2639,7 @@ export default function ClassDetail() {
                           <div style={{ flex: 1, overflowY: "auto", padding: "2px 10px 12px" }}>
                             {(attendanceSessions || []).length === 0 ? (
                               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "180px", color: "#A6A6BF" }}>
-                                <div style={{ fontSize: "26px", marginBottom: "8px" }}>📋</div>
+                                <div style={{ fontSize: "26px", marginBottom: "8px" }}><Icon name="clipboard" size="1em" /></div>
                                 <div style={{ fontSize: "13px", fontWeight: 600 }}>{tr({ en: "No sessions yet", my: "Session မရှိသေးပါ", ko: "아직 세션이 없습니다", vi: "Chưa có buổi học nào" })}</div>
                                 <div style={{ fontSize: "11px", marginTop: "4px" }}>{tr({ en: "Pick a date on the calendar to create one", my: "Calendar မှ နေ့ရက် ရွေး ဖန်တီးပါ", ko: "캘린더에서 날짜를 선택해 생성하세요", vi: "Chọn ngày trên lịch để tạo buổi học" })}</div>
                               </div>
@@ -2696,7 +2696,7 @@ export default function ClassDetail() {
                                               }} style={{ fontSize: "11px", fontWeight: 700, color: "#5B5FE9", background: "transparent", border: "none", cursor: "pointer", padding: "0 4px" }}>
                                                 {tr({ en: "Save", my: "သိမ်း", ko: "저장", vi: "Lưu" })}
                                               </button>
-                                              <button onClick={() => setRenamingSessionId(null)} style={{ fontSize: "11px", color: "#A6A6BF", background: "transparent", border: "none", cursor: "pointer", padding: "0 2px" }}>✕</button>
+                                              <button onClick={() => setRenamingSessionId(null)} style={{ fontSize: "11px", color: "#A6A6BF", background: "transparent", border: "none", cursor: "pointer", padding: "0 2px" }}><Icon name="x" size="1em" /></button>
                                             </div>
                                           ) : (
                                             <div onClick={() => openAttendanceSession(s.id, Number(s.total) > 0)}
@@ -2719,7 +2719,7 @@ export default function ClassDetail() {
                                                 <span style={{ fontSize: "10px", fontWeight: 700, padding: "3px 8px", borderRadius: "999px",
                                                   background: Number(s.total) > 0 ? "rgba(34,197,94,0.12)" : "rgba(249,115,22,0.12)",
                                                   color: Number(s.total) > 0 ? "#22c55e" : "#f97316" }}>
-                                                  {Number(s.total) > 0 ? (tr({ en: "Taken ✓", my: "မှတ်ပြီး", ko: "기록됨 ✓", vi: "Đã điểm danh ✓" })) : (tr({ en: "Pending", my: "မမှတ်ရသေး", ko: "미기록", vi: "Chưa ghi nhận" }))}
+                                                  {Number(s.total) > 0 ? (tr({ en: "Taken ", my: "မှတ်ပြီး", ko: "기록됨 ", vi: "Đã điểm danh " })) : (tr({ en: "Pending", my: "မမှတ်ရသေး", ko: "미기록", vi: "Chưa ghi nhận" }))}
                                                 </span>
                                                 {/* ⋮ menu button */}
                                                 <button onClick={e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); setSessCtxMenu({ id: s.id, x: r.right - 180, y: r.bottom + 4 }); }}
@@ -2770,7 +2770,7 @@ export default function ClassDetail() {
                         {myAttendance.rate !== null && myAttendance.rate < 85 && (
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: "14px", padding: "14px 18px" }}>
                             <div>
-                              <div style={{ fontSize: "13px", fontWeight: 700, color: "#ef4444" }}>⚠ {tr({ en: "Attendance below requirement", my: "တက်ရောက်မှုနှုန်း လိုအပ်ချက်အောက်", ko: "출석률 기준 미달", vi: "Tỷ lệ tham dự dưới yêu cầu" })}</div>
+                              <div style={{ fontSize: "13px", fontWeight: 700, color: "#ef4444" }}><Icon name="alert" size="1em" /> {tr({ en: "Attendance below requirement", my: "တက်ရောက်မှုနှုန်း လိုအပ်ချက်အောက်", ko: "출석률 기준 미달", vi: "Tỷ lệ tham dự dưới yêu cầu" })}</div>
                               <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "3px" }}>{tr({ en: `Your attendance is at ${rate}%, below the 85% minimum.`, my: `တက်ရောက်မှုနှုန်း ${rate}% ဖြစ်ပြီး 85% လိုအပ်ချက်အောက်ဖြစ်နေသည်။`, ko: `출석률이 ${rate}%로 최소 기준인 85%에 미달합니다.`, vi: `Tỷ lệ tham dự của bạn là ${rate}%, dưới mức tối thiểu 85%.` })}</div>
                             </div>
                             <button style={{ background: "#dc2626", color: "#fff", border: "none", padding: "8px 14px", borderRadius: "9px", fontSize: "11.5px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", marginLeft: "14px" }}>
@@ -2940,19 +2940,19 @@ export default function ClassDetail() {
                           <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "16px", padding: "18px 20px" }}>
                             <div style={{ fontSize: "13.5px", fontWeight: 700, color: "var(--text)", marginBottom: "4px" }}>{tr({ en: "My leave requests", my: "ကျွန်တော်/ကျွန်မ ကြိုတင်တောင်းဆိုချက်များ", ko: "내 휴가 신청 내역", vi: "Đơn xin nghỉ của tôi" })}</div>
                             {leaveHistory.map((req, i) => {
-                              const icons = { medical: "🩺", family: "👪", travel: "✈️", other: "📝" };
+                              const icons = { medical: "stethoscope", family: "family", travel: "plane", other: "note" };
                               const reasonLabels = { medical: tr({ en: "Medical", my: "ကျန်းမာရေး", ko: "병가", vi: "Lý do sức khỏe" }), family: tr({ en: "Family event", my: "မိသားစု", ko: "가족 행사", vi: "Việc gia đình" }), travel: tr({ en: "Travel", my: "ခရီးသွား", ko: "여행", vi: "Đi lại" }), other: tr({ en: "Other", my: "အခြား", ko: "기타", vi: "Khác" }) };
                               const rType = req.reason_type || req.reasonType || "other";
                               const fromD = req.from_date || req.from;
                               const toD = req.to_date || req.to;
                               return (
                                 <div key={i} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "13px 0", borderBottom: i < leaveHistory.length - 1 ? "1px solid var(--border)" : "none" }}>
-                                  <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", flexShrink: 0 }}>{icons[rType] || "📝"}</div>
+                                  <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", flexShrink: 0 }}><Icon name={icons[rType] || "note"} size={18} style={{ color: "var(--primary-text)" }} /></div>
                                   <div style={{ flex: 1 }}>
                                     <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--text)" }}>{reasonLabels[rType]} — {classInfo?.name || ""}</div>
                                     <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "1px" }}>{fromD === toD ? new Date(fromD + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : `${new Date(fromD + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${new Date(toD + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`}</div>
                                     {req.attachment && (
-                                      <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "1px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>📎 {req.attachment.name}</div>
+                                      <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "1px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}><Icon name="attach" size="1em" /> {req.attachment.name}</div>
                                     )}
                                   </div>
                                   <div style={{ textAlign: "right", flexShrink: 0 }}>
@@ -3043,7 +3043,7 @@ export default function ClassDetail() {
                         {leaveModal === "confirm" && (
                           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1100 }}>
                             <div style={{ background: "var(--surface)", borderRadius: "16px", width: "360px", overflow: "hidden", boxShadow: "0 24px 60px rgba(15,23,42,0.2)", padding: "34px 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "12px" }}>
-                              <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "rgba(34,197,94,0.15)", color: "#22c55e", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px" }}>✓</div>
+                              <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "rgba(34,197,94,0.15)", color: "#22c55e", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px" }}><Icon name="checkmark" size="1em" /></div>
                               <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text)" }}>{tr({ en: "Request sent", my: "တောင်းဆိုချက် ပေးပို့ပြီး", ko: "요청이 전송되었습니다", vi: "Đã gửi yêu cầu" })}</div>
                               <div style={{ fontSize: "12px", color: "var(--text-faint)", maxWidth: "270px" }}>{tr({ en: "Your teacher will review this request. You'll be notified once it's approved or declined.", my: "ဆရာ/ဆရာမ စစ်ဆေးပြီး အတည်ပြုချက် သို့မဟုတ် ငြင်းပယ်ချက် ပြန်ကြားပါမည်။", ko: "선생님이 이 요청을 검토할 예정이에요. 승인 또는 반려되면 알려드릴게요.", vi: "Giáo viên sẽ xem xét yêu cầu này. Bạn sẽ được thông báo khi được duyệt hoặc từ chối." })}</div>
                               <button onClick={() => setLeaveModal(null)} style={{ background: "var(--surface)", color: "var(--text-muted)", border: "1px solid var(--border)", borderRadius: "9px", padding: "9px 20px", fontSize: "12px", fontWeight: 600, cursor: "pointer", marginTop: "4px" }}>{tr({ en: "Done", my: "ပြီးပြီ", ko: "완료", vi: "Xong" })}</button>
@@ -3060,7 +3060,7 @@ export default function ClassDetail() {
               {/* Leave Request Detail Modal (teacher) */}
               {leaveDetailModal && (() => {
                 const req = leaveDetailModal;
-                const icons = { medical: "🩺", family: "👪", travel: "✈️", other: "📝" };
+                const icons = { medical: "stethoscope", family: "family", travel: "plane", other: "note" };
                 const reasonLabels = { medical: tr({ en: "Medical", my: "ကျန်းမာရေး", ko: "병가", vi: "Lý do sức khỏe" }), family: tr({ en: "Family event", my: "မိသားစု", ko: "가족 행사", vi: "Việc gia đình" }), travel: tr({ en: "Travel", my: "ခရီးသွား", ko: "여행", vi: "Đi lại" }), other: tr({ en: "Other", my: "အခြား", ko: "기타", vi: "Khác" }) };
                 const fromD = req.from_date?.slice(0,10);
                 const toD = req.to_date?.slice(0,10);
@@ -3075,7 +3075,7 @@ export default function ClassDetail() {
                       {/* Header */}
                       <div style={{ padding: "20px 24px 16px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                          <div style={{ width: "42px", height: "42px", borderRadius: "50%", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px" }}>{icons[req.reason_type] || "📝"}</div>
+                          <div style={{ width: "42px", height: "42px", borderRadius: "50%", background: "var(--primary-tint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px" }}><Icon name={icons[req.reason_type] || "note"} size={18} style={{ color: "var(--primary-text)" }} /></div>
                           <div>
                             <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text)" }}>{req.student_name || "Student"}</div>
                             <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "1px" }}>{req.student_email || ""}</div>
@@ -3123,7 +3123,7 @@ export default function ClassDetail() {
                                 </a>
                               ) : (
                                 <a href={url} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: "10px", background: "var(--surface-alt)", border: "1px solid var(--border)", borderRadius: "10px", padding: "12px 14px", textDecoration: "none" }}>
-                                  <span style={{ fontSize: "20px" }}>📄</span>
+                                  <span style={{ fontSize: "20px" }}><Icon name="file" size="1em" /></span>
                                   <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--primary)" }}>{tr({ en: "View attached file", my: "ဖိုင်ကြည့်ရန်", ko: "첨부 파일 보기", vi: "Xem tệp đính kèm" })}</span>
                                 </a>
                               )}
@@ -3183,7 +3183,7 @@ export default function ClassDetail() {
                     </div>
                     <div style={{ display: "flex", gap: "10px", marginTop: "20px", justifyContent: "flex-end" }}>
                       <button onClick={() => setNewSessionModal(false)} style={{ background: "var(--surface-alt)", color: "var(--text-muted)", border: "none", borderRadius: "8px", padding: "9px 18px", fontWeight: 600, cursor: "pointer" }}>{tr({ en: "Cancel", my: "မလုပ်တော့ပါ", ko: "취소", vi: "Hủy" })}</button>
-                      <button onClick={createAttendanceSession} style={{ background: "var(--primary)", color: "#fff", border: "none", borderRadius: "8px", padding: "9px 18px", fontWeight: 700, cursor: "pointer" }}>{tr({ en: "Create", my: "ဖန်တီးမည်", ko: "생성", vi: "Tạo" })}</button>
+                      <button onClick={createAttendanceSession} style={{ background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "8px", padding: "9px 18px", fontWeight: 700, cursor: "pointer" }}>{tr({ en: "Create", my: "ဖန်တီးမည်", ko: "생성", vi: "Tạo" })}</button>
                     </div>
                   </div>
                 </div>
@@ -3235,7 +3235,7 @@ export default function ClassDetail() {
                           {tr({ en: "Cancel", my: "မလုပ်တော့", ko: "취소", vi: "Hủy" })}
                         </button>
                         <button onClick={saveAttendance} disabled={savingAttendance}
-                          style={{ padding: "8px 22px", borderRadius: "8px", border: "none", background: "var(--primary)", color: "#fff", fontSize: "13px", fontWeight: 700, cursor: savingAttendance ? "default" : "pointer" }}>
+                          style={{ padding: "8px 22px", borderRadius: "8px", border: "none", background: "var(--primary)", color: "var(--primary-ink)", fontSize: "13px", fontWeight: 700, cursor: savingAttendance ? "default" : "pointer" }}>
                           {savingAttendance ? (tr({ en: "Saving…", my: "သိမ်းနေသည်…", ko: "저장 중…", vi: "Đang lưu…" })) : tr({ en: "Save", my: "သိမ်းမည်", ko: "저장", vi: "Lưu" })}
                         </button>
                       </>
@@ -3247,8 +3247,8 @@ export default function ClassDetail() {
                 {isSavedSession && (
                   <div style={{ padding: "10px 28px", background: attendanceModalEditMode ? "rgba(217,119,6,0.07)" : "rgba(91,95,233,0.06)", borderBottom: "1px solid var(--border)", flexShrink: 0, fontSize: "12px", fontWeight: 600, color: attendanceModalEditMode ? "#D97706" : "#5B5FE9" }}>
                     {attendanceModalEditMode
-                      ? (tr({ en: "✏️ Editing — changes will update the saved record", my: "✏️ ပြင်နေသည် — သိမ်းမှ record ပြောင်းမည်", ko: "✏️ 수정 중 — 저장하면 기록이 변경됩니다", vi: "✏️ Đang chỉnh sửa — thay đổi sẽ cập nhật hồ sơ đã lưu" }))
-                      : (tr({ en: "🔒 Viewing saved record", my: "🔒 မှတ်ပြီးသော record ကြည့်နေသည်", ko: "🔒 저장된 기록 보는 중", vi: "🔒 Đang xem hồ sơ đã lưu" }))}
+                      ? (tr({ en: "Editing — changes will update the saved record", my: "ပြင်နေသည် — သိမ်းမှ record ပြောင်းမည်", ko: "수정 중 — 저장하면 기록이 변경됩니다", vi: "Đang chỉnh sửa — thay đổi sẽ cập nhật hồ sơ đã lưu" }))
+                      : (tr({ en: "Viewing saved record", my: "မှတ်ပြီးသော record ကြည့်နေသည်", ko: "저장된 기록 보는 중", vi: "Đang xem hồ sơ đã lưu" }))}
                     {attendanceModalEditMode && changedCount > 0 && (
                       <span style={{ marginLeft: "12px", fontWeight: 400, color: "#D97706" }}>
                         · {changedCount} {tr({ en: "changed", my: "ပြောင်းလဲပြီ", ko: "변경됨", vi: "đã thay đổi" })}
@@ -3261,14 +3261,14 @@ export default function ClassDetail() {
                 {attendanceModalEditMode && (
                   <div style={{ padding: "12px 28px", display: "flex", gap: "10px", alignItems: "center", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
                     <div style={{ flex: 1, maxWidth: "400px", display: "flex", alignItems: "center", gap: "8px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", padding: "8px 14px" }}>
-                      <span style={{ color: "var(--text-faint)" }}>🔍</span>
+                      <span style={{ color: "var(--text-faint)" }}><Icon name="search" size="1em" /></span>
                       <input value={attendanceSearchQuery} onChange={e => setAttendanceSearchQuery(e.target.value)}
                         placeholder={tr({ en: "Search student…", my: "ကျောင်းသား ရှာပါ…", ko: "학생 검색…", vi: "Tìm học sinh…" })}
                         style={{ border: "none", background: "transparent", outline: "none", fontSize: "13px", color: "var(--text)", width: "100%" }} />
                     </div>
                     <button onClick={() => { const all = {}; activeSession.records.forEach(r => { all[r.student_id] = "present"; }); setSessionRecords(all); }}
                       style={{ fontSize: "12px", fontWeight: 600, color: "#5B5FE9", background: "var(--primary-tint)", border: "none", borderRadius: "10px", padding: "10px 16px", cursor: "pointer", whiteSpace: "nowrap" }}>
-                      {tr({ en: "✓ Mark all present", my: "✓ အားလုံး တက်ရောက်", ko: "✓ 전체 출석 처리", vi: "✓ Đánh dấu tất cả có mặt" })}
+                      {tr({ en: "Mark all present", my: "အားလုံး တက်ရောက်", ko: "전체 출석 처리", vi: "Đánh dấu tất cả có mặt" })}
                     </button>
                   </div>
                 )}
@@ -3278,7 +3278,7 @@ export default function ClassDetail() {
                   <div style={{ maxWidth: "860px", margin: "0 auto", padding: "12px 20px 80px" }}>
                     {filteredRecords.length === 0 ? (
                       <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-faint)" }}>
-                        <div style={{ fontSize: "30px", marginBottom: "10px" }}>🔍</div>
+                        <div style={{ fontSize: "30px", marginBottom: "10px" }}><Icon name="search" size="1em" /></div>
                         <div style={{ fontSize: "14px", fontWeight: 600 }}>
                           {activeSession.records.length === 0
                             ? (tr({ en: "No students enrolled.", my: "ကျောင်းသား မရှိသေးပါ", ko: "등록된 학생이 없습니다.", vi: "Chưa có học sinh nào." }))
@@ -3343,7 +3343,7 @@ export default function ClassDetail() {
                     setAttendanceSearchQuery("");
                     setAttendanceModalEditMode(false);
                   }} style={{ fontSize: "12.5px", fontWeight: 600, color: "#E1483F", background: "transparent", border: "1px solid #E1483F", borderRadius: "8px", padding: "8px 16px", cursor: "pointer" }}>
-                    🗑 {tr({ en: "Delete session", my: "Session ဖျက်မည်", ko: "세션 삭제", vi: "Xóa buổi học" })}
+                    <Icon name="trash" size="1em" /> {tr({ en: "Delete session", my: "Session ဖျက်မည်", ko: "세션 삭제", vi: "Xóa buổi học" })}
                   </button>
                 </div>
               </div>
@@ -3401,7 +3401,7 @@ export default function ClassDetail() {
                     >
                       {/* Name */}
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-                        <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
+                        <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
                           {row.name[0].toUpperCase()}
                         </div>
                         <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{row.name}</div>
@@ -3423,7 +3423,7 @@ export default function ClassDetail() {
                         <div style={{ textAlign: "center" }}>
                           <button onClick={e => { e.stopPropagation(); setNotePanel(row); setNoteCategory("concern"); setNoteMessage(""); }}
                             style={{ width: "24px", height: "24px", borderRadius: "7px", background: "var(--primary-tint)", color: "var(--primary)", border: "none", cursor: "pointer", fontSize: "12px", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
-                            ✎
+                            <Icon name="edit" size="1em" />
                           </button>
                         </div>
                       )}
@@ -3445,7 +3445,7 @@ export default function ClassDetail() {
                           <div style={{ fontSize: "15px", fontWeight: 700, color: "#fff" }}>{selectedStudent.name}</div>
                           <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.8)", marginTop: "2px" }}>Student</div>
                         </div>
-                        <button onClick={() => setSelectedStudent(null)} style={{ background: "rgba(255,255,255,0.2)", border: "none", borderRadius: "8px", color: "#fff", fontSize: "14px", cursor: "pointer", padding: "4px 8px" }}>✕</button>
+                        <button onClick={() => setSelectedStudent(null)} style={{ background: "rgba(255,255,255,0.2)", border: "none", borderRadius: "8px", color: "#fff", fontSize: "14px", cursor: "pointer", padding: "4px 8px" }}><Icon name="x" size="1em" /></button>
                       </div>
 
                       <div style={{ padding: "16px 18px" }}>
@@ -3479,7 +3479,7 @@ export default function ClassDetail() {
                         {/* Note button */}
                         <button onClick={() => { setNotePanel(selectedStudent); setNoteCategory("reminder"); setNoteMessage(""); }}
                           style={{ ...btnOutline, marginTop: "14px", fontSize: "12px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
-                          ✎ Send a note
+                          <Icon name="edit" size="1em" /> Send a note
                         </button>
                       </div>
                     </div>
@@ -3615,9 +3615,9 @@ export default function ClassDetail() {
             <label style={lbl}>Category</label>
             <select value={noteCategory} onChange={e => setNoteCategory(e.target.value)}
               style={{ ...inp, marginBottom: "12px" }}>
-              <option value="concern">⚠ Attendance/Grade concern</option>
-              <option value="reminder">📌 General reminder</option>
-              <option value="positive">✅ Positive feedback</option>
+              <option value="concern"><Icon name="alert" size="1em" /> Attendance/Grade concern</option>
+              <option value="reminder"><Icon name="pin" size="1em" /> General reminder</option>
+              <option value="positive"><Icon name="check-circle" size="1em" /> Positive feedback</option>
             </select>
             <label style={lbl}>Message</label>
             <textarea value={noteMessage} onChange={e => setNoteMessage(e.target.value)}
@@ -3639,7 +3639,7 @@ export default function ClassDetail() {
         <div style={overlayStyle} onClick={() => { setInviteModal(false); setInviteMsg(null); setInviteEmail(""); }}>
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "420px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
-              <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)", margin: 0 }}>✉️ Invite Student</h3>
+              <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)", margin: 0 }}><Icon name="mail" size="1em" /> Invite Student</h3>
               <button onClick={() => { setInviteModal(false); setInviteMsg(null); setInviteEmail(""); }} style={{ background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "var(--text-faint)" }}>×</button>
             </div>
             <div style={{ fontSize: "13px", color: "var(--text-muted)", marginBottom: "14px" }}>
@@ -3767,7 +3767,7 @@ export default function ClassDetail() {
         <div style={overlayStyle} onClick={() => setEditingPost(null)}>
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "480px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
-              <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)", margin: 0 }}>✏️ Edit Announcement</h3>
+              <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)", margin: 0 }}><Icon name="edit" size="1em" /> Edit Announcement</h3>
               <button onClick={() => setEditingPost(null)} style={{ background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "var(--text-faint)" }}>×</button>
             </div>
             <textarea value={editingPost.content} onChange={e => setEditingPost(p => ({ ...p, content: e.target.value }))}
@@ -3935,26 +3935,26 @@ export default function ClassDetail() {
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "540px", maxHeight: "80vh", overflowY: "auto" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "20px" }}>
               <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--text)", margin: 0 }}>
-                {aiModal === "highlights" ? "✏️ Smart Highlighting" : aiModal === "summary" ? "📋 Auto-Summary" : "❓ Practice Quiz"}
+                {aiModal === "highlights" ? "Smart Highlighting" : aiModal === "summary" ? "Auto-Summary" : "Practice Quiz"}
               </h2>
               <button onClick={() => setAiModal(null)} style={{ background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "var(--text-faint)" }}>×</button>
             </div>
 
             {aiLoading ? (
               <div style={{ textAlign: "center", padding: "40px", color: "var(--text-faint)" }}>
-                <div style={{ fontSize: "32px", marginBottom: "12px" }}>🤖</div>
+                <div style={{ fontSize: "32px", marginBottom: "12px" }}><Icon name="bot" size="1em" /></div>
                 <p>AI is analyzing the material...</p>
               </div>
             ) : aiResult?.error ? (
               <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: "8px", padding: "16px", color: "#ef4444", fontSize: "14px" }}>
-                ⚠️ {aiResult.error}
+                <Icon name="alert" size="1em" /> {aiResult.error}
               </div>
             ) : aiModal === "highlights" && Array.isArray(aiResult) ? (
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {aiResult.map((item, i) => (
                   <div key={i} style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: "10px", padding: "12px 16px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-                      <div style={{ fontWeight: 700, color: "#92400e", fontSize: "14px" }}>🔑 {item.term}</div>
+                      <div style={{ fontWeight: 700, color: "#92400e", fontSize: "14px" }}><Icon name="key" size="1em" /> {item.term}</div>
                       {item.category && (
                         <span style={{ fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "#92400e", background: "rgba(251,191,36,0.25)", padding: "2px 7px", borderRadius: "999px" }}>
                           {item.category}
@@ -3978,7 +3978,7 @@ export default function ClassDetail() {
                   const isStructured = point && typeof point === "object";
                   return (
                     <div key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                      <div style={{ width: "24px", height: "24px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700, flexShrink: 0, marginTop: "2px" }}>
+                      <div style={{ width: "24px", height: "24px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700, flexShrink: 0, marginTop: "2px" }}>
                         {i + 1}
                       </div>
                       <div>
@@ -4007,7 +4007,7 @@ export default function ClassDetail() {
         <div style={overlayStyle} onClick={() => setTutorSetupOpen(false)}>
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "520px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px" }}>🤖</div>
+              <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px" }}><Icon name="bot" size="1em" /></div>
               <div>
                 <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)" }}>AI Tutor Setup</div>
                 <div style={{ fontSize: "12px", color: "var(--text-faint)" }}>Hint-only mode — students get clues, never direct answers</div>
@@ -4029,7 +4029,7 @@ export default function ClassDetail() {
 
             {/* Lesson context */}
             <div style={{ marginBottom: "14px" }}>
-              <label style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>📚 Lesson Context</label>
+              <label style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "6px" }}><Icon name="library" size="1em" /> Lesson Context</label>
               <textarea value={tutorForm.lesson_context} onChange={e => setTutorForm(f => ({ ...f, lesson_context: e.target.value }))}
                 placeholder="Describe what students are studying this week. e.g. 'Chapter 3: OOP in Java — classes, objects, inheritance. Students should understand encapsulation and polymorphism.'"
                 style={{ width: "100%", minHeight: "100px", border: "1.5px solid var(--border)", borderRadius: "10px", padding: "10px 14px", fontSize: "13px", color: "var(--text)", background: "var(--surface-alt)", fontFamily: "inherit", lineHeight: 1.6, resize: "vertical", outline: "none", boxSizing: "border-box" }} />
@@ -4037,14 +4037,14 @@ export default function ClassDetail() {
 
             {/* Homework context */}
             <div style={{ marginBottom: "20px" }}>
-              <label style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>📝 Homework Context (optional)</label>
+              <label style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "6px" }}><Icon name="note" size="1em" /> Homework Context (optional)</label>
               <textarea value={tutorForm.homework_context} onChange={e => setTutorForm(f => ({ ...f, homework_context: e.target.value }))}
                 placeholder="Describe current homework. e.g. 'Problem set on loops and arrays. Students must submit by Friday. No giving answers — only hint at approach.'"
                 style={{ width: "100%", minHeight: "80px", border: "1.5px solid var(--border)", borderRadius: "10px", padding: "10px 14px", fontSize: "13px", color: "var(--text)", background: "var(--surface-alt)", fontFamily: "inherit", lineHeight: 1.6, resize: "vertical", outline: "none", boxSizing: "border-box" }} />
             </div>
 
             <div style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.3)", borderRadius: "8px", padding: "10px 14px", marginBottom: "20px", fontSize: "12px", color: "#f59e0b" }}>
-              ⚠️ AI Tutor will NEVER give direct answers — it guides students with hints and questions only.
+              <Icon name="alert" size="1em" /> AI Tutor will NEVER give direct answers — it guides students with hints and questions only.
             </div>
 
             <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
@@ -4063,10 +4063,10 @@ export default function ClassDetail() {
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "520px", display: "flex", flexDirection: "column", height: "600px" }}>
             {/* Header */}
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-              <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>🎓</div>
+              <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}><Icon name="graduation-cap" size="1em" /></div>
               <div>
                 <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)" }}>AI Tutor</div>
-                <div style={{ fontSize: "11px", color: "#f59e0b", fontWeight: 600 }}>💡 Hint-only mode — I guide, you discover</div>
+                <div style={{ fontSize: "11px", color: "#f59e0b", fontWeight: 600 }}><Icon name="idea" size="1em" /> Hint-only mode — I guide, you discover</div>
               </div>
               <button onClick={() => setAiModal(null)} style={{ marginLeft: "auto", background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "var(--text-faint)" }}>×</button>
             </div>
@@ -4074,7 +4074,7 @@ export default function ClassDetail() {
             {/* Intro if no history */}
             {tutorHistory.length === 0 && (
               <div style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)", borderRadius: "12px", padding: "14px 16px", marginBottom: "12px", fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.6 }}>
-                <strong style={{ color: "var(--text)" }}>👋 {tr({ en: "Hi! I'm your AI Tutor.", my: "မင်္ဂလာပါ! ကျွန်တော် AI ဆရာ ဖြစ်ပါတယ်။", ko: "안녕하세요! 저는 여러분의 AI 튜터예요.", vi: "Xin chào! Tôi là Gia sư AI của bạn." })}</strong><br />
+                <strong style={{ color: "var(--text)" }}>{tr({ en: "Hi! I'm your AI Tutor.", my: "မင်္ဂလာပါ! ကျွန်တော် AI ဆရာ ဖြစ်ပါတယ်။", ko: "안녕하세요! 저는 여러분의 AI 튜터예요.", vi: "Xin chào! Tôi là Gia sư AI của bạn." })}</strong><br />
                 {lang === "en"
                   ? "I won't give you direct answers — but I'll give you hints and ask guiding questions to help you think it through. Ask me anything about the lesson or homework!"
                   : "တိုက်ရိုက် အဖြေမပေးဘူး — ဒါပေမဲ့ hint နဲ့ မေးခွန်းတွေနဲ့ သင်ကိုယ်တိုင် ရှာဖွေနိုင်အောင် ကူညီပေးမယ်။ သင်ခန်းစာ ဒါမှမဟုတ် အိမ်စာနဲ့ ပတ်သက်ပြီး ဘာမဆို မေးနိုင်တယ်!"}
@@ -4086,7 +4086,7 @@ export default function ClassDetail() {
               {tutorHistory.map((msg, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: msg.role === "user" ? "flex-end" : "flex-start", alignItems: "flex-end", gap: "8px" }}>
                   {msg.role === "assistant" && (
-                    <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", flexShrink: 0 }}>🎓</div>
+                    <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", flexShrink: 0 }}><Icon name="graduation-cap" size="1em" /></div>
                   )}
                   <div style={{ maxWidth: "80%", padding: "10px 14px", borderRadius: "14px", fontSize: "13.5px", lineHeight: 1.6,
                     background: msg.role === "user" ? "var(--primary)" : "var(--surface-alt)",
@@ -4100,7 +4100,7 @@ export default function ClassDetail() {
               ))}
               {tutorSending && (
                 <div style={{ display: "flex", gap: "8px", alignItems: "flex-end" }}>
-                  <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>🎓</div>
+                  <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}><Icon name="graduation-cap" size="1em" /></div>
                   <div style={{ background: "var(--surface-alt)", borderRadius: "14px", borderBottomLeftRadius: "4px", padding: "10px 14px", fontSize: "13px", color: "var(--text-faint)" }}>
                     {tr({ en: "Thinking of a hint...", my: "Hint ပြင်ဆင်နေသည်...", ko: "힌트를 생각하는 중...", vi: "Đang nghĩ gợi ý..." })}
                   </div>
@@ -4131,15 +4131,15 @@ export default function ClassDetail() {
           <div onClick={e => e.stopPropagation()} style={{ ...modalStyle, width: "520px", display: "flex", flexDirection: "column", height: levelUpLevel ? "600px" : "auto" }}>
             {/* Header */}
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
-              <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "linear-gradient(135deg,var(--primary),var(--primary-light))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>⚡</div>
+              <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "linear-gradient(135deg,var(--primary),var(--primary-light))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}><Icon name="zap" size="1em" /></div>
               <div>
                 <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)" }}>Level Up Chat</div>
                 {levelUpLevel && <div style={{ fontSize: "11px", color: "#22c55e", fontWeight: 600 }}>
                   ● {levelUpLevel === "beginner"
-                    ? tr({ en: "🌱 Beginner", my: "🌱 စတင်သင်", ko: "🌱 초급", vi: "🌱 Mới bắt đầu" })
+                    ? tr({ en: "Beginner", my: "စတင်သင်", ko: "초급", vi: "Mới bắt đầu" })
                     : levelUpLevel === "intermediate"
-                    ? tr({ en: "📘 Intermediate", my: "📘 တစ်ဝက်နားလည်", ko: "📘 중급", vi: "📘 Trung cấp" })
-                    : tr({ en: "🔥 Advanced", my: "🔥 နားလည်ပြီး", ko: "🔥 고급", vi: "🔥 Nâng cao" })} mode
+                    ? tr({ en: "Intermediate", my: "တစ်ဝက်နားလည်", ko: "중급", vi: "Trung cấp" })
+                    : tr({ en: "Advanced", my: "နားလည်ပြီး", ko: "고급", vi: "Nâng cao" })} mode
                 </div>}
               </div>
               <button onClick={() => { setAiModal(null); setLevelUpLevel(null); }} style={{ marginLeft: "auto", background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "var(--text-faint)" }}>×</button>
@@ -4149,22 +4149,22 @@ export default function ClassDetail() {
             {!levelUpLevel ? (
               <div>
                 <div style={{ textAlign: "center", marginBottom: "20px" }}>
-                  <div style={{ fontSize: "32px", marginBottom: "10px" }}>🎯</div>
+                  <div style={{ fontSize: "32px", marginBottom: "10px" }}><Icon name="target" size="1em" /></div>
                   <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text)", marginBottom: "6px" }}>
                     {tr({ en: "How well do you know this material?", my: "ဒီသင်ခန်းစာနဲ့ ပတ်သက်ပြီး ဘယ်လောက်နားလည်သလဲ?", ko: "이 자료를 얼마나 잘 알고 있나요?", vi: "Bạn hiểu tài liệu này đến mức nào?" })}
                   </div>
                   <div style={{ fontSize: "13px", color: "var(--text-muted)" }}><strong>{selectedMat?.title}</strong></div>
                 </div>
                 {[
-                  { key: "beginner", icon: "🌱",
+                  { key: "beginner", icon: "sprout",
                     label: tr({ en: "Just starting out", my: "စတင်သင်", ko: "이제 막 시작", vi: "Mới bắt đầu" }),
                     desc: tr({ en: "New to this material — need basic explanations", my: "ဒီသင်ခန်းစာနဲ့ ပထမဆုံးတွေ့ဆုံနေသည်၊ အခြေခံ ရှင်းပြချက်လိုသည်", ko: "이 자료는 처음이에요 — 기본 설명이 필요해요", vi: "Lần đầu tiếp xúc tài liệu này — cần giải thích cơ bản" }),
                     color: "#22c55e", bg: "rgba(34,197,94,0.12)", border: "rgba(34,197,94,0.3)" },
-                  { key: "intermediate", icon: "📘",
+                  { key: "intermediate", icon: "book",
                     label: tr({ en: "Know the basics", my: "တစ်ဝက်နားလည်", ko: "기본은 알고 있음", vi: "Biết cơ bản" }),
                     desc: tr({ en: "I know some parts but still have gaps", my: "အခြေခံသိသော်လည်း အချို့နေရာများ မရှင်းသေးပါ", ko: "일부는 알지만 아직 부족한 부분이 있어요", vi: "Tôi biết một phần nhưng vẫn còn thiếu sót" }),
                     color: "var(--primary)", bg: "var(--primary-tint)", border: "var(--border)" },
-                  { key: "advanced", icon: "🔥",
+                  { key: "advanced", icon: "fire",
                     label: tr({ en: "Ready to be challenged", my: "နားလည်ပြီး စစ်ချင်", ko: "도전할 준비가 됨", vi: "Sẵn sàng thử thách" }),
                     desc: tr({ en: "I know it well — give me hard questions", my: "ကောင်းစွာသိပြီး ခက်ခဲသောမေးခွန်းများ ဖြေချင်သည်", ko: "잘 알고 있어요 — 어려운 질문을 주세요", vi: "Tôi hiểu rõ — hãy cho tôi câu hỏi khó" }),
                     color: "#dc2626", bg: "#fff7ed", border: "#fca5a5" },
@@ -4174,7 +4174,7 @@ export default function ClassDetail() {
                     onMouseEnter={e => e.currentTarget.style.transform = "translateY(-1px)"}
                     onMouseLeave={e => e.currentTarget.style.transform = "none"}
                   >
-                    <div style={{ fontSize: "28px", flexShrink: 0 }}>{l.icon}</div>
+                    <div style={{ flexShrink: 0, color: l.color }}><Icon name={l.icon} size={26} /></div>
                     <div>
                       <div style={{ fontSize: "15px", fontWeight: 700, color: l.color }}>{l.label}</div>
                       <div style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "2px" }}>{l.desc}</div>
@@ -4208,7 +4208,7 @@ export default function ClassDetail() {
               {chatSending && (
                 <div style={{ display: "flex", justifyContent: "flex-start" }}>
                   <div style={{ background: "var(--surface-alt)", padding: "10px 14px", borderRadius: "14px", fontSize: "14px", color: "var(--text-faint)" }}>
-                    ⚡ {tr({ en: "AI is thinking...", my: "AI တွေးဆနေသည်...", ko: "AI가 생각하는 중...", vi: "AI đang suy nghĩ..." })}
+                    <Icon name="zap" size="1em" /> {tr({ en: "AI is thinking...", my: "AI တွေးဆနေသည်...", ko: "AI가 생각하는 중...", vi: "AI đang suy nghĩ..." })}
                   </div>
                 </div>
               )}
@@ -4219,10 +4219,10 @@ export default function ClassDetail() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
               <span style={{ fontSize: "11px", color: "var(--text-faint)" }}>
                 {levelUpLevel === "beginner"
-                  ? tr({ en: "🌱 Beginner mode", my: "🌱 စတင်သင် mode", ko: "🌱 초급 모드", vi: "🌱 Chế độ mới bắt đầu" })
+                  ? tr({ en: "Beginner mode", my: "စတင်သင် mode", ko: "초급 모드", vi: "Chế độ mới bắt đầu" })
                   : levelUpLevel === "intermediate"
-                  ? tr({ en: "📘 Intermediate mode", my: "📘 တစ်ဝက်နားလည် mode", ko: "📘 중급 모드", vi: "📘 Chế độ trung cấp" })
-                  : tr({ en: "🔥 Advanced mode", my: "🔥 နားလည်ပြီး mode", ko: "🔥 고급 모드", vi: "🔥 Chế độ nâng cao" })}
+                  ? tr({ en: "Intermediate mode", my: "တစ်ဝက်နားလည် mode", ko: "중급 모드", vi: "Chế độ trung cấp" })
+                  : tr({ en: "Advanced mode", my: "နားလည်ပြီး mode", ko: "고급 모드", vi: "Chế độ nâng cao" })}
               </span>
               <button onClick={() => { setLevelUpLevel(null); setChatHistory([]); }} style={{ background: "none", border: "none", fontSize: "11px", color: "var(--primary)", cursor: "pointer", fontWeight: 700 }}>
                 {tr({ en: "Change level", my: "Level ပြောင်း", ko: "레벨 변경", vi: "Đổi cấp độ" })}
@@ -4253,7 +4253,7 @@ export default function ClassDetail() {
       {resourceModal && (
         <div style={overlayStyle} onClick={() => setResourceModal(false)}>
           <div onClick={e => e.stopPropagation()} style={modalStyle}>
-            <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--text)", margin: "0 0 20px" }}>📂 Add Resource</h2>
+            <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--text)", margin: "0 0 20px" }}><Icon name="folder" size="1em" /> Add Resource</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div>
                 <label style={lbl}>Title *</label>
@@ -4478,7 +4478,7 @@ export default function ClassDetail() {
                   <div>
                     {/* Student header */}
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-                      <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: 700 }}>
+                      <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: 700 }}>
                         {selectedSubmissionStudent.name[0].toUpperCase()}
                       </div>
                       <div>
@@ -4728,7 +4728,7 @@ export default function ClassDetail() {
                             isSelected ? next.delete(v.url) : next.add(v.url);
                             return next;
                           })}
-                            style={{ flex: "0 0 200px", borderRadius: "8px", overflow: "hidden", border: `2px solid ${isSelected ? "var(--primary)" : "var(--border)"}`, cursor: "pointer", display: "block", transition: "border-color 0.15s, box-shadow 0.15s", boxShadow: isSelected ? "0 0 0 3px rgba(59,55,204,0.15)" : "none", userSelect: "none" }}>
+                            style={{ flex: "0 0 200px", borderRadius: "8px", overflow: "hidden", border: `2px solid ${isSelected ? "var(--primary)" : "var(--border)"}`, cursor: "pointer", display: "block", transition: "border-color 0.15s, box-shadow 0.15s", boxShadow: isSelected ? "0 0 0 3px var(--primary-tint)" : "none", userSelect: "none" }}>
                             <div style={{ position: "relative" }}>
                               {v.thumbnail ? (
                                 <img src={v.thumbnail} alt={v.title} style={{ width: "100%", height: "112px", objectFit: "cover", display: "block" }} />
@@ -4740,7 +4740,7 @@ export default function ClassDetail() {
                                 <div style={{ position: "absolute", top: "6px", left: "6px", background: "var(--primary)", width: "22px", height: "22px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="checkmark" size={12} alt="" style={{ filter: "brightness(0) invert(1)" }} /></div>
                               )}
                             </div>
-                            <div style={{ padding: "8px 10px", background: isSelected ? "rgba(59,55,204,0.06)" : "var(--surface)" }}>
+                            <div style={{ padding: "8px 10px", background: isSelected ? "var(--primary-tint)" : "var(--surface)" }}>
                               <div style={{ fontSize: "11px", fontWeight: 600, color: "var(--text)", lineHeight: 1.4, marginBottom: "3px", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{v.title}</div>
                               <div style={{ fontSize: "10px", color: "var(--text-faint)" }}>{v.channel}</div>
                             </div>
@@ -4913,7 +4913,7 @@ export default function ClassDetail() {
                 {linkedAssign && (
                   <div style={{ marginTop: "14px", background: "var(--surface-alt)", border: "1px solid #86EFAC", borderRadius: "12px", padding: "16px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                      <span style={{ fontSize: "13px", fontWeight: 700, color: "#0F9D6E" }}>📋 Linked Assignment</span>
+                      <span style={{ fontSize: "13px", fontWeight: 700, color: "#0F9D6E" }}><Icon name="clipboard" size="1em" /> Linked Assignment</span>
                       <button type="button" onClick={() => setLinkedAssign(null)}
                         style={{ background: "none", border: "none", color: "var(--text-faint)", cursor: "pointer", fontSize: "16px", lineHeight: 1 }}>×</button>
                     </div>

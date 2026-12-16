@@ -25,13 +25,26 @@ test("report helpers: nearest-rank percentiles, stats and Markdown tables", () =
   assert.equal(mdTable(["a", "b"], [["x|y", null]]), "| a | b |\n| --- | --- |\n| x\\|y | — |");
 });
 
-test("configs: env references resolve, the four configs are cloud fast/strong, Claude and local", () => {
+test("configs: env references resolve; cloud direct, OpenRouter (GPT, Gemini, Claude) and local are all listed", () => {
   assert.equal(fromEnv("env:LOCAL_LLM_MODEL|qwen2.5:7b", {}), "qwen2.5:7b");
   assert.equal(fromEnv("env:LOCAL_LLM_MODEL|qwen2.5:7b", { LOCAL_LLM_MODEL: "llama3.1:8b" }), "llama3.1:8b");
   assert.equal(fromEnv("gpt-4o", {}), "gpt-4o");
-  assert.deepEqual(configs.map(c => c.id), ["cloud-fast", "cloud-strong", "cloud-claude", "cloud-groq", "cloud-gemini", "local"]);
+  assert.deepEqual(configs.map(c => c.id), ["cloud-fast", "cloud-strong", "cloud-claude", "cloud-groq", "cloud-gemini",
+    "openrouter-gpt", "openrouter-gemini", "openrouter-claude", "local"]);
   assert.deepEqual([...new Set(configs.map(c => c.tier))].sort(), ["fast", "reasoning"]);
-  assert.equal(resolveConfig(configs[5], {}).baseURL, "http://127.0.0.1:11434/v1");
+  const local = configs.find(c => c.id === "local");
+  assert.equal(resolveConfig(local, {}).baseURL, "http://127.0.0.1:11434/v1");
+});
+
+test("OpenRouter configs: OpenAI-style endpoint, OPENROUTER_API_KEY only, provider/model names", () => {
+  const or = configs.filter(c => c.id.startsWith("openrouter-"));
+  assert.deepEqual(or.map(c => c.model), ["openai/gpt-4o-mini", "google/gemini-2.5-flash", "anthropic/claude-sonnet-4.5"]);
+  for (const c of or) {
+    assert.equal(c.provider, "openai-compatible");
+    assert.equal(c.baseURL, "https://openrouter.ai/api/v1");
+    assert.equal(c.keyEnv, "OPENROUTER_API_KEY");
+    assert.deepEqual(c.requires, ["OPENROUTER_API_KEY"]);
+  }
 });
 
 test("availability: a missing key or an absent local server means skipped, with the reason", async () => {

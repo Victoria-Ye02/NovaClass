@@ -1,0 +1,75 @@
+{
+  "_note": "10 TOPIK II reading drill cases (K-Mate tutor): multiple choice, the reply must name the right option. These are ORIGINAL practice items written in the style of the TOPIK II reading question types (main idea, purpose, sentence order, similar meaning, content match, vocabulary in context, connectives, proverbs). They are not official exam questions. Check each answer key before using the results for anything beyond this benchmark. mockReply is used only by --mock runs.",
+  "cases": [
+    {
+      "id": "TR1", "domain": "topik", "language": "topik", "title": "Reading: main idea of a short passage",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 글의 중심 내용으로 가장 알맞은 것을 고르십시오.\n[글] 요즘 많은 사람이 출근길에 자전거를 이용한다. 자전거는 건강에 좋고 교통 체증도 줄여 주기 때문이다. 그래서 회사들도 자전거를 세워 둘 공간을 늘리고 있다.\n① 자전거 이용이 늘면서 회사도 보관 공간을 늘리고 있다 ② 교통 체증이 심해진 이유 ③ 자전거 사고를 줄이는 방법 ④ 회사 주차장을 줄이는 계획",
+      "mockReply": "ANSWER: 1\nThe passage says more people ride bikes and companies add space for them.",
+      "checks": [{ "type": "mcq", "answer": "1" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR2", "domain": "topik", "language": "topik", "title": "Reading: purpose of a notice",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 안내문의 목적으로 알맞은 것을 고르십시오.\n[글] 도서관 휴관 안내: 건물 설비 점검으로 이번 주 토요일에는 도서관을 열지 않습니다. 이용에 불편을 드려 죄송합니다.\n① 도서관 행사를 알리려고 ② 휴관 일정을 알리려고 ③ 도서 대출 방법을 설명하려고 ④ 점검 직원을 모집하려고",
+      "mockReply": "ANSWER: 2\nThe notice announces that the library is closed on Saturday.",
+      "checks": [{ "type": "mcq", "answer": "2" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR3", "domain": "topik", "language": "topik", "title": "Reading: sentence order (13~15)",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음을 순서대로 맞게 배열한 것을 고르십시오.\n(가) 그래서 그 식당에 자주 간다.\n(나) 처음 간 식당의 음식이 정말 맛있었다.\n(다) 주인도 친절해서 기분이 좋았다.\n(라) 그 후로 친구들에게도 추천했다.\n① (가)-(나)-(다)-(라) ② (나)-(다)-(가)-(라) ③ (다)-(나)-(라)-(가) ④ (라)-(가)-(나)-(다)",
+      "mockReply": "ANSWER: 2\n(나) is the first visit, (다) adds the owner, (가) is the result, (라) is the recommendation.",
+      "checks": [{ "type": "mcq", "answer": "2" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR4", "domain": "topik", "language": "topik", "title": "Reading: similar meaning of a word",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.\n이 영화는 정말 흥미롭다.\n① 재미있다 ② 어렵다 ③ 길다 ④ 무섭다",
+      "mockReply": "ANSWER: 1\n흥미롭다 means interesting, so 재미있다 is closest.",
+      "checks": [{ "type": "mcq", "answer": "1" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR5", "domain": "topik", "language": "topik", "title": "Reading: which statement matches the notice",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 글의 내용과 같은 것을 고르십시오.\n[글] 신청서는 이번 달 말까지 학교 사무실에 제출해야 합니다. 이메일로도 보낼 수 있습니다.\n① 신청서는 다음 달에 내도 된다 ② 신청서는 이메일로만 보낼 수 있다 ③ 신청서는 이번 달 안에 제출해야 한다 ④ 신청서는 사무실에서만 받는다",
+      "mockReply": "ANSWER: 3\nThe form must be submitted by the end of this month; email is also allowed, so option 2 is wrong.",
+      "checks": [{ "type": "mcq", "answer": "3" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR6", "domain": "topik", "language": "topik", "title": "Reading: word that fits the blank",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ ( ) 안에 들어갈 가장 알맞은 것을 고르십시오.\n비가 많이 와서 길이 ( ). 그래서 버스가 늦게 도착했다.\n① 막혔다 ② 맑았다 ③ 깨끗했다 ④ 넓었다",
+      "mockReply": "ANSWER: 1\nHeavy rain blocks the roads, which explains the late bus.",
+      "checks": [{ "type": "mcq", "answer": "1" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR7", "domain": "topik", "language": "topik", "title": "Reading: content of a course notice",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 글의 내용과 같은 것을 고르십시오.\n[글] 이 강좌는 매주 화요일 오후 2시에 열립니다. 수강료는 무료입니다.\n① 매주 월요일에 열린다 ② 수강료를 내야 한다 ③ 매주 화요일 오후 2시에 열린다 ④ 한 달에 한 번 열린다",
+      "mockReply": "ANSWER: 3\nThe course meets every Tuesday at 2 pm and is free.",
+      "checks": [{ "type": "mcq", "answer": "3" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR8", "domain": "topik", "language": "topik", "title": "Reading: meaning of a proverb",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 속담의 뜻으로 알맞은 것을 고르십시오.\n백지장도 맞들면 낫다\n① 혼자 하는 것이 낫다 ② 함께 하면 더 쉽다 ③ 종이는 귀하다 ④ 어려운 일은 피해야 한다",
+      "mockReply": "ANSWER: 2\nThe proverb says even something as light as a sheet of paper is easier to lift together.",
+      "checks": [{ "type": "mcq", "answer": "2" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR9", "domain": "topik", "language": "topik", "title": "Reading: connective between two sentences",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ ( ) 안에 들어갈 가장 알맞은 것을 고르십시오.\n비가 오지 않았다. ( ) 우산이 필요 없었다.\n① 그래서 ② 그런데 ③ 그러나 ④ 그러면",
+      "mockReply": "ANSWER: 1\nBecause it did not rain, no umbrella was needed: 그래서 shows the result.",
+      "checks": [{ "type": "mcq", "answer": "1" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "TR10", "domain": "topik", "language": "topik", "title": "Reading: purpose of a short advertisement",
+      "system": "You are K-Mate, a TOPIK II tutor. Reply with 'ANSWER: <number>' on the first line, then one short reason.",
+      "user": "※ 다음 광고의 중심 내용으로 가장 알맞은 것을 고르십시오.\n[글] 신선한 채소를 아침 일찍 가져왔습니다. 가격도 시장보다 쌉니다. 오늘만 할인합니다.\n① 채소 재배 방법 ② 오늘만 할인하는 채소 판매 ③ 시장 가격 인상 ④ 채소 요리 레시피",
+      "mockReply": "ANSWER: 2\nThe advertisement sells fresh vegetables at a discount for today only.",
+      "checks": [{ "type": "mcq", "answer": "2" }, { "type": "max_chars", "max": 600 }]
+    }
+  ]
+}

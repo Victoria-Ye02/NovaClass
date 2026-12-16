@@ -8,7 +8,7 @@ export const NUANCE_MY = {
 };
 
 export const UI_MY = {
-  trap: "⚡ ထောင်ချောက်ရှာပါ · ၃ စက္ကန့် quiz",
+  trap: "ထောင်ချောက်ရှာပါ · ၃ စက္ကန့် quiz",
   correct: "မှန်ပါတယ်! ",
   wrong: answer => `မှားပါတယ် — အဖြေမှန်က "${answer}" ဖြစ်ပါတယ်။ `,
   again: "ပြန်စမ်းမယ်",

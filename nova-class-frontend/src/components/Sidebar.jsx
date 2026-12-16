@@ -1,235 +1,189 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./mobile-nav.css";
+import "./sidebar.css";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useLang } from "../LanguageContext";
 import { useTheme } from "../ThemeContext";
-import Icon from "./Icon";
 import MobileQrModal from "./MobileQrModal";
+import Icon from "./Icon";
 
-// `dark` lets a page (currently K_MATE's Code Assistant mode) force the
-// Devline dark-IDE palette on the sidebar without touching every other page,
-// which still follows the app's normal light/dark theme toggle.
-// TOPIK Hub opens a short list of its own pages. "Old Questions" is the past-paper exam (kept at /exam).
+// The app's left bar (design: novaclass-prototype.html). It folds to icons only (the choice is remembered) and
+// publishes its width as --sidebar-w, which every page uses as its left margin. Settings is not in the menu:
+// it opens from the profile row, next to Logout.
+// On K_MATE (`chats` given) the menu turns into the chat list, with the pages as icons at the bottom.
+const FOLD_KEY = "nova_side_folded";
 const HUB_ITEMS = [
-  { path: "/topik-hub/grammar",     icon: "book",   key: "hubGrammar" },
-  { path: "/topik-hub/booster",     icon: "flash-on", key: "hubBooster" },
-  { path: "/topik-hub/smart-drill", icon: "target", key: "hubSmartDrill" },
-  { path: "/exam",                  icon: "note",   key: "hubOldQuestions" },
+  { path: "/topik-hub/grammar",     key: "hubGrammar" },
+  { path: "/topik-hub/booster",     key: "hubBooster" },
+  { path: "/topik-hub/smart-drill", key: "hubSmartDrill" },
+  { path: "/topik-hub/writing",     key: "hubWriting" },
+  { path: "/exam",                  key: "hubOldQuestions" },
 ];
 
-export default function Sidebar({ dark }) {
+const ICONS = {
+  dashboard: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>,
+  classroom: <><path d="M3 9l9-5 9 5-9 5z" /><path d="M7 11v5c3 2 7 2 10 0v-5" /></>,
+  kmate: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 10h8" /></>,
+  hub: <><path d="M5 4h11l3 3v13H5z" /><path d="M9 11h6M9 15h4" /></>,
+  chev: <path d="M9 6l6 6-6 6" />,
+  fold: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16M15 10l-2 2 2 2" /></>,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>,
+  logout: <path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  moon: <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />,
+  sun: <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+  qr: <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM20 14v7M14 20h3" /></>,
+};
+const Svg = ({ name, className }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>;
+
+function readFolded() {
+  try { return localStorage.getItem(FOLD_KEY) === "1"; } catch { return false; }
+}
+
+export default function Sidebar({ chats }) {
   const navigate = useNavigate();
   const name = localStorage.getItem("nova_name") || "Student";
+  const role = localStorage.getItem("nova_role") || "student";
   const { t } = useLang();
   const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const inHub = HUB_ITEMS.some(h => pathname === h.path || pathname.startsWith(`${h.path}/`));
   const [hubOpen, setHubOpen] = useState(inHub);
   const [qrOpen, setQrOpen] = useState(false);
+  const [meOpen, setMeOpen] = useState(false);
+  const [folded, setFolded] = useState(readFolded);
+  const footRef = useRef(null);
   // On phones the sidebar is a drawer; close it whenever the page changes.
   const [navOpen, setNavOpen] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setNavOpen(false); }, [pathname]);
+  useEffect(() => { setNavOpen(false); setMeOpen(false); }, [pathname]);
 
-  const navItems = [
-    { path: "/",         icon: "dashboard",      key: "dashboard"  },
-    { path: "/classroom",icon: "graduation-cap", key: "classroom"  },
-    { path: "/kmate",    icon: "bot",            key: "kmate"      },
-    { key: "topikHub", icon: "exam", children: HUB_ITEMS },
-    { path: "/settings", icon: "settings",       key: "settings"   },
-  ];
+  useLayoutEffect(() => {
+    document.documentElement.style.setProperty("--sidebar-w", folded ? "76px" : "260px");
+  }, [folded]);
+
+  // The profile menu closes on a click elsewhere or Escape.
+  useEffect(() => {
+    if (!meOpen) return undefined;
+    const onDown = e => { if (footRef.current && !footRef.current.contains(e.target)) setMeOpen(false); };
+    const onKey = e => { if (e.key === "Escape") setMeOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [meOpen]);
+
+  function toggleFold() {
+    setFolded(f => {
+      try { localStorage.setItem(FOLD_KEY, f ? "0" : "1"); } catch { /* the choice just is not remembered */ }
+      return !f;
+    });
+  }
 
   function logout() {
-    localStorage.removeItem("nova_token");
-    localStorage.removeItem("nova_name");
-    localStorage.removeItem("nova_role");
-    localStorage.removeItem("nova_email");
+    ["nova_token", "nova_name", "nova_role", "nova_email"].forEach(key => localStorage.removeItem(key));
     navigate("/login");
   }
 
-  const c = dark ? darkPalette : null;
+  const tip = text => (folded ? text : undefined);
+  const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
+  const pageLinks = [
+    { path: "/", icon: "dashboard", key: "dashboard" },
+    { path: "/classroom", icon: "classroom", key: "classroom" },
+    { path: "/kmate", icon: "kmate", key: "kmate" },
+  ];
 
   return (
     <>
-    <button
-      type="button"
-      className="nova-menu-btn"
-      aria-label="메뉴 열기"
-      aria-expanded={navOpen}
-      onClick={() => setNavOpen(o => !o)}
-    >
-      ☰
-    </button>
+    <button type="button" className="nova-menu-btn" aria-label="메뉴 열기" aria-expanded={navOpen} onClick={() => setNavOpen(o => !o)}><Icon name="menu" size="1em" /></button>
     {navOpen && <div className="nova-nav-backdrop" onClick={() => setNavOpen(false)} />}
-    <aside className={`nova-sidebar${navOpen ? " open" : ""}`} style={{ ...styles.sidebar, ...(c ? { background: c.panelBg, borderRight: `1px solid ${c.borderColor}` } : {}) }}>
-      <div style={{ ...styles.logo, ...(c ? { borderBottom: `1px solid ${c.borderColor}` } : {}) }}>
-        <span style={{ ...styles.logoText, ...(c ? { color: c.textColor } : {}) }}>Nova Class</span>
-        <span style={{ ...styles.logoSub, ...(c ? { color: c.mutedTextColor } : {}) }}>Educational Portal</span>
+    <aside className={`nova-sidebar nsb${folded ? " folded" : ""}${chats ? " chats" : ""}${navOpen ? " open" : ""}`}>
+      <div className="nsb-brand">
+        <span className="nsb-mark" aria-hidden="true">N</span>
+        <div className="nsb-brand-text"><b>Nova Class</b><small>Educational Portal</small></div>
+        <button type="button" className="nsb-fold" onClick={toggleFold} aria-expanded={!folded}
+          aria-label={folded ? t("coachExpand") : t("coachCollapse")} title={folded ? t("coachExpand") : t("coachCollapse")}>
+          <Svg name="fold" />
+        </button>
       </div>
 
-      <nav style={styles.nav}>
-        {navItems.map(item => item.children ? (
-          <div key={item.key}>
-            <button
-              type="button"
-              aria-expanded={hubOpen || inHub}
-              onClick={() => setHubOpen(o => !o)}
-              style={{ ...styles.navItem, ...styles.navGroupBtn, ...(inHub ? { color: "var(--primary)", background: "var(--surface-alt)" } : {}), ...(c && !inHub ? { color: c.mutedTextColor } : {}) }}
-            >
-              <Icon name={item.icon} size={16} style={styles.navIcon} />
-              <span style={{ flex: 1, textAlign: "left" }}>{t(item.key)}</span>
-              <span aria-hidden="true" style={{ fontSize: "10px" }}>{hubOpen || inHub ? "▾" : "▸"}</span>
+      {chats ? (
+        <div className="nsb-chats" aria-label="K_MATE chats">
+          <button type="button" className="nsb-new" onClick={chats.onNew} data-tip={tip(t("sideNewChat"))} aria-label={t("sideNewChat")}>
+            <Icon name="plus" size={18} /><span className="nsb-new-t">{t("sideNewChat")}</span>
+          </button>
+          <p className="nsb-label">{t("sideHistory")}</p>
+          <div className="nsb-hist">
+            {chats.items.length === 0 && <p className="nsb-empty">—</p>}
+            {chats.items.map(c => (
+              <div key={c.id} className={`nsb-row${c.id === chats.activeId ? " on" : ""}`}>
+                <button type="button" className="nsb-pick" aria-current={c.id === chats.activeId || undefined}
+                  onClick={() => chats.onPick(c.id)} title={c.title} disabled={chats.busy}>{c.title}</button>
+                {chats.onDelete && (
+                  <button type="button" className="nsb-del" onClick={() => chats.onDelete(c.id)} disabled={chats.busy}
+                    aria-label={`${t("coachDeleteChat")}: ${c.title}`} title={t("coachDeleteChat")}>
+                    <Icon name="trash" size={15} />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+          <nav className="nsb-icons" aria-label="Pages">
+            {[pageLinks[0], pageLinks[1], { path: HUB_ITEMS[0].path, icon: "hub", key: "topikHub" }].map(p => (
+              <NavLink key={p.path} to={p.path} end={p.path === "/"} aria-label={t(p.key)} title={folded ? undefined : t(p.key)} data-tip={tip(t(p.key))}>
+                <Svg name={p.icon} />
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      ) : (
+        <nav className="nsb-menu" aria-label="Menu">
+          {pageLinks.map(p => (
+            <NavLink key={p.path} to={p.path} end={p.path === "/"} className={({ isActive }) => `nsb-item${isActive ? " active" : ""}`}
+              aria-label={folded ? t(p.key) : undefined} data-tip={tip(t(p.key))}>
+              <Svg name={p.icon} /><span className="nsb-text">{t(p.key)}</span>
+            </NavLink>
+          ))}
+          <div className="nsb-hub">
+            <button type="button" className={`nsb-item${inHub ? " hub-on" : ""}`} aria-expanded={hubOpen || inHub}
+              aria-label={folded ? t("topikHub") : undefined} onClick={() => setHubOpen(o => !o)} data-tip={tip(t("topikHub"))}>
+              <Svg name="hub" /><span className="nsb-text">{t("topikHub")}</span><Svg name="chev" className="nsb-chev" />
             </button>
-            {(hubOpen || inHub) && (
-              <div style={styles.subNav}>
-                {item.children.map(sub => (
-                  <NavLink
-                    key={sub.path}
-                    to={sub.path}
-                    style={({ isActive }) => ({
-                      ...styles.navItem, ...styles.subItem,
-                      ...(c && !isActive ? { color: c.mutedTextColor } : {}),
-                      ...(isActive ? styles.navActive : {}),
-                      ...(isActive && c ? { background: c.accent, color: c.panelBg } : {}),
-                    })}
-                  >
-                    <Icon name={sub.icon} size={14} style={styles.navIcon} />
-                    {t(sub.key)}
-                  </NavLink>
+            {(hubOpen || inHub || folded) && (
+              <div className="nsb-sub">
+                <span className="nsb-sub-title">{t("topikHub")}</span>
+                {HUB_ITEMS.map(sub => (
+                  <NavLink key={sub.path} to={sub.path} className={({ isActive }) => `nsb-item${isActive ? " active" : ""}`}>{t(sub.key)}</NavLink>
                 ))}
               </div>
             )}
           </div>
-        ) : (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.path === "/"}
-            style={({ isActive }) => ({
-              ...styles.navItem,
-              ...(c && !isActive ? { color: c.mutedTextColor } : {}),
-              ...(isActive ? styles.navActive : {}),
-              ...(isActive && c ? { background: c.accent, color: c.panelBg } : {}),
-            })}
-          >
-            <Icon name={item.icon} size={16} style={styles.navIcon} />
-            {item.label || t(item.key)}
-          </NavLink>
-        ))}
-      </nav>
+        </nav>
+      )}
 
-      <div style={{ ...styles.bottom, ...(c ? { borderTop: `1px solid ${c.borderColor}` } : {}) }}>
-        <div style={styles.userBox}>
-          <div style={{ ...styles.avatar, ...(c ? { background: c.accent, color: c.panelBg } : {}) }}>{name[0]?.toUpperCase()}</div>
-          <div>
-            <div style={{ ...styles.userName, ...(c ? { color: c.textColor } : {}) }}>{name}</div>
+      <div className="nsb-foot" ref={footRef}>
+        {meOpen && (
+          <div className="nsb-pop" role="menu">
+            <button type="button" role="menuitem" onClick={() => navigate("/settings")}><Svg name="settings" />{t("sideAccount")}</button>
+            <button type="button" role="menuitem" className="nsb-logout" onClick={logout}><Svg name="logout" />{t("logout")}</button>
           </div>
-        </div>
-        <div style={styles.iconRow}>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            title="Dark Mode"
-            aria-label="Dark Mode"
-            style={{ ...styles.iconBtn, ...(c ? { background: c.surfaceAltBg, border: `1px solid ${c.borderColor}`, color: c.mutedTextColor } : {}) }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "var(--border)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = c ? c.surfaceAltBg : "var(--surface-alt)"; }}
-          >
-            {theme === "dark" ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-            )}
+        )}
+        <button type="button" className="nsb-me" aria-haspopup="menu" aria-expanded={meOpen} onClick={() => setMeOpen(o => !o)}
+          aria-label={folded ? name : undefined} data-tip={tip(name)}>
+          <span className="nsb-avatar" aria-hidden="true">{name[0]?.toUpperCase()}</span>
+          <span className="nsb-me-t"><b>{name}</b><small>{roleLabel} · TOPIK II</small></span>
+          <Svg name="up" className="nsb-me-chev" />
+        </button>
+        <div className="nsb-btns">
+          <button type="button" onClick={toggleTheme} aria-label="Dark Mode" data-tip={tip(t("sideTheme"))}>
+            <Svg name={theme === "dark" ? "sun" : "moon"} /><span>{t("sideTheme")}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => setQrOpen(true)}
-            title="모바일 QR"
-            aria-label="모바일 QR"
-            aria-haspopup="dialog"
-            style={{ ...styles.iconBtn, ...(c ? { background: c.surfaceAltBg, border: `1px solid ${c.borderColor}`, color: c.mutedTextColor } : {}) }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "var(--border)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = c ? c.surfaceAltBg : "var(--surface-alt)"; }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
-              <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>
-            </svg>
+          <button type="button" onClick={() => setQrOpen(true)} aria-label="모바일 QR" aria-haspopup="dialog" data-tip={tip("QR")}>
+            <Svg name="qr" /><span>QR</span>
           </button>
         </div>
-        <button onClick={logout} style={{ ...styles.logoutBtn, ...(c ? { background: c.surfaceAltBg } : {}) }}>{t("logout")}</button>
-        <a href="https://icons8.com" target="_blank" rel="noreferrer" style={{ ...styles.iconCredit, ...(c ? { color: c.mutedTextColor } : {}) }}>
-          Icons by Icons8
-        </a>
       </div>
       <MobileQrModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </aside>
     </>
   );
 }
-
-const darkPalette = {
-  panelBg: "#0F1013", surfaceAltBg: "#1B1D21", borderColor: "#2E3137",
-  textColor: "#E6E4DF", mutedTextColor: "#9A9DA3", accent: "#5CC8B8",
-};
-
-const styles = {
-  sidebar: {
-    width: "240px", minHeight: "100vh", background: "var(--surface)",
-    borderRight: "1px solid var(--border)", display: "flex",
-    flexDirection: "column", padding: "24px 16px", position: "fixed",
-    top: 0, left: 0,
-  },
-  logo: { padding: "8px 12px 24px", borderBottom: "1px solid var(--border)", marginBottom: "16px" },
-  logoText: { display: "block", fontWeight: 700, fontSize: "18px", color: "var(--primary)" },
-  logoSub: { fontSize: "12px", color: "var(--text-muted)" },
-  nav: { display: "flex", flexDirection: "column", gap: "4px", flex: 1 },
-  navItem: {
-    display: "flex", alignItems: "center", gap: "10px",
-    padding: "10px 12px", borderRadius: "8px", fontSize: "14px",
-    fontWeight: 500, color: "var(--text-muted)", transition: "all 0.2s",
-  },
-  navGroupBtn: { width: "100%", border: "none", background: "transparent", cursor: "pointer" },
-  subNav: { display: "flex", flexDirection: "column", gap: "2px", margin: "2px 0 4px 18px", paddingLeft: "8px", borderLeft: "1px solid var(--border)" },
-  subItem: { padding: "8px 10px", fontSize: "13px" },
-  navActive: { background: "var(--primary)", color: "#fff" },
-  navIcon: { flexShrink: 0 },
-  bottom: { borderTop: "1px solid var(--border)", paddingTop: "16px" },
-  userBox: { display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" },
-  avatar: {
-    width: "36px", height: "36px", borderRadius: "50%",
-    background: "var(--primary)", color: "#fff", display: "flex",
-    alignItems: "center", justifyContent: "center", fontWeight: 700,
-  },
-  userName: { fontSize: "14px", fontWeight: 600, color: "var(--text)" },
-  userRole: { fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" },
-  iconRow: { display: "flex", gap: "8px", marginBottom: "8px" },
-  iconBtn: {
-    flex: 1, height: "36px", display: "flex", alignItems: "center", justifyContent: "center",
-    background: "var(--surface-alt)", border: "1px solid var(--border)", borderRadius: "8px",
-    color: "var(--text-muted)", cursor: "pointer", transition: "background 0.2s",
-  },
-  themeBtn: {
-    width: "100%", padding: "8px 12px", background: "var(--surface-alt)",
-    border: "1px solid var(--border)", borderRadius: "8px", fontSize: "13px",
-    fontWeight: 600, color: "var(--text-muted)", cursor: "pointer",
-    display: "flex", alignItems: "center", justifyContent: "space-between",
-    marginBottom: "8px",
-  },
-  logoutBtn: {
-    width: "100%", padding: "8px", background: "var(--surface-alt)",
-    borderRadius: "8px", fontSize: "13px", color: "#ef4444",
-    fontWeight: 600, border: "none",
-  },
-  iconCredit: {
-    display: "block", textAlign: "center", marginTop: "10px",
-    fontSize: "10px", color: "var(--text-faint)", textDecoration: "none",
-  },
-};

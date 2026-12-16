@@ -80,15 +80,15 @@ describe("TOPIK Booster", () => {
     expect(within(box).queryByRole("list")).toBeNull();                              // no numbered steps for this group
     const tips = within(box).getAllByTestId("booster-tip");
     expect(tips.map(t => t.dataset.kind)).toEqual(["context", "tense", "nuance", "time"]);
-    expect(tips[0].textContent).toContain("🔍");
+    expect(tips[0].textContent).toContain("");
     expect(tips[0].textContent).toContain("Context First");
-    expect(tips[1].textContent).toContain("⏰");
+    expect(tips[1].textContent).toContain("");
     expect(tips[1].textContent).toContain("어제, 내일, -았/었을 때");
-    expect(tips[2].textContent).toContain("💡");
+    expect(tips[2].textContent).toContain("");
     expect(tips[2].textContent).toContain("-는 바람에");
     expect(tips[2].textContent).toContain("-도록");
     expect(tips[2].textContent).toContain("-더니");
-    expect(tips[3].textContent).toContain("⏱️");
+    expect(tips[3].textContent).toContain("");
     expect(tips[3].textContent).toContain("30 seconds");
   });
 
@@ -123,11 +123,11 @@ describe("TOPIK Booster", () => {
     const box = open(2);                                                      // 4 ~ 8
     const tips = within(box).getAllByTestId("booster-tip");
     expect(tips[0].dataset.kind).toBe("key");
-    expect(tips[0].textContent).toContain("🔑");
+    expect(tips[0].textContent).toContain("");
     expect(tips[0].textContent).toContain("The last line is a question or a problem");
     expect(tips.map(t => t.dataset.kind)).toEqual(["key", "point", "point", "example", "example", "trap"]);
     expect(box.textContent).toContain("약을 먹었는데 잘 안 나아요 → ③ 병원에 한번 가 보지 그래요?");
-    expect(tips[5].textContent).toContain("⚠️");
+    expect(tips[5].textContent).toContain("");
   });
 
   it("the Listening text is the Burmese given for each group", () => {

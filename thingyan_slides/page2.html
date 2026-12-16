@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>띤잔 물축제 VR - Page 2</title>
+<style>
+  :root { --teal:#3F6F6A; --tint:#EEF3F2; --ink:#222; --gray:#666; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#e9eeed; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Myanmar Sangam MN','Noto Sans Myanmar','Myanmar Text',Arial,sans-serif; }
+  body { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+
+  /* 16:9 slide, scaled to fit the window */
+  #slide { width:1280px; height:720px; background:#fff; position:relative; flex:none; transform-origin:center center; box-shadow:0 10px 40px rgba(0,0,0,.12); }
+
+  .left { position:absolute; left:64px; top:0; bottom:0; width:392px; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:var(--teal); font-weight:700; font-size:15px; letter-spacing:.08em; margin-bottom:14px; }
+  h2 { font-size:38px; line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; word-break:keep-all; }
+  .bar { width:44px; height:4px; background:var(--teal); border-radius:2px; margin:22px 0; }
+  .left p { font-size:19px; line-height:1.8; color:#333; word-break:keep-all; }
+  .left p + p { margin-top:14px; }
+  .hint { margin-top:34px; font-size:14px; color:var(--teal); display:flex; align-items:center; gap:8px; }
+  .hint::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--teal); animation:ping 1.8s ease-in-out infinite; }
+  @keyframes ping { 0%,100% { opacity:1; transform:scale(1);} 50% { opacity:.35; transform:scale(1.5);} }
+  .credit { position:absolute; left:64px; bottom:26px; font-size:12px; color:#999; }
+
+  /* accordion gallery */
+  .gallery { position:absolute; left:496px; right:56px; top:70px; bottom:70px; display:flex; gap:10px; }
+  .panel { position:relative; flex:1 1 0; min-width:0; border-radius:14px; overflow:hidden; cursor:pointer; background:var(--tint);
+           transition:flex-grow .65s cubic-bezier(.4,0,.2,1); outline:none; }
+  .panel.active { flex-grow:6.2; cursor:default; }
+  .panel > img.main { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s ease, filter .5s ease; filter:saturate(.85) brightness(.82); }
+  .panel.active > img.main { filter:none; transform:scale(1.02); }
+
+  /* vertical label for collapsed panels */
+  .vlabel { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px;
+            writing-mode:vertical-rl; letter-spacing:.14em; text-shadow:0 1px 8px rgba(0,0,0,.55); transition:opacity .3s; background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.28)); }
+  .panel.active .vlabel { opacity:0; pointer-events:none; }
+
+  /* caption for the active panel */
+  .cap { position:absolute; left:0; right:0; bottom:0; padding:70px 24px 22px; color:#fff; opacity:0; transform:translateY(12px);
+         transition:opacity .45s .2s, transform .45s .2s; background:linear-gradient(transparent, rgba(0,0,0,.72)); }
+  .panel.active .cap { opacity:1; transform:none; }
+  .cap h3 { font-size:24px; font-weight:800; }
+  .cap h3 small { font-size:16px; font-weight:500; opacity:.85; margin-left:8px; }
+  .cap p { font-size:15px; line-height:1.6; margin-top:6px; max-width:78%; word-break:keep-all; }
+
+  /* second photo (inset) */
+  .inset { position:absolute; right:16px; top:16px; width:128px; border-radius:10px; border:3px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,.35);
+           opacity:0; transform:translateX(18px) scale(.96); transition:opacity .45s .25s, transform .45s .25s; }
+  .panel.active .inset { opacity:1; transform:none; }
+
+  .dots { position:absolute; left:496px; right:56px; bottom:34px; display:flex; justify-content:center; gap:8px; }
+  .dots i { width:8px; height:8px; border-radius:50%; background:#cfd9d7; transition:all .3s; }
+  .dots i.on { width:26px; border-radius:4px; background:var(--teal); }
+</style>
+</head>
+<body>
+<div id="slide">
+  <div class="left">
+    <div class="kicker">02 · PURPOSE</div>
+    <h2>고향의 새해 물축제를,<br>VR로 만났습니다</h2>
+    <div class="bar"></div>
+    <p>해외에 있어 고향의 새해 물축제를 즐기지 못하는 미얀마 사람들이 축제의 분위기를 느낄 수 있도록 만들었습니다.</p>
+    <p>나아가 한국 사람들에게도 미얀마의 전통 문화를 생생하게 소개하고 싶었습니다.</p>
+    <div class="hint">오른쪽 사진에 마우스를 올려 보세요</div>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="panel active" tabindex="0">
+      <img class="main" src="images/water-crowd.jpg" alt="물을 뿌리며 즐기는 사람들" style="object-position:50% 50%" />
+      <div class="vlabel">물 뿌리기</div>
+      <img class="inset" src="images/water-splash.jpg" alt="" />
+      <div class="cap"><h3>물 뿌리기<small>သင်္ကြန်ရေကစားခြင်း</small></h3><p>서로에게 물을 뿌리며 묵은 한 해를 씻어 내고 새해를 맞이합니다.</p></div>
+    </div>
+    <div class="panel" tabindex="0">
+      <img class="main" src="images/soot-face.jpg" alt="얼굴에 검댕을 묻힌 모습" style="object-position:60% 40%" />
+      <div class="vlabel">검댕 묻히기</div>
+      <img class="inset" src="images/soot-pot.jpg" alt="" />
+      <div class="cap"><h3>검댕 묻히기<small>မဲအိုး</small></h3><p>검은 솥(မဲအိုး)의 검댕을 얼굴에 묻히며 장난치는 모습입니다.</p></div>
+    </div>
+    <div class="panel" tabindex="0">
+      <img class="main" src="images/thanaka-art.jpg" alt="타나카를 발라 주는 모습" style="object-position:55% 40%" />
+      <div class="vlabel">타나카 발라 주기</div>
+      <img class="inset" src="images/thanaka-stone.jpg" alt="" />
+      <div class="cap"><h3>타나카 발라 주기<small>သနပ်ခါး</small></h3><p>나무껍질을 돌판에 갈아 만든 천연 가루로, 얼굴에 곱게 발라 줍니다.</p></div>
+    </div>
+    <div class="panel" tabindex="0">
+      <img class="main" src="images/mont.jpg" alt="몬 론 예 바우" style="object-position:50% 50%" />
+      <div class="vlabel">몬 론 예 바우</div>
+      <div class="cap"><h3>몬 론 예 바우<small>မုန့်လုံးရေပေါ်</small></h3><p>쌀가루 반죽 속에 야자당을 넣어 삶아 물에 띄워 먹는, 띤잔의 대표 간식입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="credit">사진 출처: 인터넷 자료</div>
+</div>
+
+<script>
+  // fit the 1280x720 slide into the window
+  const slide = document.getElementById('slide');
+  function fit() { slide.style.transform = 'scale(' + Math.min(innerWidth / 1280, innerHeight / 720) + ')'; }
+  addEventListener('resize', fit); fit();
+
+  // hover (or tap / keyboard focus) -> that panel opens, earlier panels slide to the left
+  const panels = [...document.querySelectorAll('.panel')];
+  const dots = [...document.querySelectorAll('#dots i')];
+  function open(i) {
+    panels.forEach((p, k) => p.classList.toggle('active', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+  panels.forEach((p, i) => {
+    p.addEventListener('mouseenter', () => open(i));
+    p.addEventListener('focus', () => open(i));
+    p.addEventListener('click', () => open(i));
+  });
+</script>
+</body>
+</html>

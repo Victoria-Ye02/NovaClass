@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
-import Icon from "../../components/Icon";
 import API from "../../services/api";
 import { useLang } from "../../LanguageContext";
+import "./dashboard.css";
+import Icon from "../../components/Icon";
 
 const URGENT_WINDOW_MS = 24 * 60 * 60 * 1000;
 const CAL_HEADERS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -150,318 +151,231 @@ export default function Dashboard() {
   if (urgentDeadline) {
     const due = formatDateTime(urgentDeadline.due_date);
     banner = {
-      icon: "📌",
+      icon: "pin",
       text: `"${urgentDeadline.title}" assignment due ${due.time} today — ${urgentDeadline.class_name} class`,
       action: () => navigate(`/classroom/${urgentDeadline.class_id}`),
     };
   } else if ((summary?.to_grade_count ?? 0) > 0) {
     const n = summary.to_grade_count;
     banner = {
-      icon: "📝",
+      icon: "note",
       text: `${n} submission${n > 1 ? "s" : ""} waiting to be graded`,
       action: () => navigate("/classroom"),
     };
   }
 
+  const weekAhead = now + 7 * URGENT_WINDOW_MS;
+  const dueThisWeek = (deadlines || []).filter(d => { const t = new Date(d.due_date).getTime(); return t > now && t < weekAhead; }).length;
+  const monthEvents = calEvents.length;
+  const todayText = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const banners = ["b1", "b2", "b3"];
+
+  const taskRow = (task, index, go) => (
+    <li key={`${task.link}-${index}`}>
+      <button type="button" className={`db-task${task.isOverdue ? " late" : ""}`} onClick={() => navigate(task.link)}>
+        <span className="db-task-n">{index + 1}</span>
+        <span className="db-task-t"><b>{task.title}</b><small>{task.reason}</small></span>
+        <span className="db-task-when">{task.dueLabel && <em>{task.dueLabel}</em>}<span>{go}</span></span>
+      </button>
+    </li>
+  );
+
   return (
     <div style={s.layout}>
       <Sidebar />
-      <main style={s.main}>
-        {/* Top Bar */}
-        <div style={s.topbar}>
-          <div style={s.searchWrap}>
-            <Icon name="search" size={14} style={s.searchIcon} />
-            <input style={s.search} placeholder="Search lessons, materials, or students..." />
+      <main className="db-page" style={s.main}>
+        <div className="db-head">
+          <div>
+            <h1 className="db-h1">Welcome back, {name} </h1>
+            <p className="db-sub">{todayText} · {roleLabel}{dueThisWeek > 0 ? ` · ${dueThisWeek} due this week` : ""}</p>
           </div>
-          <div style={s.topbarRight}>
-            <div style={s.bellWrap} ref={bellRef}>
-              <button type="button" style={s.bellBtn} aria-label="Notifications" onClick={() => setBellOpen(o => !o)}>
-                <Icon name="bell" size={18} alt="" />
-                {unreadCount > 0 && <span data-testid="unread-badge" style={s.bellBadge}>{unreadCount}</span>}
+          <div className="db-head-actions">
+            <div className="db-bell" ref={bellRef}>
+              <button type="button" className="db-bell-btn" aria-label="Notifications" onClick={() => setBellOpen(o => !o)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0" /></svg>
+                {unreadCount > 0 && <span data-testid="unread-badge" className="db-badge">{unreadCount}</span>}
               </button>
               {bellOpen && (
-                <div style={s.bellDropdown}>
-                  <div style={s.bellDropdownHeader}>
+                <div className="db-bell-pop">
+                  <div className="db-bell-head">
                     <span>Notifications</span>
                     {unreadCount > 0 && (
-                      <span
-                        style={s.bellMarkAll}
-                        onClick={() => {
-                          API.post("/notifications/read-all").catch(() => {});
-                          setNotifications(prev => prev.map(x => ({ ...x, is_read: 1 })));
-                          setUnreadCount(0);
-                        }}
-                      >
-                        Mark all read
-                      </span>
+                      <button type="button" className="db-link" onClick={() => {
+                        API.post("/notifications/read-all").catch(() => {});
+                        setNotifications(prev => prev.map(x => ({ ...x, is_read: 1 })));
+                        setUnreadCount(0);
+                      }}>Mark all read</button>
                     )}
                   </div>
-                  {notifications.length === 0 && <div style={s.bellEmpty}>No notifications yet</div>}
+                  {notifications.length === 0 && <div className="db-empty">No notifications yet</div>}
                   {notifications.map(n => (
-                    <div key={n.id} style={{ ...s.bellItem, ...(n.is_read ? {} : s.bellItemUnread) }} onClick={() => openNotification(n)}>
-                      <div style={s.bellItemTitle}>{n.title}</div>
-                      <div style={s.bellItemTime}>{formatDateTime(n.created_at).label}</div>
+                    <div key={n.id} className={`db-bell-item${n.is_read ? "" : " unread"}`} onClick={() => openNotification(n)}>
+                      <div>{n.title}</div>
+                      <small>{formatDateTime(n.created_at).label}</small>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-            <div style={s.userChip}>
-              <div style={s.avatar}>{name[0]?.toUpperCase()}</div>
-              <div>
-                <div style={s.userName}>{name}</div>
-                <div style={s.userRole}>{roleLabel}</div>
-              </div>
-            </div>
+            <button type="button" className="db-btn primary" onClick={() => navigate("/classroom")}>+ Join a class</button>
           </div>
-        </div>
-
-        {/* Welcome */}
-        <div style={s.welcomeRow}>
-          <h1 style={s.welcomeTitle}>Welcome back, {name} 👋</h1>
         </div>
 
         {/* Priority banner */}
         {banner && (
-          <div style={s.priorityBanner}>
-            <span style={s.priorityText}>{banner.icon} {banner.text}</span>
-            <button style={s.priorityBtn} onClick={banner.action}>View</button>
+          <div className="db-due">
+            <Icon name={banner.icon} size={18} />
+            <span className="db-grow">{banner.text}</span>
+            <button type="button" className="db-btn line" onClick={banner.action}>View</button>
           </div>
         )}
 
-        {todayPlan && (isTeaching || isLearning) && (
-          <section style={s.todayPlanCard} aria-label="AI Today Plan">
-            <div style={s.todayPlanHeader}>
-              <div><span style={s.todayPlanSparkle}>✦</span> AI Today Plan</div>
-              <span style={s.todayPlanHint}>Your next best steps</span>
+        {/* Stats */}
+        {(isTeaching || isLearning || (attendance && attendance.total > 0)) && (
+          <div className="db-stats">
+            {isTeaching && (
+              <div className="db-card db-stat">
+                <span className="db-ic" style={{ background: "var(--primary-tint)", color: "var(--primary-text)" }}><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z" /><path d="M7 11v5c3 2 7 2 10 0v-5" /></svg></span>
+                <div>
+                  <span className="db-stat-l">Teaching</span>
+                  <b>{summary.classes_teaching}<small> classes</small></b>
+                  <span className="db-stat-s">{summary.to_grade_count} to grade · <button type="button" className="db-link" onClick={() => navigate("/classroom")}>Create assignment</button></span>
+                </div>
+              </div>
+            )}
+            {isLearning && (
+              <div className="db-card db-stat">
+                <span className="db-ic" style={{ background: "var(--accent-soft)", color: "var(--warn-ink)" }}><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" /><path d="M4 19V5" /></svg></span>
+                <div>
+                  <span className="db-stat-l">Learning</span>
+                  <b>{summary.classes_joined}<small> classes</small></b>
+                  <span className="db-stat-s">{summary.questions_asked} K.MATE Qs</span>
+                </div>
+              </div>
+            )}
+            <div className="db-card db-stat">
+              <span className="db-ic" style={{ background: "var(--warn-soft)", color: "var(--warn-ink)" }}><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6" /></svg></span>
+              <div><span className="db-stat-l">Due this week</span><b>{dueThisWeek}</b></div>
             </div>
-            <div style={s.todayPlanSections}>
-              {isLearning && (
-                <div style={s.todayPlanSection}>
-                  <h3 style={s.todayPlanTitle}>Student Today Plan</h3>
-                  {todayPlan.studentPlan?.length > 0 ? todayPlan.studentPlan.map((task, index) => (
-                    <button type="button" key={`${task.link}-${index}`} style={{ ...s.todayTask, background: task.isOverdue ? "rgba(239, 68, 68, 0.08)" : "transparent" }} onClick={() => navigate(task.link)}>
-                      <span style={s.todayTaskNumber}>{index + 1}</span>
-                      <span style={s.todayTaskCopy}><strong>{task.title}</strong><small>{task.reason}</small></span>
-                      <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
-                        {task.dueLabel && <span style={{ fontSize: "11px", fontWeight: 600, color: task.isOverdue ? "#EF4444" : "#6B7280" }}>{task.dueLabel}</span>}
-                        <span style={s.todayTaskGo}>Start →</span>
-                      </span>
-                    </button>
-                  )) : <p style={s.todayPlanEmpty}>You are all caught up. Review a lesson or practice with K_MATE.</p>}
-                </div>
-              )}
-              {isTeaching && (
-                <div style={s.todayPlanSection}>
-                  <h3 style={s.todayPlanTitle}>Teacher Today Plan</h3>
-                  {todayPlan.teacherPlan?.length > 0 ? todayPlan.teacherPlan.map((task, index) => (
-                    <button type="button" key={`${task.link}-${index}`} style={{ ...s.todayTask, background: task.isOverdue ? "rgba(239, 68, 68, 0.08)" : "transparent" }} onClick={() => navigate(task.link)}>
-                      <span style={s.todayTaskNumber}>{index + 1}</span>
-                      <span style={s.todayTaskCopy}><strong>{task.title}</strong><small>{task.reason}</small></span>
-                      <span style={s.todayTaskGo}>Review →</span>
-                    </button>
-                  )) : <p style={s.todayPlanEmpty}>No grading is waiting today. Your classes are up to date.</p>}
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* Unified summary card */}
-        {(isTeaching || isLearning) && (
-          <div style={s.summaryCard}>
-            <div style={s.summaryHalves}>
-              {isTeaching && (
-                <div style={{ ...s.summaryBlock, ...(isLearning ? s.summaryBlockBordered : {}) }}>
-                  <div style={s.summaryBlockIcon}><Icon name="graduation-cap" size={22} alt="" /></div>
-                  <div>
-                    <div style={s.summaryBlockLabel}>Teaching</div>
-                    <div style={s.summaryStatsRow}>
-                      <span><strong>{summary.classes_teaching}</strong> classes</span>
-                      <span><strong>{summary.to_grade_count}</strong> to grade</span>
-                    </div>
-                    <div style={s.quickActions}>
-                      <button style={s.quickActionBtn} onClick={() => navigate("/classroom")}>
-                        <Icon name="add-file" size={13} alt="" /> Create assignment
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-              {isLearning && (
-                <div style={s.summaryBlock}>
-                  <div style={{ ...s.summaryBlockIcon, ...s.summaryBlockIconCyan }}><Icon name="book" size={22} alt="" /></div>
-                  <div>
-                    <div style={s.summaryBlockLabel}>Learning</div>
-                    <div style={s.summaryStatsRow}>
-                      <span><strong>{summary.classes_joined}</strong> classes</span>
-                      <span><strong>{summary.questions_asked}</strong> K.MATE Qs</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
             {attendance && attendance.total > 0 && (
-              <div style={s.attendanceStrip}>
-                <div style={s.attendanceRing(attendance.rate)}>{attendance.rate}%</div>
-                <div style={s.attendanceText}>
-                  <div><strong>Your attendance — {attendance.rate}% this month</strong></div>
-                  <div style={s.attendanceBreakdown}>
-                    {attendance.present} present · {attendance.late} late · {attendance.absent} absent
-                  </div>
+              <div className="db-card db-stat">
+                <span className="db-ic" style={{ background: "var(--success-soft)", color: "var(--success)" }}><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" /></svg></span>
+                <div>
+                  <span className="db-stat-l">Attendance</span>
+                  <b>{attendance.rate}%</b>
+                  <span className="db-stat-s" title={`${attendance.present} present · ${attendance.late} late · ${attendance.absent} absent`}>
+                    Your attendance — {attendance.rate}% this month · {attendance.rate >= 80 ? "Above requirement" : "Below requirement"}
+                  </span>
                 </div>
-                <span style={{ ...s.attendanceBadge, ...(attendance.rate >= 80 ? s.attendanceBadgeGood : s.attendanceBadgeBad) }}>
-                  {attendance.rate >= 80 ? "Above requirement" : "Below requirement"}
-                </span>
               </div>
             )}
           </div>
         )}
 
-        {/* Main Grid */}
-        <div style={s.grid}>
-          {/* Left: Classes */}
-          <div style={s.colLeft}>
-            <div style={s.sectionHeader}>
-              <h3 style={s.sectionTitle}>Your classes</h3>
-              <span style={s.viewAll} onClick={() => navigate("/classroom")}>View All</span>
+        <div className="db-split">
+          <div className="db-col">
+            {todayPlan && (isTeaching || isLearning) && (
+              <section className="db-card db-pad" aria-label="AI Today Plan">
+                <h2 className="db-h2"><span className="db-spark"><Icon name="sparkling" size="1em" /></span> AI Today Plan <span className="db-hint">Your next best steps</span></h2>
+                {isLearning && (
+                  <>
+                    <h3 className="db-h3">Student Today Plan</h3>
+                    {todayPlan.studentPlan?.length > 0
+                      ? <ul className="db-todo">{todayPlan.studentPlan.map((task, index) => taskRow(task, index, "Start →"))}</ul>
+                      : <p className="db-empty">You are all caught up. Review a lesson or practice with K_MATE.</p>}
+                  </>
+                )}
+                {isTeaching && (
+                  <>
+                    <h3 className="db-h3">Teacher Today Plan</h3>
+                    {todayPlan.teacherPlan?.length > 0
+                      ? <ul className="db-todo">{todayPlan.teacherPlan.map((task, index) => taskRow(task, index, "Review →"))}</ul>
+                      : <p className="db-empty">No grading is waiting today. Your classes are up to date.</p>}
+                  </>
+                )}
+              </section>
+            )}
+
+            <div className="db-sec-head">
+              <h2 className="db-h2">My Classes</h2>
+              <a className="db-link" href="/classroom" onClick={e => { e.preventDefault(); navigate("/classroom"); }}>View All</a>
             </div>
-            <div style={s.classList}>
-              {(classes || []).map(cls => (
-                <div key={cls.id} style={s.classRow} onClick={() => navigate(`/classroom/${cls.id}`)}>
-                  <div style={s.classRowIcon}><Icon name="book" size={16} alt="" /></div>
-                  <div style={s.classRowBody}>
-                    <div style={s.classRowName}>{cls.name}</div>
-                    <div style={s.classRowSub}>
-                      {cls.my_role === "teacher" ? (cls.subject || "General") : `Taught by ${cls.teacher_name}`} · {cls.material_count} materials
-                    </div>
+            <div className="db-classes">
+              {(classes || []).map((cls, i) => (
+                <div key={cls.id} role="link" tabIndex={0} className="db-card db-class" onClick={() => navigate(`/classroom/${cls.id}`)}
+                  onKeyDown={e => { if (e.key === "Enter") navigate(`/classroom/${cls.id}`); }}>
+                  <div className={`db-banner ${banners[i % 3]}`}>
+                    <b>{cls.name}</b>
+                    <small>{cls.my_role === "teacher" ? (cls.subject || "General") : `Taught by ${cls.teacher_name}`}</small>
+                    <span className="db-teacher" aria-hidden="true">{(cls.my_role === "teacher" ? name : cls.teacher_name || "?")[0]?.toUpperCase()}</span>
                   </div>
-                  <span style={{ ...s.classTag, ...(cls.my_role === "teacher" ? s.classTagTeaching : s.classTagLearning) }}>
-                    {cls.my_role === "teacher" ? "Teaching" : "Learning"}
-                  </span>
+                  <div className="db-class-body">{cls.material_count} materials</div>
+                  <div className="db-class-foot">
+                    <span className={`db-tag ${cls.my_role === "teacher" ? "teach" : "learn"}`}>{cls.my_role === "teacher" ? "Teaching" : "Learning"}</span>
+                    <span>Open →</span>
+                  </div>
                 </div>
               ))}
-              <div style={s.classRowAdd} onClick={() => navigate("/classroom")}>
-                <span>+ Join or Create Class</span>
-              </div>
-            </div>
-
-            <div style={{ ...s.sectionHeader, marginTop: "20px" }}>
-              <h3 style={s.sectionTitle}>AI Tools</h3>
-            </div>
-            <div style={s.aiToolsChip} onClick={() => navigate("/kmate")}>
-              <Icon name="bot" size={16} alt="" /> Open K_MATE and more AI tools →
+              <button type="button" className="db-card db-class db-join" onClick={() => navigate("/classroom")}>
+                <span aria-hidden="true">＋</span>Join or Create Class
+              </button>
             </div>
           </div>
 
-          {/* Right: Calendar + Upcoming */}
-          <div style={s.colRight}>
-            {/* Full Monthly Calendar */}
-            <div style={s.card}>
-              {/* Calendar header */}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
-                <button
-                  onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}
-                  style={s.calNavBtn}
-                >‹</button>
-                <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--text)" }}>
-                  {calMonth.toLocaleString("default", { month: "long", year: "numeric" })}
-                </span>
-                <button
-                  onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
-                  style={s.calNavBtn}
-                >›</button>
+          <aside className="db-col">
+            <div className="db-card db-pad">
+              <div className="db-cal-head">
+                <button type="button" className="db-cal-nav" aria-label="Previous month" onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}>‹</button>
+                <h2 className="db-h2" style={{ margin: 0 }}>{calMonth.toLocaleString("default", { month: "long", year: "numeric" })}</h2>
+                {monthEvents > 0 && <span className="db-chip">{monthEvents} events</span>}
+                <button type="button" className="db-cal-nav" aria-label="Next month" onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}>›</button>
               </div>
-
-              {/* Day-of-week headers */}
-              <div style={s.calGrid}>
-                {CAL_HEADERS.map(h => (
-                  <div key={h} style={s.calDayHeader}>{h}</div>
-                ))}
-
-                {/* Day cells */}
+              <div className="db-cal">
+                {CAL_HEADERS.map(h => <div key={h} className="db-dow">{h}</div>)}
                 {calCells.map((day, idx) => {
                   if (!day) return <div key={`empty-${idx}`} />;
                   const dateStr = `${calYear}-${String(calMo + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
                   const isToday = dateStr === todayStr;
                   const dayEvents = eventsMap[dateStr] || [];
                   const isHovered = hoveredDay === dateStr;
-
                   return (
-                    <div
-                      key={dateStr}
-                      style={{
-                        ...s.calCell,
-                        ...(isToday ? s.calCellToday : {}),
-                        ...(isHovered && isTeaching ? { background: "var(--primary-tint)" } : {}),
-                        position: "relative",
-                      }}
-                      onMouseEnter={() => isTeaching && setHoveredDay(dateStr)}
-                      onMouseLeave={() => setHoveredDay(null)}
-                    >
-                      {/* Day number — ringed in the event's color when this date has an event */}
-                      <span
-                        title={dayEvents.length > 0 ? dayEvents.map(ev => ev.title).join(", ") : undefined}
-                        onClick={e => { if (dayEvents.length > 0 && isTeaching) { e.stopPropagation(); handleDeleteEvent(dayEvents[0].id); } }}
-                        style={{
-                          fontSize: "12px", fontWeight: isToday ? 700 : 500,
-                          boxSizing: "border-box",
-                          ...(dayEvents.length > 0 ? {
-                            width: "20px", height: "20px", borderRadius: "50%",
-                            border: `2px solid ${dayEvents[0].color}`,
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            cursor: isTeaching ? "pointer" : "default",
-                          } : {}),
-                        }}
-                      >{day}</span>
-
-                      {/* Teacher: + button on hover */}
+                    <div key={dateStr} className={`db-d${isToday ? " today" : ""}${isHovered && isTeaching ? " hover" : ""}`}
+                      onMouseEnter={() => isTeaching && setHoveredDay(dateStr)} onMouseLeave={() => setHoveredDay(null)}
+                      title={dayEvents.length > 0 ? dayEvents.map(ev => ev.title).join(", ") : undefined}
+                      onClick={() => { if (dayEvents.length > 0 && isTeaching) handleDeleteEvent(dayEvents[0].id); }}>
+                      {day}
+                      {dayEvents.length > 0 && <i className="db-dot" style={{ background: dayEvents[0].color }} />}
                       {isTeaching && isHovered && (
-                        <button
-                          onClick={() => {
-                            setAddModal({ date: dateStr });
-                            setAddForm({ class_id: teachingClasses[0]?.id || "", title: "", color: EVENT_COLORS[0] });
-                          }}
-                          style={s.calAddBtn}
-                          title="Add note"
-                        >+</button>
+                        <button type="button" className="db-cal-add" title="Add note" aria-label={`Add note on ${dateStr}`} onClick={e => {
+                          e.stopPropagation();
+                          setAddModal({ date: dateStr });
+                          setAddForm({ class_id: teachingClasses[0]?.id || "", title: "", color: EVENT_COLORS[0] });
+                        }}>+</button>
                       )}
                     </div>
                   );
                 })}
               </div>
-
-              {/* Legend: today's events */}
               {eventsMap[todayStr]?.length > 0 && (
-                <div style={{ marginTop: "10px", borderTop: "1px solid var(--border)", paddingTop: "10px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                <ul className="db-list" style={{ marginTop: "10px" }}>
                   {eventsMap[todayStr].map(ev => (
-                    <div key={ev.id} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "var(--text-muted)" }}>
-                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: ev.color, flexShrink: 0 }} />
-                      <span style={{ flex: 1 }}>{ev.title}</span>
-                      <span style={{ color: "var(--text-faint)", fontSize: "10px" }}>{ev.class_name}</span>
-                    </div>
+                    <li key={ev.id}><span className="db-ldot" style={{ background: ev.color }} /><div>{ev.title}<small>{ev.class_name}</small></div></li>
                   ))}
-                </div>
+                </ul>
               )}
             </div>
 
-            {/* Upcoming deadlines */}
-            <div style={s.card}>
-              <h3 style={s.cardHeading}>Upcoming</h3>
-              {deadlines && deadlines.length === 0 && <p style={s.noEventsHint}>No upcoming deadlines — you're all caught up 🎉</p>}
-              {(deadlines || []).slice(0, 3).map(dl => {
-                const due = formatDateTime(dl.due_date);
-                return (
-                  <div key={dl.id} style={s.upcomingRow}>
-                    <span style={s.upcomingDot} />
-                    <span style={s.upcomingTitle}>{dl.title} — {dl.class_name}</span>
-                    <span style={s.upcomingTime}>{due.label}</span>
-                  </div>
-                );
-              })}
+            <div className="db-card db-pad">
+              <h2 className="db-h2"><Icon name="bell" size="1em" /> Upcoming</h2>
+              {deadlines && deadlines.length === 0 && <p className="db-empty">No upcoming deadlines — you're all caught up </p>}
+              <ul className="db-list">
+                {(deadlines || []).slice(0, 4).map(dl => (
+                  <li key={dl.id}><span className="db-ldot" /><div>{dl.title} — {dl.class_name}<small>{formatDateTime(dl.due_date).label}</small></div></li>
+                ))}
+              </ul>
+              <button type="button" className="db-ai" onClick={() => navigate("/kmate")}>Open K_MATE and more AI tools →</button>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
 
@@ -528,7 +442,7 @@ export default function Dashboard() {
 
 const s = {
   layout: { display: "flex", minHeight: "100vh", background: "var(--bg)" },
-  main: { marginLeft: "240px", flex: 1, padding: "24px 32px", minHeight: "100vh" },
+  main: { marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, padding: "34px 40px 64px", minHeight: "100vh", boxSizing: "border-box" },
   topbar: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "20px" },
   searchWrap: { position: "relative", flex: 1, maxWidth: "400px" },
   searchIcon: { position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", fontSize: "14px" },
@@ -692,12 +606,12 @@ const s = {
     background: "transparent",
   },
   calCellToday: {
-    background: "var(--primary)", color: "#fff",
+    background: "var(--primary)", color: "var(--primary-ink)",
   },
   calAddBtn: {
     position: "absolute", bottom: "1px", right: "1px",
     width: "14px", height: "14px", borderRadius: "4px",
-    background: "var(--primary)", color: "#fff",
+    background: "var(--primary)", color: "var(--primary-ink)",
     border: "none", fontSize: "12px", lineHeight: 1,
     cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
     fontWeight: 700,
@@ -717,7 +631,7 @@ const s = {
     background: "var(--surface-alt)", color: "var(--text)", fontSize: "13px", boxSizing: "border-box",
   },
   btnPrimary: {
-    flex: 1, padding: "10px", background: "var(--primary)", color: "#fff",
+    flex: 1, padding: "10px", background: "var(--primary)", color: "var(--primary-ink)",
     border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 700, cursor: "pointer",
   },
   btnOutline: {

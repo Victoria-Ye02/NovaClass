@@ -139,4 +139,34 @@ describe("Smart Drill: ① AI 변형 → ② 약점 반복 → 결과", () => {
     expect(await screen.findByText("※ 1번째 문제")).toBeTruthy();
     expect(screen.getByText("일부 번호(14, 15번)는 새 문제를 만들지 못했어요.")).toBeTruthy();
   });
+
+  it("keeps repeating ② as long as an answer is wrong, and stops once every answer is right", async () => {
+    API.post.mockImplementation(async (url, body) => {
+      if (url === "/kmate/drill/variants") return { data: { items: [item(1, 13)], total: 1, shortage: [] } };
+      if (url === "/kmate/drill/check") return graded(body);
+      reviews += 1;
+      return { data: { items: [item(10 + reviews, 14, "review")], total: 1, shortage: [], focus: [] } };
+    });
+    await startReading13to15();
+    await answer(0, "둘");                                                                   // wrong in ①
+    fireEvent.click(within(await screen.findByTestId("drill-summary")).getByRole("button", { name: "② 틀린 유형 다시 풀기" }));
+
+    await screen.findByText("※ 11번째 문제");
+    await answer(0, "둘");                                                                   // wrong in round 1
+    fireEvent.click(within(await screen.findByTestId("drill-summary")).getByRole("button", { name: "한 번 더" }));
+
+    await screen.findByText("※ 12번째 문제");
+    await answer(0, "둘");                                                                   // wrong in round 2: one more round
+    fireEvent.click(within(await screen.findByTestId("drill-summary")).getByRole("button", { name: "한 번 더" }));
+
+    await screen.findByText("※ 13번째 문제");
+    await answer(0, "하나");                                                                 // right: no more rounds
+    const last = await screen.findByTestId("drill-summary");
+    expect(within(last).queryByRole("button", { name: "한 번 더" })).toBeNull();
+    fireEvent.click(within(last).getByRole("button", { name: "결과 보기" }));
+
+    const done = await screen.findByTestId("drill-done");
+    expect([...done.querySelectorAll("dl > div")].map(row => row.querySelector("dd").textContent))
+      .toEqual(["1문제 중 0개 정답", "3문제 중 1개 정답"]);
+  });
 });

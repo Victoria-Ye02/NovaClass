@@ -3,6 +3,7 @@ import PlayButton from "./PlayButton";
 import { IDIOM_DATA, IDIOM_CATEGORIES } from "./idiomData";
 import { idiomMeaning, speakable } from "./idiomText";
 import { useLang } from "../../LanguageContext";
+import Icon from "../../components/Icon";
 
 // TOPIK Hub › Idioms · Proverbs (관용 표현 · 속담 노트): idioms, proverbs and news metaphors in three views
 //   List       full-width rows (star, number, expression, meaning, speaker); a click opens the Korean explanation (뜻 풀이)
@@ -14,10 +15,10 @@ const ALL = IDIOM_CATEGORIES.flatMap(c => IDIOM_DATA[c.key].map(r => ({ ...r, ca
 const chipOf = key => IDIOM_CATEGORIES.find(c => c.key === key).chip;
 
 const UI = {
-  en: { note: "TOPIK II recipe: idioms (Reading 21~22) · proverbs (Writing 54 / Reading 21~22) · news metaphors (Reading 25~27)", search: "Search the Korean, the meaning or the explanation", explain: "Meaning in Korean", list: "📋 List View", cards: "🗂️ Flashcard Mode", saved: "⭐ Saved Expressions", none: "No results.", noSaved: "No saved expressions yet. Tap ☆ in the list to save one.", flip: "Tap to see the meaning", prev: "‹ Previous", next: "Next ›", shuffle: "🔀 Shuffle", bookmark: "☆ Bookmark", savedBtn: "★ Saved", play: "Play Audio" },
-  my: { note: "TOPIK II အောင်မြင်ရေး ချက်ပြုတ်နည်း: 관용 표현 (Reading 21~22) · 속담 (Writing 54 / Reading 21~22) · သတင်းထဲက ဥပမာ စကားပုံ (Reading 25~27)", search: "ကိုရီးယား၊ အဓိပ္ပာယ် သို့မဟုတ် ရှင်းလင်းချက်နဲ့ ရှာပါ", explain: "ကိုရီးယားလို ရှင်းလင်းချက်", list: "📋 စာရင်း", cards: "🗂️ Flashcard", saved: "⭐ သိမ်းထားသော စကားစု", none: "ရလဒ် မတွေ့ပါ။", noSaved: "သိမ်းထားတာ မရှိသေးပါ။ စာရင်းထဲက ☆ ကိုနှိပ်ပြီး သိမ်းပါ။", flip: "နှိပ်ပြီး အဓိပ္ပာယ်ကြည့်ပါ", prev: "‹ ရှေ့", next: "နောက် ›", shuffle: "🔀 ရောနှောပါ", bookmark: "☆ သိမ်းမယ်", savedBtn: "★ သိမ်းပြီး", play: "အသံ ဖွင့်ပါ" },
-  vi: { note: "Công thức đỗ TOPIK II: thành ngữ (Đọc 21~22) · tục ngữ (Viết 54 / Đọc 21~22) · ẩn dụ trên báo (Đọc 25~27)", search: "Tìm theo tiếng Hàn, nghĩa hoặc giải thích", explain: "Giải thích bằng tiếng Hàn", list: "📋 Danh sách", cards: "🗂️ Thẻ ghi nhớ", saved: "⭐ Đã lưu", none: "Không có kết quả.", noSaved: "Chưa lưu cụm nào. Nhấn ☆ trong danh sách để lưu.", flip: "Nhấn để xem nghĩa", prev: "‹ Trước", next: "Sau ›", shuffle: "🔀 Xáo trộn", bookmark: "☆ Lưu", savedBtn: "★ Đã lưu", play: "Phát âm" },
-  ko: { note: "토픽 II 합격 레시피 — 관용 표현 (읽기 21~22) · 속담 (쓰기 54 / 읽기 21~22) · 신문 기사 비유 표현 (읽기 25~27)", search: "한국어 / 뜻 / 설명으로 검색", explain: "뜻 풀이", list: "📋 목록", cards: "🗂️ 플래시카드", saved: "⭐ 저장한 표현", none: "검색 결과가 없습니다.", noSaved: "아직 저장한 표현이 없습니다. 목록에서 별표를 눌러 저장하세요.", flip: "눌러서 뜻 보기", prev: "‹ 이전", next: "다음 ›", shuffle: "🔀 섞기", bookmark: "☆ 저장", savedBtn: "★ 저장됨", play: "듣기" },
+  en: { note: "TOPIK II recipe: idioms (Reading 21~22) · proverbs (Writing 54 / Reading 21~22) · news metaphors (Reading 25~27)", search: "Search the Korean, the meaning or the explanation", explain: "Meaning in Korean", list: "List View", cards: "Flashcard Mode", saved: "Saved Expressions", none: "No results.", noSaved: "No saved expressions yet. Tap in the list to save one.", flip: "Tap to see the meaning", prev: "‹ Previous", next: "Next ›", shuffle: "Shuffle", bookmark: "Bookmark", savedBtn: "Saved", play: "Play Audio" },
+  my: { note: "TOPIK II အောင်မြင်ရေး ချက်ပြုတ်နည်း: 관용 표현 (Reading 21~22) · 속담 (Writing 54 / Reading 21~22) · သတင်းထဲက ဥပမာ စကားပုံ (Reading 25~27)", search: "ကိုရီးယား၊ အဓိပ္ပာယ် သို့မဟုတ် ရှင်းလင်းချက်နဲ့ ရှာပါ", explain: "ကိုရီးယားလို ရှင်းလင်းချက်", list: "စာရင်း", cards: "Flashcard", saved: "သိမ်းထားသော စကားစု", none: "ရလဒ် မတွေ့ပါ။", noSaved: "သိမ်းထားတာ မရှိသေးပါ။ စာရင်းထဲက ကိုနှိပ်ပြီး သိမ်းပါ။", flip: "နှိပ်ပြီး အဓိပ္ပာယ်ကြည့်ပါ", prev: "‹ ရှေ့", next: "နောက် ›", shuffle: "ရောနှောပါ", bookmark: "သိမ်းမယ်", savedBtn: "သိမ်းပြီး", play: "အသံ ဖွင့်ပါ" },
+  vi: { note: "Công thức đỗ TOPIK II: thành ngữ (Đọc 21~22) · tục ngữ (Viết 54 / Đọc 21~22) · ẩn dụ trên báo (Đọc 25~27)", search: "Tìm theo tiếng Hàn, nghĩa hoặc giải thích", explain: "Giải thích bằng tiếng Hàn", list: "Danh sách", cards: "Thẻ ghi nhớ", saved: "Đã lưu", none: "Không có kết quả.", noSaved: "Chưa lưu cụm nào. Nhấn trong danh sách để lưu.", flip: "Nhấn để xem nghĩa", prev: "‹ Trước", next: "Sau ›", shuffle: "Xáo trộn", bookmark: "Lưu", savedBtn: "Đã lưu", play: "Phát âm" },
+  ko: { note: "토픽 II 합격 레시피 — 관용 표현 (읽기 21~22) · 속담 (쓰기 54 / 읽기 21~22) · 신문 기사 비유 표현 (읽기 25~27)", search: "한국어 / 뜻 / 설명으로 검색", explain: "뜻 풀이", list: "목록", cards: "플래시카드", saved: "저장한 표현", none: "검색 결과가 없습니다.", noSaved: "아직 저장한 표현이 없습니다. 목록에서 별표를 눌러 저장하세요.", flip: "눌러서 뜻 보기", prev: "‹ 이전", next: "다음 ›", shuffle: "섞기", bookmark: "저장", savedBtn: "저장됨", play: "듣기" },
 };
 
 function loadSaved() {
@@ -25,7 +26,7 @@ function loadSaved() {
 }
 
 function Star({ on, onClick, label }) {
-  return <button type="button" style={{ ...n.star, color: on ? "#F59E0B" : "var(--text-muted)" }} onClick={onClick} aria-pressed={on} aria-label={label}>{on ? "★" : "☆"}</button>;
+  return <button type="button" style={{ ...n.star, color: on ? "#F59E0B" : "var(--text-muted)" }} onClick={onClick} aria-pressed={on} aria-label={label}><Icon name={on ? "star-filled" : "star"} size={18} /></button>;
 }
 
 function IdiomRow({ entry, lang, ui, saved, onStar, speed, showCat }) {
@@ -40,7 +41,7 @@ function IdiomRow({ entry, lang, ui, saved, onStar, speed, showCat }) {
             <span style={n.kr}>{entry.kr}{showCat && <span style={n.chip} data-testid="idiom-chip">{chipOf(entry.cat)}</span>}</span>
             <span style={n.meaning} data-testid="idiom-meaning">{idiomMeaning(entry, lang)}</span>
           </span>
-          <span style={{ ...n.chevron, transform: open ? "rotate(180deg)" : "none" }} aria-hidden="true">⌄</span>
+          <span style={{ ...n.chevron, transform: open ? "rotate(180deg)" : "none" }}><Icon name="chevron-down" size={18} /></span>
         </button>
         <PlayButton text={speakable(entry.kr)} speed={speed} />
       </div>
@@ -165,11 +166,11 @@ const n = {
   note: { margin: "0 0 14px", color: "var(--text-muted)", fontSize: "13.5px", lineHeight: 1.6 },
   modeBar: { display: "inline-flex", flexWrap: "wrap", gap: "4px", padding: "4px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--surface)", marginBottom: "14px" },
   seg: { padding: "7px 16px", borderRadius: "9px", border: "none", background: "transparent", color: "var(--text-muted)", fontWeight: 600, fontSize: "13.5px", cursor: "pointer" },
-  segOn: { background: "var(--primary)", color: "#fff" },
+  segOn: { background: "var(--primary)", color: "var(--primary-ink)" },
   toolbar: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "14px" },
   cats: { display: "flex", flexWrap: "wrap", gap: "6px" },
   catBtn: { padding: "6px 14px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "13px", cursor: "pointer" },
-  catOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff", fontWeight: 700 },
+  catOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700 },
   count: { opacity: 0.7, fontSize: "12px" },
   search: { flex: "0 1 320px", minWidth: "180px", padding: "8px 12px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "13.5px" },
   list: { display: "flex", flexDirection: "column", gap: "6px" },
@@ -180,12 +181,12 @@ const n = {
   rowMain: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: "12px", padding: "8px 4px", border: "none", background: "transparent", cursor: "pointer", textAlign: "left", color: "inherit" },
   text: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "3px" },
   kr: { color: "var(--text)", fontWeight: 700, fontSize: "17px" },
-  chip: { marginLeft: "8px", padding: "1px 8px", borderRadius: "999px", background: "rgba(59,55,204,.12)", color: "var(--primary)", fontSize: "11.5px", fontWeight: 600, verticalAlign: "2px" },
+  chip: { marginLeft: "8px", padding: "1px 8px", borderRadius: "999px", background: "var(--primary-tint)", color: "var(--primary-text)", fontSize: "11.5px", fontWeight: 600, verticalAlign: "2px" },
   meaning: { color: "var(--text-muted)", fontSize: "14px", lineHeight: 1.7 },
   chevron: { color: "var(--text-muted)", fontSize: "18px", lineHeight: 1, transition: "transform .15s" },
   detail: { padding: "0 16px 14px 56px" },
   explain: { display: "flex", alignItems: "flex-start", gap: "12px", padding: "10px 14px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface-alt, transparent)" },
-  label: { color: "var(--primary)", fontSize: "11px", fontWeight: 800, letterSpacing: ".6px" },
+  label: { color: "var(--primary-text)", fontSize: "11px", fontWeight: 800, letterSpacing: ".6px" },
   explainText: { margin: "3px 0 0", color: "var(--text)", fontSize: "14.5px", lineHeight: 1.6 },
   empty: { padding: "36px 12px", textAlign: "center", border: "1px dashed var(--border)", borderRadius: "14px", color: "var(--text-muted)" },
   deck: { display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", width: "100%" },
@@ -197,7 +198,7 @@ const n = {
   card: { position: "relative", width: "100%", height: "100%", transformStyle: "preserve-3d", transition: "transform .55s cubic-bezier(.4,.2,.2,1)" },
   face: { position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", padding: "28px", borderRadius: "24px", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "0 12px 32px rgba(15,23,42,.12), 0 2px 6px rgba(15,23,42,.06)", cursor: "pointer", textAlign: "center", overflow: "auto" },
   back: { transform: "rotateY(180deg)", background: "var(--surface-alt)" },
-  levelChip: { position: "absolute", top: "18px", left: "20px", padding: "3px 12px", borderRadius: "999px", background: "rgba(59,55,204,.12)", color: "var(--primary)", fontSize: "12.5px", fontWeight: 700 },
+  levelChip: { position: "absolute", top: "18px", left: "20px", padding: "3px 12px", borderRadius: "999px", background: "var(--primary-tint)", color: "var(--primary-text)", fontSize: "12.5px", fontWeight: 700 },
   cardKr: { color: "var(--text)", fontWeight: 800, fontSize: "34px", lineHeight: 1.35 },
   hint: { position: "absolute", bottom: "18px", color: "var(--text-muted)", fontSize: "12.5px" },
   cardMy: { color: "var(--primary)", fontWeight: 800, fontSize: "22px", lineHeight: 1.6 },

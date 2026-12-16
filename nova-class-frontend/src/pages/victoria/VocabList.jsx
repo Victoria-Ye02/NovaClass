@@ -6,6 +6,7 @@ import extras from "./vocabExtra.json";
 import { useLang } from "../../LanguageContext";
 import { meaningOf, exampleTranslation } from "./vocabText";
 import { hubUi } from "./hubUi";
+import Icon from "../../components/Icon";
 
 // TOPIK Hub › Grammar & Meaning › Meaning: TOPIK vocabulary by level (3 - 6) in three views:
 //   List       full-width rows (star, number, word, synonym / antonym chips, Burmese meaning, speaker); a click opens the example
@@ -34,7 +35,7 @@ function Chips({ extra }) {
 function Star({ on, onClick, word }) {
   return (
     <button type="button" style={{ ...v.star, color: on ? "#F59E0B" : "var(--text-muted)" }} onClick={onClick} aria-pressed={on}
-      aria-label={on ? `Remove ${word} from My Saved Words` : `Save ${word} to My Saved Words`} title="My Saved Words">{on ? "★" : "☆"}</button>
+      aria-label={on ? `Remove ${word} from My Saved Words` : `Save ${word} to My Saved Words`} title="My Saved Words"><Icon name={on ? "star-filled" : "star"} size={18} /></button>
   );
 }
 
@@ -65,7 +66,7 @@ function WordRow({ word, lang, saved, onStar, speed, showLevel }) {
             <span style={v.my} data-testid="vocab-meaning">{meaningOf(word, lang)}</span>
             <Chips extra={extra} />
           </span>
-          <span style={{ ...v.chevron, transform: open ? "rotate(180deg)" : "none" }} aria-hidden="true">⌄</span>
+          <span style={{ ...v.chevron, transform: open ? "rotate(180deg)" : "none" }}><Icon name="chevron-down" size={18} /></span>
         </button>
         <PlayButton text={word.ko} speed={speed} />
       </div>
@@ -259,11 +260,11 @@ export default function VocabList({ speed }) {
 const v = {
   modeBar: { display: "inline-flex", flexWrap: "wrap", gap: "4px", padding: "4px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--surface)", marginBottom: "14px" },
   seg: { padding: "7px 16px", borderRadius: "9px", border: "none", background: "transparent", color: "var(--text-muted)", fontWeight: 600, fontSize: "13.5px", cursor: "pointer" },
-  segOn: { background: "var(--primary)", color: "#fff" },
+  segOn: { background: "var(--primary)", color: "var(--primary-ink)" },
   toolbar: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "14px" },
   chips: { display: "flex", flexWrap: "wrap", gap: "6px" },
   chip: { padding: "6px 14px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "13px", cursor: "pointer" },
-  chipOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff", fontWeight: 700 },
+  chipOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700 },
   count: { opacity: 0.7, fontSize: "12px" },
   search: { flex: "0 1 280px", minWidth: "180px", padding: "8px 12px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "13.5px" },
   list: { display: "flex", flexDirection: "column", gap: "6px" },
@@ -300,7 +301,7 @@ const v = {
   face: { position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", padding: "28px", borderRadius: "24px", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "0 12px 32px rgba(15,23,42,.12), 0 2px 6px rgba(15,23,42,.06)", cursor: "pointer", textAlign: "center", overflow: "auto" },
   front: { position: "absolute" },
   back: { transform: "rotateY(180deg)", background: "var(--surface-alt)" },
-  levelBadge: { position: "absolute", top: "18px", left: "20px", padding: "3px 12px", borderRadius: "999px", background: "rgba(59,55,204,.12)", color: "var(--primary)", fontSize: "12.5px", fontWeight: 700 },
+  levelBadge: { position: "absolute", top: "18px", left: "20px", padding: "3px 12px", borderRadius: "999px", background: "var(--primary-tint)", color: "var(--primary-text)", fontSize: "12.5px", fontWeight: 700 },
   statusGot: { position: "absolute", top: "18px", right: "20px", fontSize: "12.5px", fontWeight: 700, color: "#15803D" },
   statusLater: { position: "absolute", top: "18px", right: "20px", fontSize: "12.5px", fontWeight: 700, color: "#B91C1C" },
   cardKo: { color: "var(--text)", fontWeight: 800, fontSize: "52px", lineHeight: 1.2 },

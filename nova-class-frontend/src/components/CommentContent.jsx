@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import Icon from "./Icon";
 
 // Editable comment content — shows edit/delete only for the comment's own author.
 // `endpoint` selects which comment resource this belongs to ("comments" for
@@ -51,8 +52,8 @@ export default function CommentContent({ comment, isMine, onUpdate, onDelete, en
       {comment.content}
       {isMine && (
         <span style={{ marginLeft: "8px", whiteSpace: "nowrap" }}>
-          <button onClick={() => setEditing(true)} title="Edit" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "11px", color: iconColor, padding: "0 2px" }}>✏️</button>
-          <button onClick={remove} disabled={busy} title="Delete" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "11px", color: iconColor, padding: "0 2px" }}>🗑️</button>
+          <button onClick={() => setEditing(true)} title="Edit" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "11px", color: iconColor, padding: "0 2px" }}><Icon name="edit" size="1em" /></button>
+          <button onClick={remove} disabled={busy} title="Delete" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "11px", color: iconColor, padding: "0 2px" }}><Icon name="trash" size="1em" /></button>
         </span>
       )}
     </span>

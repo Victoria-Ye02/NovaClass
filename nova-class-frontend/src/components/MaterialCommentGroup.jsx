@@ -29,7 +29,7 @@ export default function MaterialCommentGroup({ studentId, studentName, comments,
           placeholder={`Reply to ${studentName}...`}
           style={{ flex: 1, border: "1px solid var(--border)", borderRadius: "20px", padding: "8px 16px", fontSize: "13px", outline: "none", color: "var(--text)", background: "var(--surface)" }} />
         <button onClick={send} disabled={sending || !input.trim()}
-          style={{ background: "var(--primary)", color: "#fff", border: "none", borderRadius: "20px", padding: "8px 18px", fontSize: "13px", fontWeight: 600, cursor: "pointer", flexShrink: 0 }}>
+          style={{ background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "20px", padding: "8px 18px", fontSize: "13px", fontWeight: 600, cursor: "pointer", flexShrink: 0 }}>
           Send
         </button>
       </div>

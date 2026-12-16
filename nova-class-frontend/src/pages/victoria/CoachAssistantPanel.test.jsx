@@ -40,7 +40,7 @@ describe("CoachAssistantPanel service menu", () => {
     renderPanel();
     fireEvent.click(menuButton());
     const items = screen.getAllByRole("menuitemradio");
-    expect(items.map(item => item.textContent.replace("✓", ""))).toEqual(["coachTabHint", "coachTabConcepts", "coachTabViz", "coachTabReview", "coachTabChat"]);
+    expect(items.map(item => item.textContent.replace("", ""))).toEqual(["coachTabHint", "coachTabConcepts", "coachTabViz", "coachTabReview", "coachTabChat"]);
     expect(items.map(item => item.getAttribute("aria-checked"))).toEqual(["false", "false", "false", "false", "true"]);
     expect(menuButton().getAttribute("aria-expanded")).toBe("true");
   });

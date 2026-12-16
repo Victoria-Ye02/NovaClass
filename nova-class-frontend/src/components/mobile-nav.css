@@ -62,7 +62,7 @@
   }
 
   /* Pages reserve 240px on the left for the desktop sidebar; on phones that space goes. */
-  [style*="margin-left: 240px"] {
+  [style*="margin-left: var(--sidebar-w)"] {
     margin-left: 0 !important;
     padding-left: 16px !important;
     padding-right: 16px !important;

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  MAX_REVIEW_ROUNDS, afterCheck, canRepeat, clearSession, freshSession, goTo, loadSession, saveSession, sessionKey, stageDone, withList,
+  afterCheck, canRepeat, clearSession, freshSession, goTo, loadSession, saveSession, sessionKey, stageDone, withList,
 } from "./drillSession";
 
 const items = ids => ({ items: ids.map(id => ({ id })), shortage: [], focus: [] });
@@ -34,7 +34,7 @@ describe("drill session", () => {
     expect(stageDone(s)).toBe(true);
   });
 
-  it("the first review practises the wrong answers of ① and its own wrong answers allow 한 번 더", () => {
+  it("the first review practises the wrong answers of ① and each round that is still wrong allows 한 번 더, with no round limit", () => {
     let s = withList(freshSession(), items(["a", "b"]));
     s = afterCheck(afterCheck(s, "a", wrong), "b", right);
     s = goTo(s, "review");
@@ -45,10 +45,13 @@ describe("drill session", () => {
     s = goTo(s, "review");
     expect(s).toMatchObject({ reviewRound: 2, reviewTargets: ["r1"], reviewWrongIds: [] });
     s = afterCheck(withList(s, items(["r3"])), "r3", wrong);
-    expect(s.reviewRound).toBe(MAX_REVIEW_ROUNDS);
-    expect(canRepeat(s)).toBe(false);                                  // no more rounds
-    expect(s.scores.review).toEqual({ correct: 1, total: 3 });
-    expect(s.seenIds).toEqual(["a", "b", "r1", "r2", "r3"]);
+    expect(canRepeat(s)).toBe(true);                                  // still wrong: another round
+    s = goTo(s, "review");
+    expect(s).toMatchObject({ reviewRound: 3, reviewTargets: ["r3"] });
+    s = afterCheck(withList(s, items(["r4"])), "r4", right);
+    expect(canRepeat(s)).toBe(false);                                 // every answer right: no more rounds
+    expect(s.scores.review).toEqual({ correct: 2, total: 4 });
+    expect(s.seenIds).toEqual(["a", "b", "r1", "r2", "r3", "r4"]);
   });
 
   it("ends with the results", () => {

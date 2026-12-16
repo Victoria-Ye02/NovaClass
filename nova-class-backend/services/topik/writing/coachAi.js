@@ -18,6 +18,7 @@ const NOT_CONFIGURED = "AI 코치를 쓰려면 서버에 OPENAI_API_KEY가 필�
 function toTutorError(error) {
   if (error instanceof TutorError) return error;
   const status = error?.status;
+  console.error("[Writing coach] upstream error:", status, error?.code, error?.message);
   if (status === 401 || status === 403 || /api key/i.test(error?.message || "")) {
     return new TutorError(503, "TUTOR_NOT_CONFIGURED", NOT_CONFIGURED);
   }

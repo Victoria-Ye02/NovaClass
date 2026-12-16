@@ -1,9 +1,8 @@
-// Smart Drill session rules: ① AI 변형 (one new question per number) → ② 약점 반복 (questions of the types answered wrong, and
-// "한 번 더" while some are still wrong, MAX_REVIEW_ROUNDS rounds in all) → 결과. The screen (DrillFlow.jsx) keeps one session per
+// Smart Drill session rules: ① AI 변형 (one new question per number) → ② 약점 반복 (questions of the types answered wrong, then
+// "한 번 더" rounds for as long as any answer is still wrong) → 결과. The screen (DrillFlow.jsx) keeps one session per
 // drill setting in sessionStorage, so a reload comes back to the same questions and shows only the ones not graded yet.
 export const DRILL_STAGES = ["variants", "review"];
 export const STAGE_LABELS = { variants: "AI 변형", review: "약점 반복" };
-export const MAX_REVIEW_ROUNDS = 2;
 
 const emptyScore = () => ({ correct: 0, total: 0 });
 
@@ -20,7 +19,7 @@ export function freshSession() {
     wrongIds: [],         // answered wrong in ① AI 변형; the first review practises these
     reviewWrongIds: [],   // answered wrong in the current review round; "한 번 더" practises these
     reviewTargets: [],    // the wrong ids the current review round was made for
-    reviewRound: 0,       // 0 before the first review, then 1, 2
+    reviewRound: 0,       // 0 before the first review, then 1, 2, … (one per round)
     scores: { variants: emptyScore(), review: emptyScore() },
     list: null,           // { items, shortage, focus } once the stage's questions are loaded
     answered: {},         // question id -> { choice, correct, answer, explanation, tip }
@@ -59,9 +58,9 @@ export function stageDone(session) {
   return !!session.list && session.list.items.every(i => i.id in session.answered);
 }
 
-/** "한 번 더": the review still had wrong answers and has rounds left. */
+/** "한 번 더": the review round still had wrong answers. No round limit: the student repeats until every answer is right. */
 export function canRepeat(session) {
-  return session.stage === "review" && session.reviewWrongIds.length > 0 && session.reviewRound < MAX_REVIEW_ROUNDS;
+  return session.stage === "review" && session.reviewWrongIds.length > 0;
 }
 
 /** Moves on to the next review round or to the results. */

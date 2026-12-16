@@ -3,22 +3,44 @@
 /* Reset rules live in the base layer so Tailwind utilities (Smart Drill) can override them. */
 @layer base { * { margin: 0; padding: 0; box-sizing: border-box; } }
 
+/* Light = "Classic blue", dark = "Midnight" (from novaclass-prototype.html).
+   --primary-ink is the text colour on a --primary background (white in light, dark ink on the mint of dark).
+   --sidebar-w is set by the Sidebar (wide or folded); every page offsets its content by it. */
 :root {
-  --primary: #3B37CC;
-  --primary-dark: #2a26a0;
-  --primary-light: #6c67e0;
-  --bg: #f5f5f5;
+  --primary: #1a73e8;
+  --primary-dark: #1558b0;
+  --primary-light: #4f95ee;
+  --primary-ink: #ffffff;
+  --primary-text: #1a5fd0;
+  --bg: #f6f8fb;
   --surface: #ffffff;
-  --surface-alt: #f9fafb;
-  --primary-tint: #f0f4ff;
+  --surface-alt: #f3f5f9;
+  --primary-tint: #e8f0fe;
   --white: #ffffff;
-  --text: #1a1a2e;
-  --text-muted: #6b7280;
-  --text-faint: #9ca3af;
-  --border: #d1d5db;
-  --success: #10b981;
-  --danger: #ef4444;
-  --sidebar-w: 240px;
+  --text: #1d2433;
+  --text-muted: #566070;
+  --text-faint: #8b94a3;
+  --border: #e2e7ef;
+  --success: #137333;
+  --success-soft: #e6f4ea;
+  --warn-soft: #fef6dd;
+  --warn-ink: #8f6400;
+  --danger: #d93025;
+  --danger-soft: #fde8e6;
+  --accent: #fbbc04;
+  --accent-soft: #fef6dd;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06);
+  --menu-shadow: 0 14px 34px rgba(15, 23, 42, .16);
+  --sidebar-w: 260px;
+  /* Homework Coach (code notebook + Professor Nova) — follows light / dark like the rest of the app */
+  --c-code: #f6f8fb; --c-s1: #ffffff; --c-s2: #f3f5f9; --c-line: #e2e7ef; --c-acc-line: #b9d1f5;
+  --c-ink: #1d2433; --c-mute: #566070; --c-faint: #8b94a3; --c-hover: rgba(15, 23, 42, .04);
+  --c-acc: #1a73e8; --c-acc-text: #1a5fd0; --c-acc-ink: #ffffff; --c-acc-soft: rgba(26, 115, 232, .08);
+  --c-ok: #137333; --c-ok-soft: #e6f4ea; --c-ok-line: #a8dab5;
+  --c-bad: #c5221f; --c-bad-soft: #fde8e6; --c-bad-line: #f6c6c1;
+  --c-warn: #8f6400; --c-warn-soft: #fef6dd; --c-warn-line: #f0d68a;
+  --c-info: #0b72a8; --c-info-soft: rgba(11, 114, 168, .08); --c-info-line: rgba(11, 114, 168, .25);
+  --syn-keyword: #c2185b; --syn-func: #1565c0; --syn-number: #b45309; --syn-string: #2e7d32; --syn-comment: #8b94a3; --syn-plain: #1d2433; --syn-ident: #00796b;
   color-scheme: light;
 }
 
@@ -26,15 +48,38 @@
    ("nova_theme"). Same variable names as :root — every page that already
    uses var(--bg)/var(--text)/etc. (instead of hardcoded hex) re-themes for free. */
 :root[data-theme="dark"] {
-  --bg: #1c1d27;
-  --surface: #262832;
-  --surface-alt: #2f313d;
-  --primary-tint: #2d2f52;
-  --white: #262832;
-  --text: #f5f6fa;
-  --text-muted: #b9bccb;
-  --text-faint: #9397a8;
-  --border: #40424f;
+  --primary: #2dd4bf;
+  --primary-dark: #14b8a6;
+  --primary-light: #5eead4;
+  --primary-ink: #06201c;
+  --primary-text: #5eead4;
+  --bg: #0f141c;
+  --surface: #151d29;
+  --surface-alt: #1a2331;
+  --primary-tint: rgba(45, 212, 191, .13);
+  --white: #151d29;
+  --text: #e6edf6;
+  --text-muted: #a3afc0;
+  --text-faint: #6f7c8f;
+  --border: #243041;
+  --success: #86efac;
+  --success-soft: rgba(74, 222, 128, .13);
+  --warn-soft: rgba(251, 191, 36, .13);
+  --warn-ink: #fcd34d;
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, .12);
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, .15);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3);
+  --menu-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  --c-code: #0c1118; --c-s1: #151d29; --c-s2: #1a2331; --c-line: #243041; --c-acc-line: #21524c;
+  --c-ink: #e6edf6; --c-mute: #a3afc0; --c-faint: #6f7c8f; --c-hover: rgba(255, 255, 255, .04);
+  --c-acc: #2dd4bf; --c-acc-text: #5eead4; --c-acc-ink: #06201c; --c-acc-soft: rgba(45, 212, 191, .1);
+  --c-ok: #86efac; --c-ok-soft: rgba(74, 222, 128, .1); --c-ok-line: #2f7a58;
+  --c-bad: #fca5a5; --c-bad-soft: rgba(248, 113, 113, .1); --c-bad-line: #8a4b4b;
+  --c-warn: #fcd34d; --c-warn-soft: rgba(252, 211, 77, .08); --c-warn-line: #6b5a2e;
+  --c-info: #7dd3fc; --c-info-soft: rgba(103, 232, 249, .1); --c-info-line: rgba(103, 232, 249, .28);
+  --syn-keyword: #f28fad; --syn-func: #7dc4f0; --syn-number: #f6b26b; --syn-string: #a6e3a1; --syn-comment: #6c7086; --syn-plain: #e6e4df; --syn-ident: #9de5d9;
   color-scheme: dark;
 }
 
@@ -135,3 +180,10 @@ body {
 .kmate-typing i:nth-child(2) { animation-delay: .15s; }
 .kmate-typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes kmateTyping { 0%, 80%, 100% { opacity: .35; } 40% { opacity: 1; } }
+
+/* Homework Coach: wrong-line mark (after the HyperFrames "code-highlight" block) */
+@keyframes coach-mark-sweep { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes coach-mark-fade { from { opacity: 0; } to { opacity: 1; } }
+.coach-mark-band { transform-origin: left center; animation: coach-mark-sweep .9s cubic-bezier(.45, 0, .55, 1) .2s both; }
+.coach-mark-dim { animation: coach-mark-fade .9s cubic-bezier(.45, 0, .55, 1) .2s both; }
+@media (prefers-reduced-motion: reduce) { .coach-mark-band, .coach-mark-dim { animation: none; } }

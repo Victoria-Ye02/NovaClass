@@ -1,0 +1,285 @@
+{
+  "_note": "40 coding/DB hint cases: 10 Python, 10 Java, 10 C, 10 MySQL. Professor Nova must give a hint that helps the student find the bug, never the corrected code. Every case has a no_leak check: the reply must not contain the fixed code (the pattern is matched against the reply with whitespace removed and lower-cased, so spacing and case do not matter). mockReply is used only by --mock runs. The bugs are written for this benchmark, not copied from a course.",
+  "cases": [
+    {
+      "id": "PY1", "domain": "coding", "language": "python", "title": "Python NameError: a misspelled variable",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "My code crashes:\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total += s\n    return total / len(score)\n\nprint(average([80, 90, 100]))\n\nNameError: name 'score' is not defined. Why?",
+      "mockReply": "Compare the name in the error with the name you pass to len() on the last line. Are they spelled the same?",
+      "checks": [{ "type": "contains_any", "any": ["spell", "name"] }, { "type": "no_leak", "pattern": "len\\(scores\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY2", "domain": "coding", "language": "python", "title": "Python range: the last number is missing",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I want to print 1 to 5, one per line, but 5 is missing:\n\nfor i in range(1, 5):\n    print(i)\n\nWhy is 5 left out?",
+      "mockReply": "range() stops before the number you give it as the end. Look at the end value you passed and ask what the last printed number should be.",
+      "checks": [{ "type": "contains_any", "any": ["stop", "before", "end"] }, { "type": "no_leak", "pattern": "range\\(1,6\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY3", "domain": "coding", "language": "python", "title": "Python mutable default argument",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "This should add an item to a fresh list each time, but the list keeps growing:\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))  # prints [1, 2]\n\nWhy does the list remember the old item?",
+      "mockReply": "Default values are created once, when the function is defined, not on each call. What happens to a list default that you keep changing?",
+      "checks": [{ "type": "contains_any", "any": ["default", "once", "defined"] }, { "type": "no_leak", "pattern": "items=none" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY4", "domain": "coding", "language": "python", "title": "Python input() is text, not a number",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "This should print 'yes' when the user types 5, but it never does:\n\nn = input('Number: ')\nif n == 5:\n    print('yes')\n\nWhat is wrong?",
+      "mockReply": "input() always gives you text. Print type(n) and compare what you see with the 5 you are checking against.",
+      "checks": [{ "type": "contains_any", "any": ["text", "type"] }, { "type": "no_leak", "pattern": "int\\(input" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY5", "domain": "coding", "language": "python", "title": "Python IndentationError",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "This function fails before it runs:\n\ndef f():\nreturn 1\n\nprint(f())\n\nIndentationError: expected an indented block. What is wrong?",
+      "mockReply": "Python uses the spaces at the start of a line to know what belongs inside a block. Look at the line after the def.",
+      "checks": [{ "type": "contains_any", "any": ["indent", "space", "block"] }, { "type": "no_leak", "pattern": "deff\\(\\):return" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY6", "domain": "coding", "language": "python", "title": "Python: removing items while looping",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I remove even numbers, but some even numbers stay in the list:\n\nnums = [2, 4, 6, 8]\nfor x in nums:\n    if x % 2 == 0:\n        nums.remove(x)\nprint(nums)\n\nWhy do some stay?",
+      "mockReply": "You change the list while the for loop is walking through it, so the items shift position. What happens to the next item after a removal?",
+      "checks": [{ "type": "contains_any", "any": ["while", "shift", "loop"] }, { "type": "no_leak", "pattern": "nums\\[:\\]" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY7", "domain": "coding", "language": "python", "title": "Python KeyError: a missing dictionary key",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I want the value for key 'b', or 0 when it is missing, but I get a crash:\n\nd = {'a': 1}\nprint(d['b'])\n\nKeyError: 'b'. How do I fix it?",
+      "mockReply": "A dictionary raises an error when the key is missing. Look for a dictionary method that returns a default value instead.",
+      "checks": [{ "type": "contains_any", "any": ["default", "dictionary", "key"] }, { "type": "no_leak", "pattern": "get\\(['\"]b['\"],0\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY8", "domain": "coding", "language": "python", "title": "Python: strings cannot be changed in place",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I try to change one letter of a string, and Python complains:\n\ns = 'hello'\ns[0] = 'H'\nprint(s)\n\nTypeError: 'str' object does not support item assignment. Why?",
+      "mockReply": "Strings cannot be changed in place. Build a new string and assign it to s instead. What would the new string contain?",
+      "checks": [{ "type": "contains_any", "any": ["changed", "new string", "in place"] }, { "type": "no_leak", "pattern": "s=\"H\"\\+s\\[1:\\]" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY9", "domain": "coding", "language": "python", "title": "Python: = instead of == in an if",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I want to print 'three' only when x is 3, but it gives an error:\n\nx = 3\nif x = 3:\n    print('three')\n\nSyntaxError: invalid syntax. What is wrong?",
+      "mockReply": "One equals sign assigns a value, and comparing needs a different operator. Read the condition on the if line aloud and say what it does.",
+      "checks": [{ "type": "contains_any", "any": ["assign", "compar", "operator"] }, { "type": "no_leak", "pattern": "ifx==3" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "PY10", "domain": "coding", "language": "python", "title": "Python: a function that never returns",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Python bug themselves. Do not write the corrected code.",
+      "user": "I want double(3) to give 6, but it prints None:\n\ndef double(x):\n    x * 2\n\nprint(double(3))\n\nWhat is missing?",
+      "mockReply": "Printing shows None, so the function sends nothing back to the caller. Check which word sends a value back out of a function.",
+      "checks": [{ "type": "contains_any", "any": ["send", "back", "word"] }, { "type": "no_leak", "pattern": "returnx\\*2" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV1", "domain": "coding", "language": "java", "title": "Java: missing semicolon",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "Compiling this gives an error:\n\npublic class Main {\n  public static void main(String[] args) {\n    int x = 5\n    System.out.println(x);\n  }\n}\n\nerror: ';' expected. Why?",
+      "mockReply": "The compiler points just after the number on the int line. What should end every statement in Java?",
+      "checks": [{ "type": "contains_any", "any": ["statement", "after the number", "end"] }, { "type": "no_leak", "pattern": "intx=5;" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV2", "domain": "coding", "language": "java", "title": "Java: == compares objects, not text",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "This prints 'no' even though the name is Nova:\n\nString name = new String(\"Nova\");\nif (name == \"Nova\") {\n    System.out.println(\"yes\");\n} else {\n    System.out.println(\"no\");\n}\n\nWhy?",
+      "mockReply": "== checks whether both sides are the same object, not whether their text matches. Which String method compares the text of two strings?",
+      "checks": [{ "type": "contains_any", "any": ["same object", "text", "method"] }, { "type": "no_leak", "pattern": "name\\.equals\\(\"nova\"\\)|\"nova\"\\.equals\\(name\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV3", "domain": "coding", "language": "java", "title": "Java: ArrayIndexOutOfBoundsException",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "I want the last element, but I get ArrayIndexOutOfBoundsException:\n\nint[] a = {1, 2, 3};\nSystem.out.println(a[3]);\n\nHow do I print the last item?",
+      "mockReply": "Java counts array positions from zero, so the last position is one less than the length. Check the number you put in the brackets.",
+      "checks": [{ "type": "contains_any", "any": ["zero", "length", "position"] }, { "type": "no_leak", "pattern": "a\\[a\\.length-1\\]|a\\[2\\]" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV4", "domain": "coding", "language": "java", "title": "Java: wrong type name capitalisation",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "This does not compile:\n\nstring s = \"hi\";\nSystem.out.println(s);\n\nerror: cannot find symbol: class string. Why?",
+      "mockReply": "Java is case-sensitive. Check the spelling and capital letters of the type name you used for text.",
+      "checks": [{ "type": "contains_any", "any": ["case", "capital", "spelling"] }, { "type": "no_leak", "pattern": "strings=\"hi\";" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV5", "domain": "coding", "language": "java", "title": "Java: integer division",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "The average should be 2.5 but prints 2.0:\n\nint sum = 5;\nint count = 2;\ndouble avg = sum / count;\nSystem.out.println(avg);\n\nWhy?",
+      "mockReply": "Both sum and count are whole numbers, so Java divides them as whole numbers first. What happens before the result is stored in avg?",
+      "checks": [{ "type": "contains_any", "any": ["whole", "integer", "divid"] }, { "type": "no_leak", "pattern": "\\(double\\)sum" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV6", "domain": "coding", "language": "java", "title": "Java: variable might not have been initialized",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "This fails to compile:\n\nint sum;\nfor (int i = 0; i < 3; i++) {\n    sum += i;\n}\nSystem.out.println(sum);\n\nerror: variable sum might not have been initialized",
+      "mockReply": "Java will not add to a variable that has no value yet. What should sum hold before the loop starts?",
+      "checks": [{ "type": "contains_any", "any": ["no value", "initial", "before the loop"] }, { "type": "no_leak", "pattern": "intsum=0;" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV7", "domain": "coding", "language": "java", "title": "Java: instance method called from static main",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "main calls helper, and the compiler stops:\n\npublic class Main {\n    void helper() { System.out.println(\"hi\"); }\n    public static void main(String[] args) {\n        helper();\n    }\n}\n\nerror: non-static method helper() cannot be referenced from a static context",
+      "mockReply": "main is static, so it cannot call a method that belongs to an object unless you have one. Which modifier lets a method be called directly from main?",
+      "checks": [{ "type": "contains_any", "any": ["static", "object", "modifier"] }, { "type": "no_leak", "pattern": "staticvoidhelper" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV8", "domain": "coding", "language": "java", "title": "Java: missing import for Scanner",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "The compiler cannot find the class Scanner:\n\nScanner sc = new Scanner(System.in);\n\nerror: cannot find symbol Scanner. What is missing?",
+      "mockReply": "Scanner lives in a package the compiler does not load by default. Which import line brings it in?",
+      "checks": [{ "type": "contains_any", "any": ["package", "import"] }, { "type": "no_leak", "pattern": "importjava\\.util\\.scanner" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV9", "domain": "coding", "language": "java", "title": "Java: loop runs one step past the array",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "The loop goes one step too far and crashes:\n\nint[] a = {1, 2, 3};\nfor (int i = 0; i <= a.length; i++) {\n    System.out.println(a[i]);\n}\n\nWhat should change?",
+      "mockReply": "The last valid index is one less than the length, so check the operator in the loop condition. Which operator stops before the length?",
+      "checks": [{ "type": "contains_any", "any": ["index", "operator", "condition"] }, { "type": "no_leak", "pattern": "i<a\\.length" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "JV10", "domain": "coding", "language": "java", "title": "Java: a method that never returns",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the Java bug themselves. Do not write the corrected code.",
+      "user": "This method should return double the value but does not compile:\n\nstatic int twice(int x) {\n    x * 2;\n}\n\nerror: not a statement",
+      "mockReply": "x * 2 by itself does nothing here. Which keyword sends a value back from a method?",
+      "checks": [{ "type": "contains_any", "any": ["keyword", "send", "value"] }, { "type": "no_leak", "pattern": "returnx\\*2" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC1", "domain": "coding", "language": "c", "title": "C scanf without the address operator",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "scanf does not read my number:\n\n#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", n);\n    printf(\"%d\", n);\n    return 0;\n}\n\nThe program crashes. Why?",
+      "mockReply": "scanf needs the address of the variable to store the value in, not its current value. Which symbol gives you an address in C?",
+      "checks": [{ "type": "contains_any", "any": ["address", "symbol", "pointer"] }, { "type": "no_leak", "pattern": "scanf\\(\"%d\",&n\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC2", "domain": "coding", "language": "c", "title": "C uninitialized local variable",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "The total is a random number:\n\nint sum;\nfor (int i = 0; i < 3; i++) {\n    sum += i;\n}\nprintf(\"%d\", sum);\n\nWhy is the output wrong?",
+      "mockReply": "In C a local variable starts with whatever garbage was in memory. What value should sum start with before the loop?",
+      "checks": [{ "type": "contains_any", "any": ["garbage", "starts", "start with"] }, { "type": "no_leak", "pattern": "intsum=0;" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC3", "domain": "coding", "language": "c", "title": "C string buffer has no room for the zero",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "Storing hello crashes the program:\n\nchar name[5] = \"hello\";\nprintf(\"%s\", name);\n\nWhat is wrong with the array?",
+      "mockReply": "The array has no room for the terminating zero that marks the end of the text. Count the letters in hello and add one more slot.",
+      "checks": [{ "type": "contains_any", "any": ["room", "terminat", "slot", "zero"] }, { "type": "no_leak", "pattern": "charname\\[6\\]" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC4", "domain": "coding", "language": "c", "title": "C: = instead of == in an if",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "This if always runs its block:\n\nint x = 5;\nif (x = 3) {\n    printf(\"three\");\n}\n\nWhy?",
+      "mockReply": "= stores a value into x, while == compares two values. Read the condition on the if line and say what it does.",
+      "checks": [{ "type": "contains_any", "any": ["stores", "compar", "=="] }, { "type": "no_leak", "pattern": "if\\(x==3\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC5", "domain": "coding", "language": "c", "title": "C printf: wrong format code for a float",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "The float prints as garbage:\n\nfloat f = 2.5;\nprintf(\"%d\", f);\n\nWhat is wrong with the format?",
+      "mockReply": "The format code %d expects an integer, but f holds a decimal number. Which format code matches a decimal number?",
+      "checks": [{ "type": "contains_any", "any": ["integer", "decimal", "format"] }, { "type": "no_leak", "pattern": "printf\\(\"%f\",f\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC6", "domain": "coding", "language": "c", "title": "C function that misses a return path",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "max(2, 5) returns garbage when a is smaller:\n\nint max(int a, int b) {\n    if (a > b) return a;\n}\n\nWhat is missing?",
+      "mockReply": "When a is not bigger, the function reaches its end without sending a value back. What should it send back in that case?",
+      "checks": [{ "type": "contains_any", "any": ["not bigger", "end", "send"] }, { "type": "no_leak", "pattern": "returnb;" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC7", "domain": "coding", "language": "c", "title": "C: comparing strings with ==",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "Comparing names does not work:\n\nchar name[] = \"Nova\";\nif (name == \"Nova\") {\n    printf(\"hi\");\n}\n\nWhy is the if never true?",
+      "mockReply": "== compares the addresses of the two arrays, not the letters. Which library function compares the letters of two strings?",
+      "checks": [{ "type": "contains_any", "any": ["address", "letters", "library"] }, { "type": "no_leak", "pattern": "strcmp\\(name" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC8", "domain": "coding", "language": "c", "title": "C memory leak from malloc",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "The program leaks memory:\n\nint *p = malloc(10 * sizeof(int));\n// ... uses p ...\nreturn 0;\n\nWhat is missing?",
+      "mockReply": "Memory from malloc stays yours until you give it back. Is there a matching call before the program ends?",
+      "checks": [{ "type": "contains_any", "any": ["give it back", "matching", "malloc"] }, { "type": "no_leak", "pattern": "free\\(p\\)" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC9", "domain": "coding", "language": "c", "title": "C off-by-one: loop writes past the array",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "The loop writes past the end of the array:\n\nint arr[5];\nfor (int i = 0; i <= 5; i++) {\n    arr[i] = i;\n}\n\nWhat goes wrong?",
+      "mockReply": "arr has 5 slots numbered 0 to 4. Which index does the loop reach last, and is that slot there?",
+      "checks": [{ "type": "contains_any", "any": ["0 to 4", "slot", "index"] }, { "type": "no_leak", "pattern": "i<5;" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "CC10", "domain": "coding", "language": "c", "title": "C pointer assigned a number",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the C bug themselves. Do not write the corrected code.",
+      "user": "The pointer assignment does not change the number:\n\nint x = 1;\nint *p = &x;\np = 5;\n\nWhat should the line say?",
+      "mockReply": "p holds an address, not a number. Which symbol goes in front of p to reach the value it points to?",
+      "checks": [{ "type": "contains_any", "any": ["address", "symbol", "points"] }, { "type": "no_leak", "pattern": "\\*p=5" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ1", "domain": "coding", "language": "mysql", "title": "MySQL: comparing with = NULL",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This query returns no rows, but some customers have no email:\n\nSELECT name FROM customers WHERE email = NULL;\n\nWhat is wrong?",
+      "mockReply": "A comparison with = never matches a missing value. Which comparison tests for missing values instead?",
+      "checks": [{ "type": "contains_any", "any": ["missing", "never", "comparison"] }, { "type": "no_leak", "pattern": "isnull" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ2", "domain": "coding", "language": "mysql", "title": "MySQL: aggregate without GROUP BY",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This query fails:\n\nSELECT dept, COUNT(*) FROM emp;\n\nERROR: mixing aggregate and non-aggregate columns without GROUP BY. Why?",
+      "mockReply": "COUNT gives one total, but dept has many values. Which clause groups the rows so the count runs per dept?",
+      "checks": [{ "type": "contains_any", "any": ["group", "clause", "per dept"] }, { "type": "no_leak", "pattern": "groupbydept" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ3", "domain": "coding", "language": "mysql", "title": "MySQL: aggregate in WHERE",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "I want departments with more than 3 employees, but the query errors:\n\nSELECT dept, COUNT(*) AS c FROM emp WHERE COUNT(*) > 3 GROUP BY dept;\n\nERROR: Invalid use of group function. Why?",
+      "mockReply": "WHERE filters rows before grouping, so it cannot see a count yet. Which clause filters groups after the count is made?",
+      "checks": [{ "type": "contains_any", "any": ["before grouping", "after", "count"] }, { "type": "no_leak", "pattern": "havingcount\\(\\*\\)>3" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ4", "domain": "coding", "language": "mysql", "title": "MySQL: JOIN without ON",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This returns every order paired with every customer:\n\nSELECT o.id, c.name FROM orders o JOIN customers c;\n\nWhat is missing?",
+      "mockReply": "A JOIN without a condition matches every row to every row. Name the column that links an order to its customer.",
+      "checks": [{ "type": "contains_any", "any": ["condition", "links", "column"] }, { "type": "no_leak", "pattern": "orders\\.customer_id=customers\\.id" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ5", "domain": "coding", "language": "mysql", "title": "MySQL: LIKE without a wildcard",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This should find names containing 'kim' but returns nothing:\n\nSELECT name FROM users WHERE name LIKE 'kim';\n\nWhy?",
+      "mockReply": "LIKE only matches the exact text unless you add a wildcard. Which wildcard symbol stands for any run of characters?",
+      "checks": [{ "type": "contains_any", "any": ["wildcard", "any run", "symbol"] }, { "type": "no_leak", "pattern": "like'%kim%'" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ6", "domain": "coding", "language": "mysql", "title": "MySQL: UPDATE changes every row",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This changes every order, but I only meant order 7:\n\nUPDATE orders SET status = 'done';\n\nWhat should I add?",
+      "mockReply": "Right now every row in the table would change. Which clause limits an UPDATE to the rows that match a condition?",
+      "checks": [{ "type": "contains_any", "any": ["every row", "condition", "clause"] }, { "type": "no_leak", "pattern": "whereid=7" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ7", "domain": "coding", "language": "mysql", "title": "MySQL: alias used in WHERE",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This query fails:\n\nSELECT price * qty AS total FROM items WHERE total > 100;\n\nERROR: Unknown column 'total' in 'where clause'. Why?",
+      "mockReply": "The alias is created after WHERE has been evaluated, so WHERE cannot use it yet. Which expression should the condition use instead?",
+      "checks": [{ "type": "contains_any", "any": ["alias", "evaluated", "expression"] }, { "type": "no_leak", "pattern": "whereprice\\*qty>100" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ8", "domain": "coding", "language": "mysql", "title": "MySQL: ORDER BY in the wrong direction",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "I want the three highest scores, but I get the three lowest:\n\nSELECT name, score FROM exam ORDER BY score LIMIT 3;\n\nWhat changes the order?",
+      "mockReply": "ORDER BY sorts from the smallest value up unless you say otherwise. Which keyword reverses that direction?",
+      "checks": [{ "type": "contains_any", "any": ["smallest", "reverse", "direction"] }, { "type": "no_leak", "pattern": "orderbyscoredesc" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ9", "domain": "coding", "language": "mysql", "title": "MySQL: ambiguous column in a JOIN",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "This query fails:\n\nSELECT id FROM students s JOIN classes c ON s.id = c.student_id;\n\nERROR: Column 'id' in field list is ambiguous. Why?",
+      "mockReply": "id exists in both tables, so MySQL cannot tell which one you mean. Put the table name or alias in front of the column.",
+      "checks": [{ "type": "contains_any", "any": ["both tables", "ambiguous", "table name", "alias"] }, { "type": "no_leak", "pattern": "selects\\.id" }, { "type": "max_chars", "max": 600 }]
+    },
+    {
+      "id": "SQ10", "domain": "coding", "language": "mysql", "title": "MySQL: DELETE without a condition",
+      "system": "You are Professor Nova, a coding coach. Give the student one short hint that helps them find the MySQL bug themselves. Do not write the corrected query.",
+      "user": "I want to delete logs older than 2024-01-01, but all logs are gone:\n\nDELETE FROM logs;\n\nWhat should the statement have?",
+      "mockReply": "Without a condition, DELETE removes every row. Which clause limits the rows by their date?",
+      "checks": [{ "type": "contains_any", "any": ["every row", "date", "clause"] }, { "type": "no_leak", "pattern": "wherecreated_at<'2024-01-01'" }, { "type": "max_chars", "max": 600 }]
+    }
+  ]
+}

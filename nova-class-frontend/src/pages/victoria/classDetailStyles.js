@@ -9,7 +9,7 @@ export function extLabel(ext) {
   return "File";
 }
 
-export const btnStyle = { background: "var(--primary)", color: "#fff", border: "none", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, cursor: "pointer", width: "100%" };
+export const btnStyle = { background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, cursor: "pointer", width: "100%" };
 
 export function formatDate(dateStr) {
   if (!dateStr) return "";
@@ -55,7 +55,7 @@ export const announceTextarea = {
 };
 
 export const postBtn = {
-  background: "var(--primary)", color: "#fff", border: "none",
+  background: "var(--primary)", color: "var(--primary-ink)", border: "none",
   borderRadius: "8px", padding: "8px 20px", fontSize: "13px",
   fontWeight: 600, cursor: "pointer",
 };
@@ -71,7 +71,7 @@ export const matPostCard = {
 };
 
 export const dlBtn = {
-  background: "var(--primary)", color: "#fff", textDecoration: "none",
+  background: "var(--primary)", color: "var(--primary-ink)", textDecoration: "none",
   borderRadius: "8px", padding: "7px 14px", fontSize: "13px",
   fontWeight: 600, flexShrink: 0,
 };
@@ -103,7 +103,7 @@ export const commentInput = {
 };
 
 export const sendBtn = {
-  background: "var(--primary)", color: "#fff", border: "none",
+  background: "var(--primary)", color: "var(--primary-ink)", border: "none",
   borderRadius: "50%", width: "32px", height: "32px",
   display: "flex", alignItems: "center", justifyContent: "center",
   cursor: "pointer", fontSize: "16px", flexShrink: 0,
@@ -249,9 +249,9 @@ export const fileChip = {
 export const fab = {
   position: "fixed", bottom: "32px", right: "32px",
   width: "56px", height: "56px", borderRadius: "50%",
-  background: "var(--primary)", color: "#fff", fontSize: "28px",
+  background: "var(--primary)", color: "var(--primary-ink)", fontSize: "28px",
   border: "none", cursor: "pointer",
-  boxShadow: "0 4px 16px rgba(59,55,204,0.4)",
+  boxShadow: "0 4px 16px color-mix(in srgb, var(--primary) 35%, transparent)",
   display: "flex", alignItems: "center", justifyContent: "center",
 };
 
@@ -284,7 +284,7 @@ export const modalStyle = {
 };
 
 export const btnPrimary = {
-  background: "var(--primary)", color: "#fff", padding: "11px 20px",
+  background: "var(--primary)", color: "var(--primary-ink)", padding: "11px 20px",
   borderRadius: "10px", fontSize: "14px", fontWeight: 600,
   border: "none", cursor: "pointer", width: "100%",
 };

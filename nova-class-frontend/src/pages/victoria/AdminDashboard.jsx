@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Icon from "../../components/Icon";
 
 const ADMIN_API = axios.create({ baseURL: "http://localhost:5001/api" });
 
 function StatCard({ icon, label, value, sub, color }) {
   return (
     <div style={{ background: "#fff", borderRadius: "12px", border: "1px solid #e5e7eb", padding: "20px 24px", flex: 1, minWidth: "160px" }}>
-      <div style={{ fontSize: "28px", marginBottom: "8px" }}>{icon}</div>
+      <div style={{ marginBottom: "8px", color }}><Icon name={icon} size={24} /></div>
       <div style={{ fontSize: "28px", fontWeight: 800, color: color || "#1a1a2e", lineHeight: 1 }}>{value ?? "—"}</div>
       <div style={{ fontSize: "13px", fontWeight: 600, color: "#374151", marginTop: "4px" }}>{label}</div>
       {sub && <div style={{ fontSize: "11px", color: "#9ca3af", marginTop: "2px" }}>{sub}</div>}
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
       <div style={{ minHeight: "100vh", background: "#0f0f1a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Inter, -apple-system, sans-serif" }}>
         <div style={{ background: "#1a1a2e", borderRadius: "16px", padding: "40px 48px", width: "360px", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
           <div style={{ marginBottom: "28px", textAlign: "center" }}>
-            <div style={{ fontSize: "32px", marginBottom: "12px" }}>📊</div>
+            <div style={{ fontSize: "32px", marginBottom: "12px" }}><Icon name="bar-chart" size="1em" /></div>
             <div style={{ fontSize: "20px", fontWeight: 800, color: "#fff" }}>
               <span style={{ color: "var(--primary-light)" }}>Nova</span> Class
             </div>
@@ -125,11 +126,11 @@ export default function AdminDashboard() {
             <div style={{ marginBottom: "8px" }}>
               <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7280", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "12px" }}>Overview</div>
               <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-                <StatCard icon="👥" label="Total Users" value={u?.total} sub={`+${u?.new_this_week ?? 0} this week`} color="var(--primary)" />
-                <StatCard icon="🏫" label="Classes" value={c?.total_classes} color="#0f766e" />
-                <StatCard icon="📄" label="Materials" value={c?.total_materials} sub={`+${c?.materials_this_week ?? 0} this week`} color="var(--primary)" />
-                <StatCard icon="📝" label="Assignments" value={c?.total_assignments} color="#b45309" />
-                <StatCard icon="✅" label="Submissions" value={c?.total_submissions} sub={`${c?.graded_submissions ?? 0} graded`} color="#137333" />
+                <StatCard icon="users" label="Total Users" value={u?.total} sub={`+${u?.new_this_week ?? 0} this week`} color="var(--primary)" />
+                <StatCard icon="school" label="Classes" value={c?.total_classes} color="#0f766e" />
+                <StatCard icon="file" label="Materials" value={c?.total_materials} sub={`+${c?.materials_this_week ?? 0} this week`} color="var(--primary)" />
+                <StatCard icon="note" label="Assignments" value={c?.total_assignments} color="#b45309" />
+                <StatCard icon="check-circle" label="Submissions" value={c?.total_submissions} sub={`${c?.graded_submissions ?? 0} graded`} color="#137333" />
               </div>
             </div>
 
@@ -218,10 +219,10 @@ export default function AdminDashboard() {
                     <thead>
                       <tr style={{ background: "#fafafa" }}>
                         <th style={{ padding: "10px 20px", textAlign: "left", fontWeight: 600, color: "#6b7280", fontSize: "11px", textTransform: "uppercase" }}>Class</th>
-                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}>👥</th>
-                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}>📄</th>
-                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}>📝</th>
-                        <th style={{ padding: "10px 20px 10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}>✅</th>
+                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}><Icon name="users" size="1em" /></th>
+                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}><Icon name="file" size="1em" /></th>
+                        <th style={{ padding: "10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}><Icon name="note" size="1em" /></th>
+                        <th style={{ padding: "10px 20px 10px 8px", textAlign: "center", fontWeight: 600, color: "#6b7280", fontSize: "11px" }}><Icon name="check-circle" size="1em" /></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -240,10 +241,10 @@ export default function AdminDashboard() {
                     </tbody>
                   </table>
                   <div style={{ padding: "10px 20px", borderTop: "1px solid #f3f4f6", display: "flex", gap: "16px", fontSize: "11px", color: "#9ca3af" }}>
-                    <span>👥 Students</span>
-                    <span>📄 Materials</span>
-                    <span>📝 Assignments</span>
-                    <span>✅ Submissions</span>
+                    <span><Icon name="users" size="1em" /> Students</span>
+                    <span><Icon name="file" size="1em" /> Materials</span>
+                    <span><Icon name="note" size="1em" /> Assignments</span>
+                    <span><Icon name="check-circle" size="1em" /> Submissions</span>
                   </div>
                 </div>
               </div>
@@ -254,15 +255,15 @@ export default function AdminDashboard() {
               <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7280", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "12px" }}>AI Feature Usage</div>
               <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
                 {[
-                  { icon: "💬", label: "AI Chat (Study Mentor)", value: ai?.ai_chats, color: "var(--primary)", bg: "var(--primary-tint)" },
-                  { icon: "📋", label: "Auto Summaries", value: ai?.ai_summaries, color: "#0f766e", bg: "#d1fae5" },
-                  { icon: "🖊️", label: "PDF Highlights", value: ai?.ai_highlights, color: "var(--primary)", bg: "var(--primary-tint)" },
-                  { icon: "🔍", label: "Highlight Analyses", value: ai?.ai_highlight_analyses, color: "#b45309", bg: "#fef3c7" },
-                  { icon: "🤖", label: "K_MATE Sessions", value: ai?.kmate_sessions, color: "#0369a1", bg: "#e0f2fe" },
+                  { icon: "chat", label: "AI Chat (Study Mentor)", value: ai?.ai_chats, color: "var(--primary)", bg: "var(--primary-tint)" },
+                  { icon: "clipboard", label: "Auto Summaries", value: ai?.ai_summaries, color: "#0f766e", bg: "#d1fae5" },
+                  { icon: "pen", label: "PDF Highlights", value: ai?.ai_highlights, color: "var(--primary)", bg: "var(--primary-tint)" },
+                  { icon: "search", label: "Highlight Analyses", value: ai?.ai_highlight_analyses, color: "#b45309", bg: "#fef3c7" },
+                  { icon: "bot", label: "K_MATE Sessions", value: ai?.kmate_sessions, color: "#0369a1", bg: "#e0f2fe" },
                 ].map(f => (
                   <div key={f.label} style={{ flex: 1, minWidth: "140px", background: "#fff", borderRadius: "12px", border: "1px solid #e5e7eb", padding: "16px 20px", display: "flex", alignItems: "center", gap: "14px" }}>
                     <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: f.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px", flexShrink: 0 }}>
-                      {f.icon}
+                      <Icon name={f.icon} size={20} style={{ color: f.color }} />
                     </div>
                     <div>
                       <div style={{ fontSize: "22px", fontWeight: 800, color: f.color, lineHeight: 1 }}>{f.value ?? 0}</div>

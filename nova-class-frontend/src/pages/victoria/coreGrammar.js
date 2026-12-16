@@ -74,6 +74,44 @@ const SHORT_MEANING = {
   30: { en: "when I tried, I found · when I opened it", my: "လုပ်ကြည့်တော့ · ဖွင့်ကြည့်တော့", ko: "~니까 · 열어 보니까" },
 };
 
+// The part of each example sentence that shows the grammar, highlighted on the card (`focus`, written exactly as it appears in
+// the sentence). Ported from captain-teemo's grammar.json, which had it for 4 examples; here every example has one.
+const EXAMPLE_FOCUS = {
+  "비가 오면 집에 있을 거예요.": "오면",
+  "먹든지 말든지 마음대로 하세요.": "먹든지 말든지",
+  "이 식당은 음식이 맛있는 데다가 값도 싸요.": "맛있는 데다가",
+  "주말에 일하는 대신에 평일에 쉬어요.": "일하는 대신에",
+  "아무리 바빠도 식사는 꼭 하세요.": "바빠도",
+  "서점에 가는 김에 책도 한 권 샀어요.": "가는 김에",
+  "갑자기 눈이 오는 바람에 길이 막혔어요.": "오는 바람에",
+  "창문을 연 채로 잠이 들었어요.": "연 채로",
+  "선생님이 도와주신 덕분에 시험에 합격했어요.": "도와주신 덕분에",
+  "잊어버리지 않도록 메모해 두세요.": "잊어버리지 않도록",
+  "목이 쉬도록 노래를 불렀어요.": "쉬도록",
+  "하늘이 흐리길래 우산을 챙겼어요.": "흐리길래",
+  "힘들더라도 끝까지 해 보세요.": "힘들더라도",
+  "한국어를 공부하다가 보면 실력이 늘 거예요.": "공부하다가 보면",
+  "길을 걷다가 친구를 만났어요.": "걷다가",
+  "숙제를 하고 나서 텔레비전을 봤어요.": "하고 나서",
+  "형은 키가 큰데 동생은 작아요.": "큰데",
+  "지금 시장에 가는데 같이 갈래요?": "가는데",
+  "한국에서 일하려고 한국어를 배워요.": "일하려고",
+  "시험에 합격하려면 열심히 공부해야 해요.": "합격하려면",
+  "숙제하느라고 잠을 못 잤어요.": "숙제하느라고",
+  "연습을 많이 해야 잘할 수 있어요.": "해야",
+  "늦을까 봐 택시를 탔어요.": "늦을까 봐",
+  "주말에는 영화를 보거나 책을 읽어요.": "보거나",
+  "집에 도착하자마자 샤워를 했어요.": "도착하자마자",
+  "한국어는 공부할수록 재미있어요.": "공부할수록",
+  "배가 아파서 병원에 갔어요.": "아파서",
+  "도서관에 가서 책을 빌렸어요.": "가서",
+  "어제 늦게 자서 그런지 오늘 너무 피곤해요.": "자서 그런지",
+  "아침에는 맑더니 오후에는 비가 와요.": "맑더니",
+  "무엇을 먹을지 고민이에요.": "먹을지",
+  "음악을 들으면서 청소해요.": "들으면서",
+  "문을 열어 보니까 아무도 없었어요.": "열어 보니까",
+};
+
 export const shortMeaningEn = item => (SHORT_MEANING[item.no] || {}).en;
 export const shortMeaning = (item, lang) => (SHORT_MEANING[item.no] || {})[lang] || (SHORT_MEANING[item.no] || {}).en || item.my;
 
@@ -108,4 +146,4 @@ export const CORE_GRAMMAR = [
   { no: 28, pattern: "-(으)ㄹ지", category: ["선택", "고민"], my: "မသေချာသေးလို့ စဉ်းစားရခြင်း", rule: "받침 O → -을지 / 받침 X → -ㄹ지", examples: [{ ko: "무엇을 먹을지 고민이에요.", en: "I'm wondering what to eat." }] },
   { no: 29, pattern: "-(으)면서", category: ["행동", "동시"], my: "တပြိုင်နက်တည်း လုပ်ခြင်း", rule: "받침 O → -으면서 / 받침 X → -면서", examples: [{ ko: "음악을 들으면서 청소해요.", en: "I clean while listening to music." }] },
   { no: 30, pattern: "-(으)니까", category: ["경험", "결과"], my: "လုပ်ကြည့်လိုက်တော့မှ တွေ့ရှိရတဲ့ ရလဒ်", rule: "받침 O → -으니까 / 받침 X → -니까", examples: [{ ko: "문을 열어 보니까 아무도 없었어요.", en: "When I opened the door, no one was there." }] },
-].map(item => ({ ...item, level: TOPIK_II, examples: item.examples.map(e => ({ ...e, my: EXAMPLE_MY[e.ko] })) }));
+].map(item => ({ ...item, level: TOPIK_II, examples: item.examples.map(e => ({ ...e, my: EXAMPLE_MY[e.ko], focus: EXAMPLE_FOCUS[e.ko] })) }));

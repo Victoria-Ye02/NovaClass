@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naw Victoria Ye Than | Portfolio</title>
+  <meta name="description" content="Naw Victoria Ye Than - Software Developer. React, Node.js, MySQL, Unreal Engine VR, Raspberry Pi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="#home">
+      <img src="/images/profile.jpg" alt="" class="brand-avatar" />
+      <span>Naw Victoria | Victoria-Ye02</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#awards">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">Software Developer</p>
+        <h1>Hi, I'm Naw Victoria Ye Than.</h1>
+        <p class="lead">컴퓨터공학을 접해본 적 없이 한국에 와서 처음부터 배웠습니다. 그 뒤로 웹, VR, 하드웨어 프로젝트를 직접 만들어 왔고, 처음 보는 기술도 일단 만들어보면서 익히는 편입니다.</p>
+        <div class="social">
+          <a href="https://github.com/Victoria-Ye02" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="mailto:nawvictoria1326@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          </a>
+        </div>
+        <div class="chips">
+          <span class="chip">#React</span><span class="chip">#NodeJS</span><span class="chip">#AI</span><span class="chip">#UnrealVR</span><span class="chip">#RaspberryPi</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/images/profile.jpg" alt="Naw Victoria Ye Than" />
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <h2 class="reveal">Projects</h2>
+      <p class="section-sub reveal">직접 만들고, 막히고, 고친 프로젝트들입니다.</p>
+
+      <!-- Featured: NovaClass -->
+      <article class="featured reveal">
+        <div class="featured-body">
+          <p class="label"><span class="badge">Team Leader</span> 6인 팀 · 2026</p>
+          <h3>NovaClass</h3>
+          <p class="desc">선생님과 학생이 수업을 만들고 자료와 과제를 주고받으며, AI로 공부까지 이어 가는 학습 플랫폼입니다. 기획과 화면 설계, React 프론트엔드와 Node.js · MySQL 백엔드 구현을 이끌었고, 2026 VISION EXPO 졸업작품전에서 이사장상을 받았습니다.</p>
+          <ul class="points">
+            <li><b>Professor Nova</b> 음성으로 수업하는 AI 교수</li>
+            <li><b>Homework Coach</b> 정답 대신 힌트를 주는 코딩 도우미</li>
+            <li><b>K-Mate · TOPIK Hub</b> 유학생을 위한 한국어 학습 (TOPIK 파트는 팀원이 구현)</li>
+          </ul>
+          <div class="tags"><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">JWT</span><span class="tag">MySQL</span><span class="tag">Whisper</span></div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Victoria-Ye02/novaclass" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="featured-media">
+          <img src="/images/novaclass-1.jpg" alt="NovaClass classroom screen" loading="lazy" />
+          <div class="thumbs">
+            <img src="/images/novaclass-2.jpg" alt="NovaClass screen 2" loading="lazy" />
+            <img src="/images/novaclass-3.jpg" alt="NovaClass screen 3" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <h3 class="sub-title reveal">NovaClass에서 막혔던 부분</h3>
+      <div class="trouble reveal">
+        <div class="glass">
+          <h4>동시 접속 처리</h4>
+          <p>같은 자료를 두 명이 열면 한 명이 오류(409)를 받아 "실패"로 보였어요. "다른 사람이 먼저 끝냈다"로 보고 서버 상태를 다시 받아 이어가게 고쳤습니다.</p>
+        </div>
+        <div class="glass">
+          <h4>음성 AI 오작동</h4>
+          <p>선풍기 소리에도 말을 멈췄어요. 사람 목소리 패턴이 120ms 이상 이어질 때만 멈추게 바꿨고, 영어 단어 하나에 수업 언어가 바뀌던 문제도 고쳤습니다.</p>
+        </div>
+        <div class="glass">
+          <h4>PDF 썸네일 깜빡임</h4>
+          <p>카드를 렌더 함수 안에서 만들어 화면이 갱신될 때마다 다시 그려졌어요. 함수 밖으로 빼서 해결했습니다.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Other projects</h3>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-img"><img src="/images/vr.jpg" alt="Thingyan VR festival street" loading="lazy" /></div>
+          <p class="label">VR · 1인 개발</p>
+          <h3>띤잔 물축제 VR</h3>
+          <p class="desc">미얀마 새해 물축제를 한국 사람들이 VR로 체험하도록 Unreal Engine으로 만든 콘텐츠입니다. VR 멀미를 줄이려고 텔레포트 이동(페이드)과 45° 스냅 회전으로 설계했고, 캐릭터 25명 장면을 LOD 3단계와 인스턴싱으로 258fps에서 358fps까지 올렸습니다. 기획과 문화 고증, 아트 디렉션도 직접 맡았고 AI 코딩 도구를 함께 활용했습니다.</p>
+          <div class="tags"><span class="tag">Unreal Engine 5.6</span><span class="tag">Meta Quest 3</span><span class="tag">OpenXR</span></div>
+          <div class="actions">
+            <a class="btn primary sm" href="https://youtu.be/bS-fLp9HbdM" target="_blank" rel="noopener">Demo video</a>
+            <a class="btn ghost sm" href="https://github.com/Victoria-Ye02/Thingyan" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-img"><img src="/images/robotcar.jpg" alt="Raspberry Pi robot car" loading="lazy" /></div>
+          <p class="label">Hardware · Raspberry Pi</p>
+          <h3>WASD 로봇카</h3>
+          <p class="desc">키보드(WASD) 입력을 Flask 서버가 받아 GPIO로 모터를 움직이는 로봇카입니다. 초음파 센서로 장애물을 감지하면 전진 키를 계속 눌러도 멈추도록 구현했습니다. 모터가 반대로 돌아 뒤로만 가던 문제는 코드가 아니라 배선이 원인이었고, 이를 찾아 해결했습니다.</p>
+          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">GPIO</span></div>
+          <div class="actions">
+            <a class="btn primary sm" href="https://youtube.com/shorts/ycE7tjm9fUM" target="_blank" rel="noopener">Demo video</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-img"><img src="/images/jsafeguard.jpg" alt="J-SafeGuard control client" loading="lazy" /></div>
+          <p class="label">Team Project · 5인</p>
+          <h3>J-SafeGuard 재난 탐사 로봇 관제</h3>
+          <p class="desc">재난 현장 탐사를 위한 AI 로봇 원격 제어 시스템입니다. Java 서버와 JavaFX 관제 클라이언트, MySQL로 구성했고, 저는 관제 PC의 영상 리플레이 화면(JavaFX)과 DB 연동을 맡았습니다.</p>
+          <div class="tags"><span class="tag">Java 17</span><span class="tag">JavaFX</span><span class="tag">TCP Socket</span><span class="tag">MySQL</span></div>
+          <div class="actions">
+            <a class="btn primary sm" href="https://github.com/b-hyoung/Ai_serbot-project" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-img"><img src="/images/pos.jpg" alt="Restaurant POS order screen" loading="lazy" /></div>
+          <p class="label">Desktop · 전공 수업</p>
+          <h3>만맛집 POS 시스템</h3>
+          <p class="desc">Java Swing과 MySQL로 만든 식당 POS입니다. 주문 저장과 테이블 상태 변경을 한 트랜잭션으로 묶어 중간에 실패하면 되돌리고, 같은 테이블에 열린 주문이 있으면 이어서 써서 중복 주문을 막았습니다. 매출 리포트는 JOIN과 GROUP BY로 오늘·이번 주·이번 달로 볼 수 있습니다.</p>
+          <div class="tags"><span class="tag">Java Swing</span><span class="tag">MySQL</span><span class="tag">JDBC</span></div>
+          <div class="actions">
+            <a class="btn primary sm" href="https://youtu.be/A5kYw29j1dc" target="_blank" rel="noopener">Demo video</a>
+            <a class="btn ghost sm" href="https://github.com/Victoria-Ye02/-Restaurant_pos" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-img placeholder"><span>HTML · CSS · JavaScript</span></div>
+          <p class="label">Personal Project</p>
+          <h3>Christmas Playlist App</h3>
+          <p class="desc">순수 HTML, CSS, JavaScript로 처음부터 만든 크리스마스 플레이리스트 웹앱입니다. 곡 목록과 가사 보기, 연말 분위기의 UI를 담았습니다.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="actions">
+            <a class="btn primary sm" href="https://github.com/Victoria-Ye02/ChristmasPlaylist" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <h2 class="reveal">Research</h2>
+      <p class="section-sub reveal">서비스에 쓸 AI 모델을 감이 아니라 데이터로 골랐습니다.</p>
+      <article class="paper reveal">
+        <p class="label"><span class="badge">제1저자</span> ICIoTC 2027 투고</p>
+        <h3>NovaClass 교육용 AI 모델 비교</h3>
+        <p class="desc">플랫폼에 쓸 AI 모델을 정하려고 GPT-4o, Qwen3.8-27B, gpt-oss-120b 3종을 같은 문제로 비교하고, 결과를 논문으로 정리해 투고했습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>모델</th><th>TOPIK II 읽기 1–20번 정답</th><th>응답 시간 (중앙값)</th><th>코딩 힌트 24건 중 정답 코드 노출</th></tr></thead>
+            <tbody>
+              <tr><td>GPT-4o</td><td>20 / 20</td><td>1,168 ms</td><td>0건</td></tr>
+              <tr><td>Qwen3.8-27B</td><td>20 / 20</td><td>222 ms</td><td>0건</td></tr>
+              <tr><td>gpt-oss-120b</td><td>19 / 20</td><td>895 ms</td><td>8건 (33%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">속도만으로 모델을 고를 수 없다는 것을 확인했습니다. 코딩 힌트에서 정답을 그대로 보여 주는 모델은 Homework Coach에 맞지 않았습니다.</p>
+      </article>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2 class="reveal">About</h2>
+      <div class="about reveal">
+        <div class="glass">
+          <h4>Background</h4>
+          <p>미얀마 양곤 출신으로, 2025년 3월 한국에 와서 전주비전대학교에서 컴퓨터를 처음부터 배우고 있습니다. 관심 분야는 웹 개발과 AI 서비스입니다.</p>
+          <dl class="info">
+            <div><dt>학교</dt><dd>전주비전대학교 국제협력기술과 · 컴퓨터정보과</dd></div>
+            <div><dt>재학</dt><dd>2025.03 ~ 2027.02 (재학중) · 학점 4.1 / 4.5</dd></div>
+            <div><dt>언어</dt><dd>버마어(모국어) · 한국어 TOPIK 6급 · 영어(중급)</dd></div>
+            <div><dt>관심 분야</dt><dd>Web · AI</dd></div>
+            <div><dt>상태</dt><dd>구직중 · Open to work</dd></div>
+          </dl>
+        </div>
+        <div class="glass">
+          <h4>Tech stack</h4>
+          <div class="stack">
+            <div><span>Language</span><p>JavaScript · TypeScript · Python · Java · C++ · SQL</p></div>
+            <div><span>Frontend</span><p>React 19 · Vite · HTML / CSS</p></div>
+            <div><span>Backend</span><p>Node.js / Express · Flask · JDBC · TCP Socket</p></div>
+            <div><span>Database</span><p>MySQL</p></div>
+            <div><span>VR</span><p>Unreal Engine 5.6 · OpenXR · Meta Quest 3</p></div>
+            <div><span>Tools</span><p>Git · GitHub · Figma · JavaFX · Swing · Whisper · Gemini · Claude Code</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & AWARDS -->
+    <section class="section" id="awards">
+      <h2 class="reveal">Certificates &amp; Awards</h2>
+      <div class="grid awards">
+        <article class="glass reveal">
+          <p class="label">Language · 2024.10</p>
+          <h4>TOPIK 6급</h4>
+          <p class="desc">국립국제교육원 · 한국어능력시험 최고 등급</p>
+        </article>
+        <article class="glass reveal">
+          <p class="label">Award · 2026.10.23</p>
+          <h4>이사장상 (팀 NOVA CLASS)</h4>
+          <p class="desc">학교법인 신동아학원 · 전주비전대학교 2026 VISION EXPO 졸업작품전</p>
+        </article>
+        <article class="glass reveal">
+          <p class="label">Award · 2026.11.27</p>
+          <h4>우수상 · 발전협의회 회장상 (팀 K-Mate)</h4>
+          <p class="desc">교육부 · 한국연구재단 AID전환중점전문대학지원사업 · 2026학년도 AID전환 바이브톤 경진대회</p>
+        </article>
+        <article class="glass reveal">
+          <p class="label">Appointment · 2025</p>
+          <h4>유학생 대표 임명장</h4>
+          <p class="desc">전주비전대학교 · 유학생 대표로 임명</p>
+        </article>
+        <article class="glass reveal">
+          <p class="label">Certificate · 2025</p>
+          <h4>Intercultural Communicator</h4>
+          <p class="desc">Intercultural Program · 다문화 환경에서의 소통 역량 인증</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <h2 class="reveal">Contact</h2>
+      <p class="section-sub reveal">인턴·신입 개발자 기회를 찾고 있습니다. 편하게 연락 주세요.</p>
+      <div class="actions center reveal">
+        <a class="btn primary" href="mailto:nawvictoria1326@gmail.com">nawvictoria1326@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/Victoria-Ye02" target="_blank" rel="noopener">github.com/Victoria-Ye02</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Naw Victoria Ye Than. All rights reserved.</p>
+  </footer>
+
+  <a class="fab" href="https://github.com/Victoria-Ye02" target="_blank" rel="noopener">GitHub</a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

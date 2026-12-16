@@ -86,7 +86,7 @@ export function MaterialAssignmentForm({ classId, materialId, onCreated, onCance
         <button onClick={onCancel}
           style={{ fontSize: "12px", color: "var(--text-faint)", background: "none", border: "1px solid var(--border)", borderRadius: "8px", padding: "6px 14px", cursor: "pointer" }}>Cancel</button>
         <button onClick={create} disabled={saving || !form.title.trim()}
-          style={{ fontSize: "12px", fontWeight: 700, color: "#fff", background: "var(--primary)", border: "none", borderRadius: "8px", padding: "6px 16px", cursor: "pointer", opacity: saving ? 0.6 : 1 }}>
+          style={{ fontSize: "12px", fontWeight: 700, color: "var(--primary-ink)", background: "var(--primary)", border: "none", borderRadius: "8px", padding: "6px 16px", cursor: "pointer", opacity: saving ? 0.6 : 1 }}>
           {saving ? "Saving…" : "Create"}
         </button>
       </div>
@@ -142,7 +142,7 @@ export function SubmissionComments({ assignId, studentId, studentName, myName, m
         <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && send()}
           placeholder="Add private comment..." style={{ flex: 1, padding: "6px 10px", border: "1px solid var(--border)", borderRadius: "8px", fontSize: "12px" }} />
         <button onClick={send} disabled={sending || !input.trim()}
-          style={{ background: "var(--primary)", color: "#fff", border: "none", borderRadius: "8px", padding: "6px 12px", fontSize: "12px", cursor: "pointer", fontWeight: 600 }}>
+          style={{ background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "8px", padding: "6px 12px", fontSize: "12px", cursor: "pointer", fontWeight: 600 }}>
           Send
         </button>
       </div>
@@ -210,7 +210,7 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
       {/* Pin strip */}
       {!!post.is_pinned && (
         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 700, color: "var(--primary)", padding: "12px 18px 0" }}>
-          <span>📌</span> Pinned announcement
+          <span><Icon name="pin" size="1em" /></span> Pinned announcement
         </div>
       )}
 
@@ -222,7 +222,7 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ fontSize: "13.5px", fontWeight: 700, color: "var(--text)" }}>{post.author_name}</span>
               <span style={isTeacher ? fbTeacherBadge : fbStudentBadge}>{isTeacher ? "Teacher" : "Student"}</span>
-              {isMaterial && <span style={fbMaterialBadge}>📄 Material</span>}
+              {isMaterial && <span style={fbMaterialBadge}><Icon name="file" size="1em" /> Material</span>}
             </div>
             <div style={{ fontSize: "11px", color: "var(--text-faint)", marginTop: "2px" }}>{timeAgo(post.created_at)}</div>
           </div>
@@ -240,16 +240,16 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
                 {isTeacher && (
                   <>
                     <button onClick={() => { onEdit(post); setMenuOpen(false); }} style={fbMenuItem}>
-                      ✏️ Edit post
+                      <Icon name="edit" size="1em" /> Edit post
                     </button>
                     <button onClick={() => { onPin(post.id); setMenuOpen(false); }} style={fbMenuItem}>
-                      {post.is_pinned ? "📌 Unpin" : "📌 Pin to top"}
+                      {post.is_pinned ? "Unpin" : "Pin to top"}
                     </button>
                   </>
                 )}
                 {(isTeacher || post.author_id === myId) && (
                   <button onClick={() => { onDelete(post.id); setMenuOpen(false); }} style={{ ...fbMenuItem, color: "#ef4444" }}>
-                    🗑️ Delete post
+                    <Icon name="trash" size="1em" /> Delete post
                   </button>
                 )}
               </div>
@@ -306,7 +306,7 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
           {post.like_count > 0 && (
             <>
-              <span style={{ fontSize: "13px" }}>❤️</span>
+              <span style={{ fontSize: "13px" }}><Icon name="heart-filled" size="1em" /></span>
               <span>{post.like_count}</span>
             </>
           )}
@@ -324,13 +324,13 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
           onClick={() => onLike(post.id)}
           style={{ ...fbActionBtn, color: post.liked_by_me ? "#ec4899" : "var(--text-muted)", fontWeight: post.liked_by_me ? 700 : 500 }}
         >
-          {post.liked_by_me ? "❤️" : "🤍"} Like
+          <Icon name={post.liked_by_me ? "heart-filled" : "heart"} size="1em" /> Like
         </button>
         <button
           onClick={() => setExpandedComments(e => ({ ...e, [post.id]: !e[post.id] }))}
           style={fbActionBtn}
         >
-          💬 Comment
+          <Icon name="chat" size="1em" /> Comment
         </button>
       </div>
 
@@ -354,7 +354,7 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
 
           {/* Comment input */}
           <div style={{ display: "flex", gap: "9px", alignItems: "center" }}>
-            <div style={{ ...fbAvatarSm, background: "var(--primary)", color: "#fff", flexShrink: 0 }}>
+            <div style={{ ...fbAvatarSm, background: "var(--primary)", color: "var(--primary-ink)", flexShrink: 0 }}>
               {myName[0].toUpperCase()}
             </div>
             <input
@@ -419,15 +419,15 @@ export function QuizView({ questions }) {
                   style={{ padding: "10px 14px", borderRadius: "8px", background: bg, border, color, fontSize: "13px", cursor: submitted ? "default" : "pointer" }}
                 >
                   {opt}
-                  {submitted && isCorrect && " ✓"}
-                  {submitted && isSelected && !isCorrect && " ✗"}
+                  {submitted && isCorrect && <Icon name="checkmark" size="1em" style={{ marginLeft: "6px" }} />}
+                  {submitted && isSelected && !isCorrect && <Icon name="x" size="1em" style={{ marginLeft: "6px" }} />}
                 </div>
               );
             })}
           </div>
           {submitted && (
             <div style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "8px", fontStyle: "italic" }}>
-              💡 {q.explanation}
+              <Icon name="idea" size="1em" /> {q.explanation}
             </div>
           )}
         </div>
@@ -446,7 +446,7 @@ export function QuizView({ questions }) {
             {score}/{questions.length}
           </div>
           <div style={{ fontSize: "14px", color: "var(--text-muted)", marginTop: "4px" }}>
-            {score === questions.length ? "Perfect! 🎉" : score >= 2 ? "Good job! 👍" : "Keep studying! 📚"}
+            {score === questions.length ? "Perfect! " : score >= 2 ? "Good job! " : "Keep studying! "}
           </div>
         </div>
       )}

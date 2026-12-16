@@ -5,6 +5,8 @@ import Icon from "../../components/Icon";
 import API, { handleExpiredSession } from "../../services/api";
 import { useLang } from "../../LanguageContext";
 import CodeHomeworkCoach from "./CodeHomeworkCoach";
+import { readKey, writeKey } from "./coachShared";
+import "./kmateChat.css";
 import QuizPassage from "./QuizPassage";
 import { toAsciiDigits, clampQuestion, selectAll, keepSelection } from "./questionNumber";
 
@@ -13,7 +15,7 @@ const topikQuickBtns = [
   { icon: "note", label: "Grammar Q2", q: "이 동네로 이사를 ( ) 일 년이 됐다 — explain the answer" },
   { icon: "book", label: "Vocabulary", q: "What does 가성비 mean?" },
   { icon: "info", label: "TOPIK Info", q: "What sections are in TOPIK II?" },
-  { flag: "🇲🇲",  label: "Burmese",    q: "TOPIK II ရဲ့ grammar 만큼 ကို မြန်မာလို ရှင်းပြပေး" },
+  { icon: "translation", label: "Burmese",    q: "TOPIK II ရဲ့ grammar 만큼 ကို မြန်မာလို ရှင်းပြပေး" },
 ];
 
 // A row of four different hues read as a toy/kids-app row, not a dev tool —
@@ -36,7 +38,7 @@ const MODES = {
     label: "TOPIK Tutor",
     icon: "bot",
     subtitle: "TOPIK II AI Tutor — Ask anything in any language",
-    welcome: "👋 K.Mate မှ ကြိုဆိုပါတယ်!\nTOPIK II ပြင်ဆင်ရာတွင် ကူညီပေးပါမည်။\nEnglish / 한국어 / မြန်မာ — any language!",
+    welcome: "K.Mate မှ ကြိုဆိုပါတယ်!\nTOPIK II ပြင်ဆင်ရာတွင် ကူညီပေးပါမည်။\nEnglish / 한국어 / မြန်မာ — any language!",
     quickBtns: topikQuickBtns,
     placeholder: "Ask K.Mate anything about TOPIK...",
     endpoint: "/kmate/ask",
@@ -84,40 +86,125 @@ function errorMessage(err) {
   if (err.response) {
     const status = err.response.status;
     const serverMsg = err.response.data?.error || err.response.data?.message;
-    if (status === 401) return "⚠️ Your session has expired. Please log out and log back in.";
-    if (serverMsg) return `❌ ${serverMsg}`;
-    return `❌ Server error (${status}). Please try again.`;
+    if (status === 401) return "Your session has expired. Please log out and log back in.";
+    if (serverMsg) return `${serverMsg}`;
+    return `Server error (${status}). Please try again.`;
   }
-  return "❌ Cannot reach the server. Please check your connection or try again later.";
+  return "Cannot reach the server. Please check your connection or try again later.";
 }
 
-// Solid MODES[x].accent is what text/border colors use (a gradient can't be
-// a border-color); this is the richer fill for anything with real surface
-// area — buttons, the active tab pill, bubbles — falling back to the solid
-// accent for modes (TOPIK) that don't define a gradient of their own.
-function modeBackground(modeKey) {
-  return MODES[modeKey].accentGradient || MODES[modeKey].accent;
+
+// TOPIK Tutor chats are kept in this browser and listed in the sidebar (newest first).
+const CHATS_KEY = "kmate_topik_chats_v1";
+const MAX_CHATS = 30;
+function loadChats() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CHATS_KEY));
+    return Array.isArray(list) ? list.filter(c => c && c.id && Array.isArray(c.messages)) : [];
+  } catch {
+    return [];
+  }
+}
+function saveChats(list) {
+  try { localStorage.setItem(CHATS_KEY, JSON.stringify(list.slice(0, MAX_CHATS))); } catch { /* history just isn't kept */ }
+}
+const chatId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const welcomeChat = () => [{ role: "bot", text: MODES.topik.welcome }];
+// Kept so that leaving K_MATE and coming back shows the same tab, chat and unsent text.
+const MODE_KEY = "kmate_mode_v1";
+const ACTIVE_CHAT_KEY = "kmate_topik_active_v1";
+const DRAFT_KEY = "kmate_topik_draft_v1";
+const TOPIK_PATCHED = "nova:topik-chat-patched";
+function lastOpenChat() {
+  const id = readKey(ACTIVE_CHAT_KEY);
+  const found = id && loadChats().find(c => c.id === id);
+  return found ? { id: found.id, messages: found.messages } : { id: chatId(), messages: welcomeChat() };
 }
 
 export default function KMate() {
   const { lang: uiLang } = useLang();
-  const [mode, setMode] = useState("topik"); // "topik" | "code"
+  const [mode, setMode] = useState(() => (readKey(MODE_KEY) === "code" ? "code" : "topik")); // "topik" | "code"
+  const [opened] = useState(lastOpenChat);
   const [debugMode] = useState(false);
   // Each mode keeps its own conversation — switching tabs must never mix a
   // TOPIK chat with a coding one, or make one mode's history disappear when
   // you tab back to it.
   const [messagesByMode, setMessagesByMode] = useState({
-    topik: [{ role: "bot", text: MODES.topik.welcome }],
+    topik: opened.messages,
     code: [{ role: "bot", text: MODES.code.welcome }],
   });
   const messages = messagesByMode[mode];
+  const [chats, setChats] = useState(loadChats);
+  const [activeChat, setActiveChat] = useState(opened.id);
+  const mountedRef = useRef(true);
+  const activeChatRef = useRef(activeChat);
+  activeChatRef.current = activeChat;
+  useEffect(() => { writeKey(MODE_KEY, mode); }, [mode]);
+  useEffect(() => { writeKey(ACTIVE_CHAT_KEY, activeChat); }, [activeChat]);
+  useEffect(() => {
+    mountedRef.current = true;
+    // an answer that landed in a saved chat (while this page was closed, or in another chat) shows up here
+    const onPatched = event => {
+      const list = loadChats();
+      setChats(list);
+      const found = list.find(x => x.id === event.detail);
+      if (found && event.detail === activeChatRef.current) setMessagesByMode(prev => ({ ...prev, topik: found.messages }));
+    };
+    window.addEventListener(TOPIK_PATCHED, onPatched);
+    return () => { mountedRef.current = false; window.removeEventListener(TOPIK_PATCHED, onPatched); };
+  }, []);
+
+  // Puts an answer into the conversation it was asked in. If that TOPIK chat is no longer on
+  // screen (the page was left, or another chat opened), it goes into the chat's saved copy.
+  function deliver(sentMode, sentChat, updater) {
+    if (sentMode !== "topik") {
+      if (mountedRef.current) setMessagesByMode(prev => ({ ...prev, [sentMode]: updater(prev[sentMode]) }));
+      return;
+    }
+    if (mountedRef.current && activeChatRef.current === sentChat) {
+      setMessagesByMode(prev => ({ ...prev, topik: updater(prev.topik) }));
+      return;
+    }
+    const list = loadChats();
+    const at = list.findIndex(x => x.id === sentChat);
+    if (at < 0) return;
+    list[at] = { ...list[at], messages: updater(list[at].messages), updated: Date.now() };
+    saveChats(list);
+    window.dispatchEvent(new CustomEvent(TOPIK_PATCHED, { detail: sentChat }));
+  }
+
+  // A TOPIK chat is saved once the student has asked something; its first question is its title.
+  useEffect(() => {
+    const list = messagesByMode.topik;
+    const firstAsk = list.find(m => m.role === "user");
+    if (!firstAsk) return;
+    setChats(prev => {
+      const entry = { id: activeChat, title: firstAsk.text.trim().slice(0, 60) || "…", messages: list, updated: Date.now() };
+      const next = [entry, ...prev.filter(c => c.id !== activeChat)];
+      saveChats(next);
+      return next;
+    });
+  }, [messagesByMode.topik, activeChat]);
+
+  function newChat() {
+    setActiveChat(chatId());
+    setMessagesByMode(prev => ({ ...prev, topik: welcomeChat() }));
+    setMode("topik");
+  }
+  function openChat(id) {
+    const found = chats.find(c => c.id === id);
+    if (!found) return;
+    setActiveChat(id);
+    setMessagesByMode(prev => ({ ...prev, topik: found.messages }));
+  }
   function setMessages(updater) {
     setMessagesByMode(prev => ({
       ...prev,
       [mode]: typeof updater === "function" ? updater(prev[mode]) : updater,
     }));
   }
-  const [input, setInput]   = useState("");
+  const [input, setInput]   = useState(() => readKey(DRAFT_KEY, ""));
+  useEffect(() => { writeKey(DRAFT_KEY, input); }, [input]);
   const [loading, setLoading] = useState(false);
   // True once the first piece of a streamed answer is on screen: the typing
   // dots give way to the growing answer, while send stays disabled until it ends.
@@ -302,10 +389,12 @@ export default function KMate() {
     const text = (q || input).trim();
     if ((!text && !attachFile) || loading) return;
 
+    const sentMode = mode;
+    const sentChat = activeChat;
+    const answer = updater => deliver(sentMode, sentChat, updater);
     if (attachFile) {
-      const { file, type } = attachFile;
-      const icon = ATTACH_TYPES.find(t => t.key === type)?.icon || "📎";
-      setMessages(m => [...m, { role: "user", text: `${icon} ${file.name}${text ? `\n${text}` : ""}` }]);
+      const { file } = attachFile;
+      setMessages(m => [...m, { role: "user", text: `${file.name}${text ? `\n${text}` : ""}` }]);
       setInput("");
       setAttachFile(null);
       setLoading(true);
@@ -320,9 +409,9 @@ export default function KMate() {
         const reply = transcription && transcription !== answer
           ? `**Transcription:** ${transcription}\n\n**Answer:** ${answer}`
           : (answer || "No answer");
-        setMessages(m => [...m, { role: "bot", text: reply }]);
+        answer(m => [...m, { role: "bot", text: reply }]);
       } catch (err) {
-        setMessages(m => [...m, { role: "bot", text: errorMessage(err) }]);
+        answer(m => [...m, { role: "bot", text: errorMessage(err) }]);
       }
       setLoading(false);
       return;
@@ -339,13 +428,13 @@ export default function KMate() {
         ? `[Debug mode: ask me what I've already tried and what the exact error/behavior is before giving a hint]\n${text}`
         : text;
       if (mode === "topik") {
-        await streamAnswer(question);
+        await streamAnswer(question, answer);
       } else {
         const res = await API.post(MODES[mode].endpoint, { question, language: uiLang });
-        setMessages(m => [...m, { role: "bot", text: res.data.answer || "No answer" }]);
+        answer(m => [...m, { role: "bot", text: res.data.answer || "No answer" }]);
       }
     } catch (err) {
-      setMessages(m => [...m, { role: "bot", text: errorMessage(err) }]);
+      answer(m => [...m, { role: "bot", text: errorMessage(err) }]);
     }
     setStreaming(false);
     setLoading(false);
@@ -355,7 +444,7 @@ export default function KMate() {
   // body while it is still arriving in the browser, so this one uses fetch.
   // Errors are shaped like axios errors so errorMessage() and the expired-
   // session redirect treat them the same way.
-  async function streamAnswer(question) {
+  async function streamAnswer(question, answer) {
     const token = localStorage.getItem("nova_token");
     const res = await fetch(`${API.defaults.baseURL}${MODES.topik.endpoint}/stream`, {
       method: "POST",
@@ -380,77 +469,41 @@ export default function KMate() {
       const first = !text;
       text += piece;
       const current = text;
-      setMessages(m => first
+      answer(m => first
         ? [...m, { role: "bot", text: current }]
         : [...m.slice(0, -1), { ...m[m.length - 1], text: current }]);
       if (first) setStreaming(true);
     }
-    if (!text) setMessages(m => [...m, { role: "bot", text: "No answer" }]);
+    if (!text) answer(m => [...m, { role: "bot", text: "No answer" }]);
   }
 
   const isCode = mode === "code";
-  // Named distinctly from the `m` used as the per-message loop variable
-  // below (`messages.map((m, i) => ...)`) — reusing that name here would
-  // silently shadow it inside that callback instead of erroring.
-  const codeColors = MODES.code;
 
+  // Header shared by both modes (the Homework Coach shows it above its notebook): title on the left,
+  // the TOPIK Tutor / Homework Coach switch on the right.
   const headerEl = (
-<div style={s.header}>
-          <div>
-            <h2 style={{ ...s.title, ...(isCode ? { color: codeColors.textColor } : {}) }}><Icon name={MODES[mode].icon} size={18} style={{ marginRight: "8px" }} />K_MATE</h2>
-            <p style={{ ...s.sub, ...(isCode ? { color: codeColors.mutedTextColor } : {}) }}>{MODES[mode].subtitle}</p>
-          </div>
-
-          <div style={{ ...s.modeToggle, ...(isCode ? { background: codeColors.surfaceBg, border: `1px solid ${codeColors.borderColor}` } : {}) }}>
-            {Object.keys(MODES).map(key => (
-              <button
-                key={key}
-                style={{
-                  ...s.modeToggleBtn,
-                  ...(isCode && mode !== key ? { color: codeColors.mutedTextColor } : {}),
-                  // TOPIK's active tab is a quiet raised segment rather than a
-                  // solid fill, so the send button stays the page's one accent.
-                  ...(mode === key ? (key === "code" ? {
-                    ...s.modeToggleBtnActive,
-                    background: modeBackground(key),
-                    color: codeColors.panelBg, fontWeight: 700,
-                  } : s.modeToggleBtnQuiet) : {}),
-                }}
-                onClick={() => setMode(key)}
-              >
-                {MODES[key].label}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ display: "flex", gap: "8px" }}>
-            {mode === "topik" ? (
-              <>
-                {!voiceOpen && (
-                  <button className="kmate-ghost" style={s.ghostBtn} onClick={startVoiceCall}>
-                    <Icon name="microphone" size={14} style={{ marginRight: "6px" }} />
-                    Talk to Nova
-                  </button>
-                )}
-              </>
-            ) : (
-              <span style={{ ...s.quizToggleBtn, background: codeColors.surfaceBg, color: codeColors.mutedTextColor, border: `1px solid ${codeColors.borderColor}`, cursor: "default" }}>
-                &lt;/&gt; Code homework only
-              </span>
-            )}
-          </div>
-        </div>
+    <div className="km-head">
+      <div>
+        <p className="km-eyebrow">AI Tutor</p>
+        <h1 className="km-title">K_MATE</h1>
+        <p className="km-sub">{MODES[mode].subtitle}{isCode && <span className="km-badge">&lt;/&gt; Code homework only</span>}</p>
+      </div>
+      <div className="km-mode" role="tablist" aria-label="K_MATE mode">
+        {Object.keys(MODES).map(key => (
+          <button key={key} type="button" role="tab" aria-selected={mode === key} className={mode === key ? "on" : ""} onClick={() => setMode(key)}>
+            {MODES[key].label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 
   if (isCode) return <CodeHomeworkCoach header={headerEl} />;
 
   return (
     <div style={s.layout}>
-      <Sidebar />
-      <main style={{
-        ...s.main,
-        ...(isCode ? { background: codeColors.panelBg, transition: "background .15s" } : {}),
-      }}>
+      <Sidebar chats={{ items: chats.map(c => ({ id: c.id, title: c.title })), activeId: activeChat, onNew: newChat, onPick: openChat }} />
+      <main style={s.main}>
         {headerEl}
 
         {voiceOpen && (
@@ -487,73 +540,37 @@ export default function KMate() {
         {(
           <>
             {/* Chat */}
-            <div style={{
-              ...s.chatBox,
-              ...(isCode ? { background: codeColors.panelBg, border: `1px solid ${codeColors.borderColor}` } : {}),
-            }}>
+            <div className="km-msgs">
               {messages.map((m, i) => (
-                <div key={i} style={{ ...s.msgRow, justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
-                  {m.role === "bot" && <span style={s.botAvatar}><Icon name={MODES[mode].icon} size={18} /></span>}
-                  <div style={{
-                    ...s.bubble,
-                    ...(m.role === "user" ? s.userBubble : s.botBubble),
-                    ...(m.role === "user" && isCode ? { background: codeColors.surfaceAltBg, color: codeColors.textColor } : {}),
-                    ...(m.role === "bot" && isCode ? {
-                      background: "transparent", border: "none", padding: "0",
-                      maxWidth: "85%", color: codeColors.textColor,
-                    } : {}),
-                  }}
-                    dangerouslySetInnerHTML={{ __html: formatText(m.text) }} />
-                </div>
+                <div key={i} className={`km-msg ${m.role === "user" ? "me" : "bot"}`}
+                  dangerouslySetInnerHTML={{ __html: formatText(m.text) }} />
               ))}
               {loading && !streaming && (
-                <div style={{ ...s.msgRow, justifyContent: "flex-start" }}>
-                  <span style={s.botAvatar}><Icon name={MODES[mode].icon} size={18} /></span>
-                  <div role="status" style={{
-                    ...s.bubble, ...s.botBubble,
-                    ...(isCode ? { background: "transparent", border: "none", padding: "0" } : {}),
-                    color: isCode ? codeColors.mutedTextColor : "var(--text-muted)",
-                  }}>
-                    <span className="kmate-typing" aria-hidden="true"><i /><i /><i /></span>
-                    <span style={s.srOnly}>K.Mate is thinking…</span>
-                  </div>
+                <div role="status" className="km-msg bot">
+                  <span className="kmate-typing" aria-hidden="true"><i /><i /><i /></span>
+                  <span style={s.srOnly}>K.Mate is thinking…</span>
                 </div>
               )}
               <div ref={bottomRef} />
             </div>
 
+            <div className="km-dock">
             {/* Quick Buttons */}
-            <div style={s.quickRow}>
-              {MODES[mode].quickBtns.map((b, i) => {
-                const chipColor = b.color || MODES[mode].accent;
-                return (
-                  <button
-                    key={i}
-                    className="kmate-chip"
-                    style={{
-                      ...s.quickBtn,
-                      ...(isCode ? { color: chipColor, border: `1.5px solid ${chipColor}`, background: `${chipColor}14` } : {}),
-                    }}
-                    onClick={() => send(b.q)}
-                  >
-                    {b.label}
-                  </button>
-                );
-              })}
+            <div className="km-suggest">
+              {MODES[mode].quickBtns.map((b, i) => (
+                <button key={i} type="button" className="kmate-chip" onClick={() => send(b.q)}>{b.label}</button>
+              ))}
             </div>
 
             {/* Input */}
-            <div className="kmate-composer" style={{
-              ...s.inputBox,
-              ...(isCode ? { background: codeColors.surfaceBg, border: `1px solid ${codeColors.borderColor}` } : {}),
-            }}>
+            <div className="kmate-composer km-composer">
               {attachFile && (
                 <div style={s.attachChip}>
                   <span>
                     <Icon name={ATTACH_TYPES.find(t => t.key === attachFile.type)?.icon} size={14} />
                     {" " + attachFile.file.name}
                   </span>
-                  <button style={s.chipRemove} aria-label="Remove attachment" onClick={() => setAttachFile(null)}>✕</button>
+                  <button style={s.chipRemove} aria-label="Remove attachment" onClick={() => setAttachFile(null)}><Icon name="x" size="1em" /></button>
                 </div>
               )}
               <div style={s.inputRow}>
@@ -561,16 +578,10 @@ export default function KMate() {
                   {attachOpen && (
                     <>
                       <div onClick={() => setAttachOpen(false)} style={s.menuOverlay} />
-                      <div style={{
-                        ...s.attachMenu,
-                        ...(isCode ? { background: codeColors.surfaceBg, border: `1px solid ${codeColors.borderColor}` } : {}),
-                      }}>
+                      <div style={s.attachMenu}>
                         {ATTACH_TYPES.map(t => (
-                          <button key={t.key} style={{
-                            ...s.attachMenuItem,
-                            ...(isCode ? { color: codeColors.textColor, borderBottom: `1px solid ${codeColors.borderColor}` } : {}),
-                          }} onClick={() => pickAttachType(t.key)}
-                            onMouseEnter={e => e.currentTarget.style.background = isCode ? codeColors.surfaceAltBg : "var(--surface-alt)"}
+                          <button key={t.key} style={s.attachMenuItem} onClick={() => pickAttachType(t.key)}
+                            onMouseEnter={e => e.currentTarget.style.background = "var(--surface-alt)"}
                             onMouseLeave={e => e.currentTarget.style.background = "transparent"}
                           >
                             <Icon name={t.icon} size={16} /> {t.label}
@@ -580,18 +591,15 @@ export default function KMate() {
                     </>
                   )}
                   <button
-                    style={{
-                      ...s.attachBtn,
-                      color: MODES[mode].accent,
-                      transform: attachOpen ? "rotate(45deg)" : "rotate(0deg)",
-                      ...(isCode ? { background: codeColors.surfaceAltBg, border: `1.5px solid ${codeColors.borderColor}` } : {}),
-                    }}
+                    type="button"
+                    className="km-ic"
+                    style={{ transform: attachOpen ? "rotate(45deg)" : "none" }}
                     onClick={() => setAttachOpen(o => !o)}
                     title="Attach image, audio, or file"
                     aria-label="Attach image, audio, or file"
                     aria-expanded={attachOpen}
                   >
-                    +
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                   </button>
                   <input
                     ref={fileRef}
@@ -600,8 +608,11 @@ export default function KMate() {
                     onChange={handleFileChange}
                   />
                 </div>
+                <button type="button" className="km-ic" onClick={startVoiceCall} disabled={voiceOpen} aria-label="Talk to Nova" title="Talk to Nova">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v3" /></svg>
+                </button>
                 <textarea
-                  style={{ ...s.textarea, ...(isCode ? { color: codeColors.textColor } : {}) }}
+                  style={s.textarea}
                   placeholder={MODES[mode].placeholder}
                   aria-label={MODES[mode].placeholder}
                   value={input}
@@ -609,22 +620,12 @@ export default function KMate() {
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
                 />
-                <button
-                  style={{
-                    ...s.sendBtn,
-                    background: modeBackground(mode),
-                    opacity: loading ? 0.5 : 1,
-                    ...(isCode ? { color: codeColors.panelBg } : {}),
-                  }}
-                  onClick={() => send()}
-                  disabled={loading}
-                  aria-label="Send"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 19V5M5 12l7-7 7 7" />
-                  </svg>
+                <button type="button" className="km-send" onClick={() => send()} disabled={loading} aria-label="Send">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
                 </button>
               </div>
+            </div>
+            <p className="km-note">Answers in English · မြန်မာ · 한국어 · Tiếng Việt</p>
             </div>
           </>
         )}
@@ -639,7 +640,9 @@ const quizError = (err, what) => (err?.response ? `${what}: ${err.response.data?
 
 // `practice` is the shared TOPIK practice state (question type, difficulty, language) that the sidebar edits;
 // `followup` ({ weaknesses }) makes the quiz open straight on practice questions for those points.
-export function QuizMode({ practice, followup, simple = false, renderSettings }) {
+// `onError(message)`: a host page that shows errors itself (Smart Drill) gets them here instead of a browser alert.
+export function QuizMode({ practice, followup, simple = false, renderSettings, onError }) {
+  const fail = message => (onError ? onError(message) : alert(message));
   const { typeKey, level, domain, setDomain, range, setRange, startQuestion, setQuestionStart, endQuestion, setQuestionEnd, domains, domainInfo, langCode, refreshWeak } = practice;
   const examBody = { domain: domain || undefined, range: range || undefined, startQuestion: startQuestion ? Number(startQuestion) : undefined, endQuestion: endQuestion ? Number(endQuestion) : undefined };
   const [step, setStep]       = useState(followup ? "loading" : "settings"); // settings | loading | questions | results
@@ -667,14 +670,14 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
       const selectedCount = simple ? (spanSize >= 1 ? spanSize : 5) : count;      // an unfinished box never turns into NaN
       const res = await API.post("/kmate/quiz/generate", { topic: domainInfo ? `TOPIK II ${domainInfo.label}` : topic, count: selectedCount, language: langCode, type: typeKey || undefined, difficulty: level || undefined, ...examBody });
       begin(res.data.questions, "practice");
-    } catch (err) { setStep("settings"); alert(quizError(err, "Quiz generation failed")); }
+    } catch (err) { setStep("settings"); fail(quizError(err, "Quiz generation failed")); }
   }
 
   // new questions about the points the student got wrong (or the ones in their weakness list)
   function requestFollowup(weaknesses, howMany) {
     return API.post("/kmate/quiz/followup", { weaknesses, count: howMany || Math.min(Math.max(weaknesses.length + 2, 3), 6), language: langCode, type: typeKey || undefined, difficulty: level || undefined, ...examBody })
       .then(res => begin(res.data.questions, "followup"))
-      .catch(err => { setStep(result ? "results" : "settings"); alert(quizError(err, "Could not make the practice questions")); });
+      .catch(err => { setStep(result ? "results" : "settings"); fail(quizError(err, "Could not make the practice questions")); });
   }
   function startFollowup(weaknesses) {
     setStep("loading");
@@ -685,7 +688,7 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
   function requestNumberPractice({ domain: section, number, count: howMany }) {
     return API.post("/kmate/quiz/generate", { topic: "TOPIK II practice", count: howMany || 5, language: langCode, difficulty: level || undefined, domain: section, startQuestion: number, endQuestion: number })
       .then(res => begin(res.data.questions.map(item => ({ ...item, number, domain: section })), "practice"))
-      .catch(err => { setStep("settings"); alert(quizError(err, "Could not make the practice questions")); });
+      .catch(err => { setStep("settings"); fail(quizError(err, "Could not make the practice questions")); });
   }
 
   // opened from the sidebar's "Practice" button: the first thing the quiz does is make those questions
@@ -704,7 +707,7 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
       setResult(res.data);
       setStep("results");
       refreshWeak();
-    } catch { setStep("questions"); alert("Check failed."); }
+    } catch { setStep("questions"); fail("Check failed."); }
   }
 
   const symbols = ["①","②","③","④"];
@@ -842,10 +845,10 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
       {picked > 0 && (
         // the answer is locked and explained right away, so a mistake is understood while it is fresh
         <div style={picked === correctIndex ? s.feedbackOk : s.feedbackBad} role="status" data-testid="instant-feedback">
-          <strong>{picked === correctIndex ? "✓ Correct" : `✗ Not quite — the answer is ${symbols[correctIndex - 1] || q.answer}`}</strong>
+          <strong>{picked === correctIndex ? "Correct" : `Not quite — the answer is ${symbols[correctIndex - 1] || q.answer}`}</strong>
           {q.weakness && <span style={s.weakChip}>{q.weakness}</span>}
           {q.explanation && <div style={{ marginTop: "6px" }}>{q.explanation}</div>}
-          {q.tip && <div style={{ marginTop: "6px" }} data-testid="quiz-tip">💡 {q.tip}</div>}
+          {q.tip && <div style={{ marginTop: "6px" }} data-testid="quiz-tip"><Icon name="idea" size="1em" /> {q.tip}</div>}
         </div>
       )}
       <div style={s.qNav}>
@@ -873,7 +876,7 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
         <div style={s.explanation}>
           {result.results.map((r, i) => (
             <div key={i} style={{ marginBottom: "14px" }}>
-              <strong>{r.isCorrect ? "✓" : "✗"} {i + 1}. {r.question}</strong>
+              <strong><Icon name={r.isCorrect ? "checkmark" : "x"} size="1em" /> {i + 1}. {r.question}</strong>
               {r.weakness && !r.isCorrect && <span style={s.weakChip}>{r.weakness}</span>}
               {!r.isCorrect && <div>Your answer: {r.yourAnswer || "—"} · Correct answer: {r.correctAnswer}</div>}
               <div>{r.explanation}</div>
@@ -898,7 +901,7 @@ export function QuizMode({ practice, followup, simple = false, renderSettings })
 
 const s = {
   layout: { display: "flex", minHeight: "100vh", background: "var(--bg)" },
-  main: { marginLeft: "240px", flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100vh", padding: "28px 80px 24px" },
+  main: { marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100vh", padding: "34px 40px 14px", boxSizing: "border-box" },
   // flexWrap here means a narrow window drops the whole button group onto
   // its own row below the title instead of squeezing every button — the bug
   // this fixes was individual button *labels* line-wrapping mid-word
@@ -913,7 +916,7 @@ const s = {
     fontSize: "13px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0, cursor: "pointer",
   },
   quizToggleBtn: {
-    background: "var(--primary)", color: "#fff", padding: "10px 20px",
+    background: "var(--primary)", color: "var(--primary-ink)", padding: "10px 20px",
     borderRadius: "10px", fontSize: "14px", fontWeight: 600, border: "none",
     whiteSpace: "nowrap", flexShrink: 0,
   },
@@ -942,7 +945,7 @@ const s = {
     borderRadius: "42% 58% 65% 35% / 45% 45% 55% 55%",
     background: "linear-gradient(135deg, var(--primary-light), var(--primary), var(--primary-dark), var(--primary))",
     backgroundSize: "300% 300%",
-    boxShadow: "0 8px 22px rgba(59, 55, 204, 0.35)",
+    boxShadow: "0 8px 22px color-mix(in srgb, var(--primary) 35%, transparent)",
     display: "flex", alignItems: "center", justifyContent: "center",
     animation: "voiceOrbWobble 7s ease-in-out infinite, voiceGradientShift 6s ease infinite",
   },
@@ -1028,7 +1031,7 @@ const s = {
     cursor: "pointer", fontSize: "12px", fontWeight: 700,
   },
   sendBtn: {
-    background: "var(--primary)", color: "#fff", border: "none", flexShrink: 0,
+    background: "var(--primary)", color: "var(--primary-ink)", border: "none", flexShrink: 0,
     width: "36px", height: "36px", borderRadius: "50%",
     display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
   },
@@ -1063,7 +1066,7 @@ const s = {
   },
   optActive: { borderColor: "var(--primary)", background: "var(--primary-tint)", color: "var(--primary)", fontWeight: 700 },
   startBtn: {
-    width: "100%", padding: "14px", background: "var(--primary)", color: "#fff",
+    width: "100%", padding: "14px", background: "var(--primary)", color: "var(--primary-ink)",
     borderRadius: "12px", fontSize: "16px", fontWeight: 700, border: "none", marginTop: "8px",
   },
   qProgress: { fontSize: "13px", color: "var(--text-muted)", marginBottom: "8px" },
@@ -1078,7 +1081,7 @@ const s = {
   choiceActive: { borderColor: "var(--primary)", background: "var(--primary-tint)", color: "var(--primary)", fontWeight: 600 },
   qNav: { display: "flex", gap: "10px", justifyContent: "flex-end" },
   navBtn: { padding: "10px 24px", border: "1.5px solid var(--border)", borderRadius: "10px", fontSize: "14px", fontWeight: 600, background: "var(--surface)", color: "var(--text-muted)" },
-  navBtnPrimary: { background: "var(--primary)", color: "#fff", border: "none" },
+  navBtnPrimary: { background: "var(--primary)", color: "var(--primary-ink)", border: "none" },
   navBtnGreen: { background: "#10b981", color: "#fff", border: "none" },
   scoreCard: { textAlign: "center", padding: "24px", background: "var(--surface-alt)", borderRadius: "12px", marginBottom: "20px" },
   scoreNum: { fontSize: "48px", fontWeight: 800, color: "var(--primary)" },

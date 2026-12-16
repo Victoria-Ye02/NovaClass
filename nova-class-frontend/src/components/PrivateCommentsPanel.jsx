@@ -84,7 +84,7 @@ export default function PrivateCommentsPanel({ materialId, isTeacher, myId, cont
           placeholder="Write a private comment..."
           style={{ flex: 1, border: "1px solid var(--border)", borderRadius: "20px", padding: "8px 16px", fontSize: "13px", outline: "none", background: "var(--surface)", color: "var(--text)" }} />
         <button onClick={send} disabled={sending || !input.trim()}
-          style={{ background: "var(--primary)", color: "#fff", border: "none", borderRadius: "20px", padding: "8px 18px", fontSize: "13px", cursor: "pointer", fontWeight: 600, flexShrink: 0 }}>
+          style={{ background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "20px", padding: "8px 18px", fontSize: "13px", cursor: "pointer", fontWeight: 600, flexShrink: 0 }}>
           Send
         </button>
       </div>

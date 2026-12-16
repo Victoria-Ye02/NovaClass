@@ -32,8 +32,8 @@ function AIChatPanel({ materialId, currentPage, totalPages, panelVisible, onAdva
     {
       role: "assistant",
       text: lang === "my"
-        ? "👋 မင်္ဂလာပါ။ ကျွန်ုပ်က ဒီသင်ခန်းစာကို ဦးဆောင်သင်ပေးမယ့် Professor Nova ပါ။"
-        : "👋 Hello. I'm Professor Nova, ready to guide you through this lesson.",
+        ? "မင်္ဂလာပါ။ ကျွန်ုပ်က ဒီသင်ခန်းစာကို ဦးဆောင်သင်ပေးမယ့် Professor Nova ပါ။"
+        : "Hello. I'm Professor Nova, ready to guide you through this lesson.",
     },
   ]);
   const [textQuestion, setTextQuestion] = useState("");
@@ -260,7 +260,7 @@ function AIChatPanel({ materialId, currentPage, totalPages, panelVisible, onAdva
       // "switch language" request); back on the Settings language means no override.
       if (data.replyLang) setLessonLang(data.replyLang === lang ? null : data.replyLang);
     } catch {
-      replyText = "⚠️ Something went wrong. Please try again.";
+      replyText = "Something went wrong. Please try again.";
       failed = true;
     }
     setMessages(prev => [...prev, { role: "assistant", text: replyText, page: currentPageRef.current, narrate: !failed, lecture: !failed && (teachingIntent === "start" || teachingIntent === "continue") }]);
@@ -588,7 +588,7 @@ export default function MaterialPreview({ isOverlay = false }) {
               aria-expanded={assignmentsOpen}
               aria-label="Assignments for this lesson"
             >
-              📝 {matAssignments.length}
+              <Icon name="note" size="1em" /> {matAssignments.length}
             </button>
             {assignmentsOpen && (
               <div style={assignmentsDropdown}>
@@ -620,7 +620,7 @@ export default function MaterialPreview({ isOverlay = false }) {
               aria-expanded={commentsOpen}
               aria-label="Private comments"
             >
-              💬{commentCount > 0 ? ` ${commentCount}` : ""}
+              <Icon name="chat" size="1em" />{commentCount > 0 ? ` ${commentCount}` : ""}
             </button>
             <div style={{ ...assignmentsDropdown, width: "320px", maxHeight: "70vh", overflowY: "auto", display: commentsOpen ? "block" : "none" }}>
               <div style={assignmentsDropdownTitle}>
@@ -636,7 +636,7 @@ export default function MaterialPreview({ isOverlay = false }) {
         )}
         {fileUrl && (
           <a href={downloadUrl} download={previewTitle} style={downloadBtn}>
-            ⬇ Download
+            <Icon name="download" size="1em" /> Download
           </a>
         )}
       </div>
@@ -778,7 +778,7 @@ const badge = {
 
 const downloadBtn = {
   display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: 700,
-  color: "#fff", background: "var(--primary)", padding: "8px 16px", borderRadius: "8px",
+  color: "var(--primary-ink)", background: "var(--primary)", padding: "8px 16px", borderRadius: "8px",
   flexShrink: 0, whiteSpace: "nowrap",
 };
 
@@ -819,7 +819,7 @@ const imgStyle = { maxWidth: "100%", maxHeight: "100%", objectFit: "contain", bo
 const videoStyle = { maxWidth: "100%", maxHeight: "100%" };
 
 const retryBtn = {
-  background: "var(--primary)", color: "#fff", border: "none", borderRadius: "8px",
+  background: "var(--primary)", color: "var(--primary-ink)", border: "none", borderRadius: "8px",
   padding: "10px 20px", fontSize: "13px", fontWeight: 700, cursor: "pointer",
   textDecoration: "none", display: "inline-block",
 };

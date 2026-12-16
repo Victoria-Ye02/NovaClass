@@ -1,4 +1,5 @@
 import { L } from "./lectureStyles";
+import Icon from "../../../components/Icon";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -55,8 +56,8 @@ export default function QuizCard({ quiz, onPick, onSkip, onNext, onYourTurn }) {
             >
               {!isTrueFalse && <span style={L.quizLetter}>{LETTERS[index]}</span>}
               <span>{option}</span>
-              {isCorrect && <span aria-hidden="true"> ✓</span>}
-              {isWrongPick && <span aria-hidden="true"> ✗</span>}
+              {isCorrect && <span aria-hidden="true"> <Icon name="checkmark" size="1em" /></span>}
+              {isWrongPick && <span aria-hidden="true"> <Icon name="x" size="1em" /></span>}
             </button>
           );
         })}
@@ -69,7 +70,7 @@ export default function QuizCard({ quiz, onPick, onSkip, onNext, onYourTurn }) {
             {result.explanation}
           </div>
           <div style={L.quizButtons}>
-            {result.practicePrompt && <button type="button" style={L.action} onClick={() => onYourTurn(result.practicePrompt)}>Your turn ✍️</button>}
+            {result.practicePrompt && <button type="button" style={L.action} onClick={() => onYourTurn(result.practicePrompt)}>Your turn <Icon name="pencil" size="1em" /></button>}
             <button type="button" style={L.playBtnSmall} onClick={onNext}>Next slide →</button>
           </div>
         </>

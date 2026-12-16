@@ -1,0 +1,31 @@
+/* Old Questions while taking a part (design: novaclass-prototype.html): questions on the left,
+   a sticky OMR answer sheet on the right. */
+.ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+.ex-qs { min-width: 0; }
+.ex-side { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 40px); box-sizing: border-box; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.ex-top { display: flex; align-items: center; gap: 10px; }
+.ex-top b { flex: 1; min-width: 0; font-size: 14.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-back { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 15px; font-weight: 700; flex: none; }
+.ex-back:hover { border-color: var(--primary); color: var(--primary-text); }
+.ex-timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 18px; color: var(--primary-text); }
+.ex-timer.low { color: var(--danger); }
+.ex-prog { font-size: 13px; color: var(--text-muted); }
+.ex-meter { height: 8px; border-radius: 999px; background: var(--surface-alt); margin-top: 6px; overflow: hidden; }
+.ex-meter i { display: block; height: 100%; background: var(--primary); border-radius: 999px; transform-origin: left; transition: transform .25s ease; }
+.ex-label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+.ex-omr { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.ex-row { display: grid; grid-template-columns: 34px repeat(4, 1fr); gap: 4px; align-items: center; padding: 2px 6px; border-radius: 8px; }
+.ex-row:hover { background: var(--surface-alt); }
+.ex-n { background: none; text-align: left; font-size: 13px; font-weight: 700; color: var(--text-faint); padding: 2px 0; }
+.ex-row.done .ex-n { color: var(--primary-text); }
+.ex-bub { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border); background: none; font-size: 11px; font-weight: 600; color: var(--text-faint); display: grid; place-items: center; justify-self: center; padding: 0; transition: background-color .15s, color .15s, border-color .15s; }
+.ex-bub:hover { border-color: var(--primary); color: var(--primary-text); }
+.ex-bub.on { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.ex-submit { width: 100%; padding: 11px; border-radius: 10px; background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: 14px; }
+.ex-side button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 1000px) {
+  .ex-grid { grid-template-columns: 1fr; }
+  .ex-side { position: static; max-height: none; order: -1; }
+  .ex-omr { display: grid; grid-template-columns: repeat(2, 1fr); max-height: 260px; }
+}

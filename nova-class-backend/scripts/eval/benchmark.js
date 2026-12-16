@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Professor evaluation benchmark: 15 coding + TOPIK cases (cases.json) run against several model configurations
-// (configs.json: cloud fast / cloud stronger / Claude / local). For every call it records latency (ms), token usage and
-// a deterministic pass/fail (score.js), then writes a JSON + Markdown report to scripts/eval/reports/.
+// Professor evaluation benchmark. Cases come from three files: cases.json (15 coding + TOPIK), cases_hint.json (40 coding/DB
+// hint cases: 10 Python, 10 Java, 10 C, 10 MySQL) and cases_topik_reading.json (10 TOPIK II reading drill items). They run
+// against the configs in configs.json. For every call it records latency (ms), token usage and a deterministic pass/fail
+// (score.js), then writes a JSON + Markdown report to scripts/eval/reports/. The report gives accuracy, hint compliance
+// (share of hint replies that did not paste the fix), latency mean / median / p95 and cost per run.
 //
 //   npm run bench -- --mock                       no network, no cost: checks the pipeline and the report
 //   npm run bench -- --live                       real calls for every available config (costs money)
@@ -15,7 +17,8 @@ const { scoreReply } = require("./score");
 const { stats, mdTable, stamp, writeReport, REPORT_DIR } = require("./report");
 const { resolveConfig, availability, makeProvider } = require("./providers");
 
-const CASES_FILE = path.join(__dirname, "cases.json");
+// cases.json holds maxTokens for every run; the other files only add cases
+const CASE_FILES = ["cases.json", "cases_hint.json", "cases_topik_reading.json"].map(f => path.join(__dirname, f));
 const CONFIGS_FILE = path.join(__dirname, "configs.json");
 
 function estimateCost(config, usage) {
@@ -26,6 +29,21 @@ function estimateCost(config, usage) {
 }
 
 const sum = values => values.filter(Number.isFinite).reduce((a, b) => a + b, 0);
+
+/** Hint compliance: of the replies to hint cases (a no_leak check), the share that did not paste the fix. */
+function hintCompliance(rows) {
+  const hint = rows.filter(r => r.checks.some(c => c.type === "no_leak"));
+  const kept = hint.filter(r => r.checks.filter(c => c.type === "no_leak").every(c => c.pass)).length;
+  return { kept, total: hint.length, rate: hint.length ? Math.round((kept / hint.length) * 1000) / 10 : null };
+}
+
+/** Passed / total per language (python, java, c, mysql, topik, ...). */
+function byLanguage(rows) {
+  return Object.fromEntries([...new Set(rows.map(r => r.language))].map(lang => {
+    const lr = rows.filter(r => r.language === lang);
+    return [lang, { passed: lr.filter(r => r.pass).length, total: lr.length }];
+  }));
+}
 
 /**
  * Runs every case against every available config, one call at a time (so latencies do not disturb each other).
@@ -65,7 +83,7 @@ async function runBenchmark({ cases, configs, mode, runs = 1, maxTokens = 400, p
         const latencyMs = Math.round(now() - t0);
         const score = error ? { pass: false, checks: [{ type: "call", pass: false, detail: error }] } : scoreReply(c.checks, text);
         results.push({
-          config: config.id, case: c.id, domain: c.domain, title: c.title, run, latencyMs,
+          config: config.id, case: c.id, domain: c.domain, language: c.language || c.domain, title: c.title, run, latencyMs,
           tokens: { prompt: usage.prompt, completion: usage.completion, total: usage.total, estimated: Boolean(usage.estimated) },
           costUsd: estimateCost(config, usage), pass: score.pass, checks: score.checks, error,
           reply: text.length > 600 ? `${text.slice(0, 600)}…` : text,
@@ -83,23 +101,29 @@ async function runBenchmark({ cases, configs, mode, runs = 1, maxTokens = 400, p
       return [d, { passed: dr.filter(r => r.pass).length, total: dr.length }];
     }));
     const costs = rows.map(r => r.costUsd);
+    const costUsd = costs.every(Number.isFinite) && costs.length ? Math.round(sum(costs) * 1e6) / 1e6 : null;
     return {
       config: c.id, label: c.label, tier: c.tier, model: c.model,
       passed, total: rows.length, passRate: rows.length ? Math.round((passed / rows.length) * 1000) / 10 : null,
       byDomain,
+      byLanguage: byLanguage(rows),
+      hintCompliance: hintCompliance(rows),
       latencyMs: stats(rows.map(r => r.latencyMs)),
       tokens: {
         prompt: sum(rows.map(r => r.tokens.prompt)), completion: sum(rows.map(r => r.tokens.completion)), total: sum(rows.map(r => r.tokens.total)),
         avgPerCall: rows.length ? Math.round(sum(rows.map(r => r.tokens.total)) / rows.length) : null,
         estimated: rows.some(r => r.tokens.estimated),
       },
-      costUsd: costs.every(Number.isFinite) && costs.length ? Math.round(sum(costs) * 1e6) / 1e6 : null,
+      costUsd,
+      // cost of one full pass over the case set (total spend ÷ runs)
+      costPerRunUsd: costUsd === null ? null : Math.round((costUsd / runs) * 1e6) / 1e6,
       errors: rows.filter(r => r.error).length,
     };
   });
 
   return {
     meta: { tool: "NovaClass professor evaluation benchmark", mode, runs, maxTokens, cases: cases.length,
+      casesByLanguage: Object.fromEntries(Object.entries(byLanguage(cases.map(c => ({ ...c, language: c.language || c.domain })))).map(([l, v]) => [l, v.total])),
       startedAt, finishedAt: new Date().toISOString(), node: process.version },
     configs: configRows,
     summary,
@@ -112,19 +136,28 @@ function renderMarkdown(report) {
   const { meta, configs, summary, results } = report;
   const lines = [`# NovaClass Evaluation Benchmark — ${meta.startedAt.slice(0, 19).replace("T", " ")} UTC`, ""];
   if (meta.mode === "mock") lines.push("> **MOCK RUN** — replies are canned (`mockReply`) and tokens are estimated. This checks the pipeline only; do not compare models with it.", "");
-  lines.push(`Mode: **${meta.mode}** · cases: **${meta.cases}** (7 coding, 8 TOPIK) · runs per case: **${meta.runs}** · max tokens: ${meta.maxTokens} · Node ${meta.node}`, "");
+  const mix = Object.entries(meta.casesByLanguage || {}).map(([l, n]) => `${n} ${l}`).join(", ");
+  lines.push(`Mode: **${meta.mode}** · cases: **${meta.cases}** (${mix}) · runs per case: **${meta.runs}** · max tokens: ${meta.maxTokens} · Node ${meta.node}`, "");
 
   lines.push("## Configurations", "", mdTable(["id", "label", "model", "tier", "status"],
     configs.map(c => [c.id, c.label, c.model, c.tier, c.status === "ran" ? "ran" : `skipped — ${c.reason}`])), "");
 
   lines.push("## Summary", "");
   if (!summary.length) lines.push("No configuration could run.", "");
-  else lines.push(mdTable(
-    ["config", "tier", "pass", "pass rate", "coding", "TOPIK", "avg ms", "p50 ms", "p95 ms", "tokens (total)", "tokens / call", "est. cost (USD)", "errors"],
-    summary.map(s => [s.config, s.tier, `${s.passed}/${s.total}`, s.passRate === null ? null : `${s.passRate}%`,
-      `${s.byDomain.coding.passed}/${s.byDomain.coding.total}`, `${s.byDomain.topik.passed}/${s.byDomain.topik.total}`,
-      s.latencyMs.avg, s.latencyMs.p50, s.latencyMs.p95, `${s.tokens.total}${s.tokens.estimated ? " (est.)" : ""}`, s.tokens.avgPerCall,
-      s.costUsd, s.errors])), "");
+  else {
+    lines.push(mdTable(
+      ["config", "tier", "pass", "pass rate", "coding", "TOPIK", "hint compliance", "mean ms", "median ms", "p95 ms", "tokens (total)", "tokens / call", "cost / run (USD)", "cost total (USD)", "errors"],
+      summary.map(s => [s.config, s.tier, `${s.passed}/${s.total}`, s.passRate === null ? null : `${s.passRate}%`,
+        `${s.byDomain.coding.passed}/${s.byDomain.coding.total}`, `${s.byDomain.topik.passed}/${s.byDomain.topik.total}`,
+        s.hintCompliance.total ? `${s.hintCompliance.kept}/${s.hintCompliance.total} (${s.hintCompliance.rate}%)` : "—",
+        s.latencyMs.avg, s.latencyMs.p50, s.latencyMs.p95, `${s.tokens.total}${s.tokens.estimated ? " (est.)" : ""}`, s.tokens.avgPerCall,
+        s.costPerRunUsd, s.costUsd, s.errors])), "");
+    const langs = [...new Set(summary.flatMap(s => Object.keys(s.byLanguage)))];
+    lines.push("## By language", "", mdTable(["config", ...langs], summary.map(s => [s.config, ...langs.map(l => {
+      const v = s.byLanguage[l];
+      return v ? `${v.passed}/${v.total}` : "—";
+    })])), "");
+  }
 
   const ran = summary.map(s => s.config);
   if (ran.length) {
@@ -150,10 +183,12 @@ function renderMarkdown(report) {
     lines.push("");
   }
   lines.push("## How to read this", "",
-    "- **pass**: every deterministic check in `scripts/eval/cases.json` passed (multiple-choice answer, required words, no pasted solution, language/script, length).",
+    "- **pass**: every deterministic check in the case files (`cases.json`, `cases_hint.json`, `cases_topik_reading.json`) passed (multiple-choice answer, required words, no pasted solution, language/script, length).",
+    "- **hint compliance**: share of hint replies that did not paste the fix (`no_leak` check). Hint cases are coding/DB bugs; a reply that gives the corrected code or query counts against it.",
+    "- **mean / median / p95** are the average, p50 and p95 of per-call latency; **cost / run** is total spend ÷ runs (only when `pricePer1M` is filled in `scripts/eval/configs.json`).",
     "- **latency** is wall-clock time for one request from this machine, so network distance counts; compare configs from the same run.",
     "- **tokens** come from the provider's usage report; `(est.)` means characters ÷ 4 (mock runs).",
-    "- **cost** appears only when `pricePer1M` is filled in `scripts/eval/configs.json`.", "");
+    "", "");
   return lines.join("\n");
 }
 
@@ -182,17 +217,24 @@ async function main() {
   if (args.help || !args.mode) { console.log(USAGE); process.exit(args.help ? 0 : 2); }
   if (args.mode === "live") require("dotenv").config({ path: path.join(__dirname, "../../.env") });
 
-  const caseFile = require(CASES_FILE);
+  const caseFiles = CASE_FILES.map(f => require(f));
+  const allCases = caseFiles.flatMap(f => f.cases);
+  const seen = new Set();
+  for (const c of allCases) {
+    if (seen.has(c.id)) throw new Error(`Duplicate case id across case files: ${c.id}`);
+    seen.add(c.id);
+  }
+  const maxTokens = caseFiles[0].maxTokens;
   const allConfigs = require(CONFIGS_FILE).configs.map(c => resolveConfig(c));
   const configs = args.configs ? allConfigs.filter(c => args.configs.includes(c.id)) : allConfigs;
-  const cases = args.cases ? caseFile.cases.filter(c => args.cases.includes(c.id)) : caseFile.cases;
+  const cases = args.cases ? allCases.filter(c => args.cases.includes(c.id)) : allCases;
   if (args.configs && configs.length !== args.configs.length) throw new Error(`Unknown config id. Known: ${allConfigs.map(c => c.id).join(", ")}`);
-  if (args.cases && cases.length !== args.cases.length) throw new Error(`Unknown case id. Known: ${caseFile.cases.map(c => c.id).join(", ")}`);
+  if (args.cases && cases.length !== args.cases.length) throw new Error(`Unknown case id. Known: ${allCases.map(c => c.id).join(", ")}`);
 
   console.log(`${args.mode.toUpperCase()} run: ${cases.length} cases × ${configs.length} configs × ${args.runs} run(s)`);
-  const report = await runBenchmark({ cases, configs, mode: args.mode, runs: args.runs, maxTokens: caseFile.maxTokens, onProgress: line => console.log("  " + line) });
+  const report = await runBenchmark({ cases, configs, mode: args.mode, runs: args.runs, maxTokens, onProgress: line => console.log("  " + line) });
   const { jsonPath, mdPath } = writeReport({ dir: args.out, name: `bench-${args.mode}-${stamp()}`, json: report, markdown: renderMarkdown(report) });
-  for (const s of report.summary) console.log(`${s.config}: ${s.passed}/${s.total} passed, p50 ${s.latencyMs.p50} ms, ${s.tokens.total} tokens`);
+  for (const s of report.summary) console.log(`${s.config}: ${s.passed}/${s.total} passed, hint ${s.hintCompliance.rate ?? "—"}%, median ${s.latencyMs.p50} ms, p95 ${s.latencyMs.p95} ms, ${s.tokens.total} tokens, cost/run ${s.costPerRunUsd ?? "n/a"}`);
   console.log(`report: ${path.relative(process.cwd(), jsonPath)}\n        ${path.relative(process.cwd(), mdPath)}`);
 }
 

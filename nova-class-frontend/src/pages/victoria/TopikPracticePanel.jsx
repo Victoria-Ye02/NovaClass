@@ -2,6 +2,7 @@ import { useState } from "react";
 import { GuideContent, ExplanationContent } from "./TopikStudyParts";
 import { t } from "./topikStyles";
 import { practiceFocus } from "./useTopikPractice";
+import Icon from "../../components/Icon";
 
 // What the K_MATE sidebar holds for TOPIK practice: the practice settings (question type, difficulty, explanation
 // language), the Strategy Guide of the chosen type, and the student's weak points. The quiz itself opens in the
@@ -85,7 +86,7 @@ export default function TopikPracticePanel({ practice, onPractice }) {
               </div>
             );
           })}
-          <button style={p.allBtn} onClick={() => onPractice(weak.weaknesses.slice(0, 4).map(practiceFocus))}>🎯 Practice my weak points</button>
+          <button style={p.allBtn} onClick={() => onPractice(weak.weaknesses.slice(0, 4).map(practiceFocus))}><Icon name="target" size="1em" /> Practice my weak points</button>
         </Section>
       )}
     </div>
@@ -102,13 +103,13 @@ const p = {
   select: { width: "100%", marginTop: "8px", padding: "7px 8px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "12.5px" },
   chips: { display: "flex", flexWrap: "wrap", gap: "5px" },
   chip: { padding: "5px 9px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "12px", cursor: "pointer", textAlign: "left" },
-  chipOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff", fontWeight: 700 },
+  chipOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700 },
   ko: { marginLeft: "5px", fontSize: "10.5px", opacity: 0.7 },
   weakItem: { borderTop: "1px solid var(--border)", padding: "7px 0" },
   weakName: { display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", padding: 0, color: "var(--text)", fontWeight: 600, fontSize: "12.5px", cursor: "pointer", lineHeight: 1.4 },
   weakRow: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginTop: "3px" },
-  examChip: { display: "inline-block", marginLeft: "6px", padding: "1px 7px", borderRadius: "999px", background: "rgba(59,55,204,.12)", color: "var(--primary)", fontSize: "10.5px", fontWeight: 700 },
+  examChip: { display: "inline-block", marginLeft: "6px", padding: "1px 7px", borderRadius: "999px", background: "var(--primary-tint)", color: "var(--primary-text)", fontSize: "10.5px", fontWeight: 700 },
   practiceBtn: { padding: "3px 10px", borderRadius: "8px", border: "1px solid var(--border)", background: "transparent", color: "var(--primary)", fontWeight: 700, fontSize: "12px", cursor: "pointer" },
   explainBox: { padding: "6px 2px 4px 14px" },
-  allBtn: { width: "100%", marginTop: "8px", padding: "8px 10px", borderRadius: "10px", border: "none", background: "var(--primary)", color: "#fff", fontWeight: 700, fontSize: "12.5px", cursor: "pointer" },
+  allBtn: { width: "100%", marginTop: "8px", padding: "8px 10px", borderRadius: "10px", border: "none", background: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700, fontSize: "12.5px", cursor: "pointer" },
 };

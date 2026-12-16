@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../LanguageContext";
 import API from "../../services/api";
+import Icon from "../../components/Icon";
 
 // A teacher gives a recording of their own voice (and says they allow it); the lessons of their classes are then read in that voice.
 export default function TeacherVoiceCard({ cardStyle, titleStyle }) {
@@ -95,7 +96,7 @@ export default function TeacherVoiceCard({ cardStyle, titleStyle }) {
 
   return (
     <div style={cardStyle} data-testid="teacher-voice">
-      <h3 style={titleStyle}>🎙️ {t("voiceTitle")}</h3>
+      <h3 style={titleStyle}><Icon name="microphone" size="1em" /> {t("voiceTitle")}</h3>
       <p style={v.text}>{t("voiceIntro")}</p>
       {status?.hasVoice && (
         <div style={v.active}>
@@ -136,7 +137,7 @@ const v = {
   recHint: { margin: "0 0 8px", fontSize: "13px", fontWeight: 600, color: "var(--danger)" },
   file: { width: "100%", fontSize: "13px", color: "var(--text)" },
   consent: { display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "13px", lineHeight: 1.5, color: "var(--text)", marginBottom: "14px" },
-  btn: { width: "100%", padding: "11px", border: "none", borderRadius: "10px", background: "var(--primary)", color: "#fff", fontSize: "14px", fontWeight: 700, cursor: "pointer" },
+  btn: { width: "100%", padding: "11px", border: "none", borderRadius: "10px", background: "var(--primary)", color: "var(--primary-ink)", fontSize: "14px", fontWeight: 700, cursor: "pointer" },
   btnOff: { opacity: 0.5, cursor: "not-allowed" },
   message: { marginTop: "12px", fontSize: "13px", fontWeight: 600 },
 };

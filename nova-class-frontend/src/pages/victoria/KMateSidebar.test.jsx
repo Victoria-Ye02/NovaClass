@@ -18,10 +18,10 @@ beforeEach(() => { vi.stubGlobal("localStorage", memoryStorage({ nova_name: "Vic
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("K_MATE sidebar", () => {
-  it("opens and closes with the ☰ button, and remembers the choice", () => {
+  it("opens and closes with the button, and remembers the choice", () => {
     show();
     const button = screen.getByRole("button", { name: "coachCollapse" });
-    expect(button.textContent).toBe("☰");
+    expect(button.textContent).toBe("");
     expect(screen.getByText("Nova Class")).toBeTruthy();                       // open: brand and name are shown
     expect(screen.getByText("Victoria")).toBeTruthy();
 

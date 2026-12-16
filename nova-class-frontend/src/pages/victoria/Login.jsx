@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../../services/api";
+import Icon from "../../components/Icon";
 
 // The Google client ID comes from VITE_GOOGLE_CLIENT_ID so that it is the same one the backend checks (GOOGLE_CLIENT_ID) in every
 // environment; it is public, but a different value per environment must not be a code change. Read when needed (not at import time).
@@ -182,8 +183,8 @@ export default function Login() {
             A sophisticated ecosystem designed for academic precision and administrative excellence.
           </p>
           <div style={s.badges}>
-            <span style={s.badge}>✦ Precision Learning</span>
-            <span style={s.badge}>🛡 Secure Access</span>
+            <span style={s.badge}><Icon name="sparkling" size="1em" /> Precision Learning</span>
+            <span style={s.badge}><Icon name="shield" size="1em" /> Secure Access</span>
           </div>
         </div>
       </div>
@@ -207,8 +208,8 @@ export default function Login() {
           </div>
 
           {/* Error / Success */}
-          {error   && <div style={s.errorBox}>⚠️ {error}</div>}
-          {success && <div style={s.successBox}>✅ {success}</div>}
+          {error   && <div style={s.errorBox}><Icon name="alert" size="1em" /> {error}</div>}
+          {success && <div style={s.successBox}><Icon name="check-circle" size="1em" /> {success}</div>}
 
           {/* Login Form */}
           {tab === "login" && (
@@ -216,7 +217,7 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>Email / ID</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>👤</span>
+                  <span style={s.inputIcon}><Icon name="user" size="1em" /></span>
                   <input
                     style={{ ...s.input, ...(error ? s.inputError : {}) }}
                     type="text" autoComplete="username" placeholder="Enter your email or ID"
@@ -227,14 +228,14 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>Password</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>🔒</span>
+                  <span style={s.inputIcon}><Icon name="lock" size="1em" /></span>
                   <input
                     style={{ ...s.input, ...(error ? s.inputError : {}) }}
                     type={showPass ? "text" : "password"} placeholder="••••••••"
                     value={password} onChange={e => setPass(e.target.value)} required
                   />
                   <span style={s.eyeIcon} onClick={() => setShowPass(!showPass)}>
-                    {showPass ? "🙈" : "👁"}
+                    <Icon name={showPass ? "eye-off" : "eye"} size={18} />
                   </span>
                 </div>
               </div>
@@ -250,7 +251,7 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>Full Name</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>👤</span>
+                  <span style={s.inputIcon}><Icon name="user" size="1em" /></span>
                   <input style={s.input} type="text" placeholder="Your name"
                     value={name} onChange={e => setName(e.target.value)} required />
                 </div>
@@ -258,7 +259,7 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>Email</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>✉️</span>
+                  <span style={s.inputIcon}><Icon name="mail" size="1em" /></span>
                   <input style={s.input} type="email" placeholder="your@email.com"
                     value={email} onChange={e => setEmail(e.target.value)} required />
                 </div>
@@ -266,7 +267,7 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>ID (at least 6 characters)</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>🆔</span>
+                  <span style={s.inputIcon}><Icon name="id-card" size="1em" /></span>
                   <input style={s.input} type="text" autoComplete="username"
                     placeholder="Choose an ID for logging in" minLength={6}
                     value={username} onChange={e => setUsername(e.target.value)} required />
@@ -275,7 +276,7 @@ export default function Login() {
               <div style={s.field}>
                 <label style={s.label}>Password</label>
                 <div style={s.inputWrap}>
-                  <span style={s.inputIcon}>🔒</span>
+                  <span style={s.inputIcon}><Icon name="lock" size="1em" /></span>
                   <input style={s.input} type="password" placeholder="••••••••"
                     value={password} onChange={e => setPass(e.target.value)} required />
                 </div>
@@ -289,7 +290,7 @@ export default function Login() {
           <div style={s.divider}><span>or continue with</span></div>
           {googleError && (
             <div style={s.errorBox}>
-              ⚠️ {googleError}
+              <Icon name="alert" size="1em" /> {googleError}
               {googleLoadFailed && (
                 <button type="button" style={s.retryBtn} onClick={() => { setGoogleError(""); setGoogleLoadFailed(false); setGoogleAttempt(n => n + 1); }}>
                   Try again
@@ -297,7 +298,7 @@ export default function Login() {
               )}
             </div>
           )}
-          {googleClientId() ? <div ref={googleBtnRef} style={s.googleBtnSlot} /> : <div style={s.errorBox}>⚠️ Google sign-in is not set up (VITE_GOOGLE_CLIENT_ID is missing).</div>}
+          {googleClientId() ? <div ref={googleBtnRef} style={s.googleBtnSlot} /> : <div style={s.errorBox}><Icon name="alert" size="1em" /> Google sign-in is not set up (VITE_GOOGLE_CLIENT_ID is missing).</div>}
         </div>
       </div>
     </div>
@@ -354,7 +355,7 @@ const s = {
   },
   inputError: { borderColor: "#ef4444" },
   signInBtn: {
-    width: "100%", padding: "13px", background: "var(--primary)", color: "#fff",
+    width: "100%", padding: "13px", background: "var(--primary)", color: "var(--primary-ink)",
     borderRadius: "10px", fontSize: "15px", fontWeight: 700, border: "none",
     marginTop: "8px", transition: "background 0.2s",
   },

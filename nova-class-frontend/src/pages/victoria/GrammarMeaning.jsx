@@ -9,6 +9,7 @@ import VocabList from "./VocabList";
 import IdiomNotebook from "./IdiomNotebook";
 import { ExplainButton, ExplainPanel } from "./GrammarExplain";
 import PlayButton from "./PlayButton";
+import Icon from "../../components/Icon";
 
 // TOPIK Hub › Grammar & Meaning. At the top a [읽기] / [듣기] / [쓰기] switch (the TOPIK skill); each skill's dropdown picks
 // one of the study lists that help with it: core grammar cards, similar-grammar pairs, vocabulary or idioms & proverbs.
@@ -30,10 +31,23 @@ function SpeedToggle({ speed, onChange }) {
   const seg = on => ({ ...g.miniTab, ...(on ? g.miniTabOn : {}) });
   return (
     <div style={{ ...g.tabRow, margin: "0 0 14px", alignItems: "center" }} role="group" aria-label="Audio speed">
-      <span style={g.speedLabel} aria-hidden="true">🔊 {ui.speed}</span>
+      <span style={g.speedLabel} aria-hidden="true"><Icon name="volume" size="1em" /> {ui.speed}</span>
       <button type="button" style={seg(speed === "normal")} aria-pressed={speed === "normal"} onClick={() => onChange("normal")}>{ui.normal}</button>
       <button type="button" style={seg(speed === "slow")} aria-pressed={speed === "slow"} onClick={() => onChange("slow")}>{ui.slow}</button>
     </div>
+  );
+}
+
+// An example sentence with its grammar part (`focus`) marked. Without a focus, or when it is not in the sentence, the plain text.
+function FocusedSentence({ text, focus }) {
+  const at = focus ? text.indexOf(focus) : -1;
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark style={g.focus} data-testid="example-focus">{focus}</mark>
+      {text.slice(at + focus.length)}
+    </>
   );
 }
 
@@ -66,7 +80,7 @@ function CoreRow({ item, lang, speed }) {
           <div key={ex.ko} style={g.exRow}>
             <div style={{ flex: 1 }}>
               {ex.label && <span style={g.senseLabel}>{ex.label}</span>}
-              <p style={g.exKo}>{ex.ko}</p>
+              <p style={g.exKo}><FocusedSentence text={ex.ko} focus={ex.focus} /></p>
               <p style={g.exEn} data-testid="example-translation">{coreExample(item, i, lang)}</p>
             </div>
             <PlayButton text={ex.ko} speed={speed} />
@@ -131,12 +145,12 @@ function SimilarCard({ group, starred, onStar, speed, lang }) {
   return (
     <article style={g.acc} data-testid="similar-card">
       <div style={g.accRow}>
-        <button type="button" style={g.star} onClick={onStar} aria-pressed={starred} aria-label={starred ? "Remove from My Confusing Grammars" : "Save to My Confusing Grammars"} title="My Confusing Grammars">{starred ? "★" : "☆"}</button>
+        <button type="button" style={g.star} onClick={onStar} aria-pressed={starred} aria-label={starred ? "Remove from My Confusing Grammars" : "Save to My Confusing Grammars"} title="My Confusing Grammars"><Icon name={starred ? "star-filled" : "star"} size={18} /></button>
         <button type="button" style={g.accHead} onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label={group.title}>
           <span style={g.accTitle}>{group.title}</span>
           <span style={g.accDiff}>{diff}</span>
         </button>
-        <span style={{ ...g.chevron, transform: open ? "rotate(180deg)" : "none" }} aria-hidden="true">⌄</span>
+        <span style={{ ...g.chevron, transform: open ? "rotate(180deg)" : "none" }}><Icon name="chevron-down" size={18} /></span>
       </div>
 
       {open && (
@@ -288,37 +302,38 @@ export default function GrammarMeaning() {
 
 const g = {
   layout: { display: "flex", minHeight: "100vh", background: "var(--bg)" },
-  main: { marginLeft: "240px", flex: 1, minWidth: 0, padding: "24px 32px", boxSizing: "border-box" },
+  main: { marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, padding: "24px 32px", boxSizing: "border-box" },
   title: { margin: "0 0 16px", color: "var(--text)" },
   topRow: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "16px" },
   search: { flex: "0 1 300px", minWidth: "180px", padding: "9px 12px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "14px" },
   tabs: { display: "inline-flex", gap: "4px", padding: "4px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--surface)" },
   tab: { padding: "8px 22px", borderRadius: "9px", border: "none", background: "transparent", color: "var(--text-muted)", fontWeight: 600, fontSize: "14px", cursor: "pointer" },
-  tabOn: { background: "var(--primary)", color: "#fff" },
+  tabOn: { background: "var(--primary)", color: "var(--primary-ink)" },
   note: { maxWidth: "640px", margin: "0 0 14px", padding: "10px 14px", borderRadius: "10px", border: "1px dashed var(--border)", background: "var(--surface)", color: "var(--text-muted)", fontSize: "14px", lineHeight: 1.6 },
   select: { display: "block", width: "100%", maxWidth: "420px", padding: "10px 12px", marginBottom: "18px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "14px" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" },
   card: { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" },
-  no: { minWidth: "24px", height: "24px", borderRadius: "50%", background: "var(--primary)", color: "#fff", fontSize: "12px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" },
+  no: { minWidth: "24px", height: "24px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", fontSize: "12px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" },
   chev: { marginLeft: "auto", color: "var(--text-muted)", fontSize: "12px" },
   badges: { display: "flex", flexWrap: "wrap", gap: "6px", margin: "8px 0" },
-  badge: { padding: "2px 10px", borderRadius: "999px", background: "rgba(59,55,204,.12)", color: "var(--primary)", fontSize: "12px", fontWeight: 700 },
-  chip: { padding: "2px 10px", borderRadius: "999px", border: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "12px" },
-  rule: { margin: "8px 0", padding: "9px 12px", borderRadius: "10px", border: "1px dashed var(--border)", background: "var(--surface-alt, transparent)", color: "var(--text)", fontSize: "13px", lineHeight: 1.55 },
-  exRow: { display: "flex", alignItems: "flex-start", gap: "10px", marginTop: "8px", padding: "8px 10px", borderRadius: "10px", background: "var(--surface-alt, transparent)" },
+  badge: { padding: "2px 9px", borderRadius: "999px", background: "var(--primary-tint)", color: "var(--primary-text)", fontSize: "11.5px", fontWeight: 700 },
+  chip: { padding: "2px 9px", borderRadius: "999px", border: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "11.5px" },
+  rule: { margin: "0", padding: "7px 12px", borderRadius: "10px", border: "1px dashed var(--border)", background: "var(--surface-alt, transparent)", color: "var(--text)", fontSize: "13px", lineHeight: 1.55 },
+  exRow: { display: "flex", alignItems: "center", gap: "10px", marginTop: "6px", padding: "9px 12px", borderRadius: "10px", background: "var(--surface-alt, transparent)" },
   senseLabel: { display: "inline-block", marginBottom: "2px", color: "var(--text-muted)", fontSize: "11px", fontWeight: 700 },
-  exKo: { margin: 0, color: "var(--text)", fontWeight: 700, fontSize: "14px", lineHeight: 1.5 },
+  exKo: { margin: 0, color: "var(--text)", fontWeight: 700, fontSize: "14.5px", lineHeight: 1.5 },
+  focus: { background: "var(--primary-tint)", color: "var(--primary-text)", borderRadius: "4px", padding: "0 3px" },
   exEn: { margin: "2px 0 0", color: "var(--text-muted)", fontSize: "13px" },
-  pattern: { margin: "0 0 6px", color: "var(--primary)", fontSize: "17px" },
-  shortMeaning: { margin: "0 0 8px", color: "var(--text)", fontSize: "15px", fontWeight: 600 },
+  pattern: { margin: "0 0 6px", color: "var(--primary-text)", fontSize: "17px", fontWeight: 800 },
+  shortMeaning: { margin: "0 0 6px", color: "var(--text)", fontSize: "14px", fontWeight: 700 },
   meaning: { margin: "0 0 8px", color: "var(--text)", fontSize: "13.5px", lineHeight: 1.55 },
   example: { margin: "0", color: "var(--text)", fontSize: "13.5px", lineHeight: 1.6 },
   muted: { color: "var(--text-muted)", fontWeight: 400 },
   rowList: { display: "flex", flexDirection: "column", gap: "10px" },
-  row: { display: "flex", flexWrap: "wrap", gap: "16px 28px", alignItems: "flex-start", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "14px", padding: "16px 20px" },
-  colLeft: { flex: "1 1 200px", minWidth: 0 },
-  colMid: { flex: "1.4 1 260px", minWidth: 0 },
-  colRight: { flex: "1.8 1 300px", minWidth: 0 },
+  row: { display: "flex", flexWrap: "wrap", gap: "10px 16px", alignItems: "center", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "16px", padding: "14px 18px", boxShadow: "var(--shadow)" },
+  colLeft: { flex: ".9 1 180px", minWidth: 0 },
+  colMid: { flex: "1.25 1 240px", minWidth: 0 },
+  colRight: { flex: "1.45 1 280px", minWidth: 0 },
   rowTitle: { display: "flex", alignItems: "center", gap: "10px" },
   accList: { display: "flex", flexDirection: "column", gap: "10px" },
   acc: { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "14px", overflow: "hidden" },
@@ -334,14 +349,14 @@ const g = {
   translation: { margin: "10px 2px 0", color: "var(--text-muted)", fontSize: "14px", lineHeight: 1.6 },
   chipRow: { display: "flex", flexWrap: "wrap", gap: "8px", margin: "14px 0 10px" },
   chipBtn: { padding: "6px 14px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "13.5px", cursor: "pointer" },
-  chipBtnOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff", fontWeight: 700 },
+  chipBtnOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700 },
   noteLine: { margin: "4px 2px 0", color: "var(--text)", fontSize: "13px", lineHeight: 1.6 },
   star: { border: "none", background: "transparent", color: "#F59E0B", fontSize: "22px", cursor: "pointer", lineHeight: 1 },
   toolbar: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "10px", marginBottom: "16px" },
   tabRow: { display: "flex", flexWrap: "wrap", gap: "6px", margin: "10px 0" },
   speedLabel: { color: "var(--text-muted)", fontSize: "12.5px", fontWeight: 600, marginRight: "2px" },
   miniTab: { padding: "5px 12px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)", fontSize: "12.5px", cursor: "pointer" },
-  miniTabOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff", fontWeight: 700 },
+  miniTabOn: { background: "var(--primary)", borderColor: "var(--primary)", color: "var(--primary-ink)", fontWeight: 700 },
   nuance: { padding: "1px 9px", borderRadius: "999px", border: "1px solid", fontSize: "11.5px", fontWeight: 700 },
   trapBtn: { marginTop: "12px", padding: "8px 14px", borderRadius: "10px", border: "1px dashed var(--primary)", background: "transparent", color: "var(--primary)", fontWeight: 700, fontSize: "13px", cursor: "pointer" },
   quiz: { marginTop: "12px", padding: "12px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--surface-alt, transparent)" },

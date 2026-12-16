@@ -8,7 +8,7 @@ import QuizPassage from "./QuizPassage";
 import Icon from "../../components/Icon";
 import { MAX_NEW_PER_SET } from "./drillPlan";
 import {
-  DRILL_STAGES, STAGE_LABELS, MAX_REVIEW_ROUNDS,
+  DRILL_STAGES, STAGE_LABELS,
   afterCheck, canRepeat, clearSession, freshSession, goTo, loadSession, saveSession, sessionKey, stageDone, withList,
 } from "./drillSession";
 
@@ -231,8 +231,9 @@ export default function DrillFlow({ params, onExit, levelLabel, set = null, next
             {list.items.length ? `${STAGE_LABELS[stage]} ${list.items.length}문제 중 ${correct}개 정답`
               : stage === "review" ? "다시 연습할 새 문제를 찾지 못했어요" : "이번에는 풀 수 있는 새 문제가 없어요"}
           </p>
+          {done && list.items.length > 0 && <p className="sd-small" data-testid="drill-wrong-count">틀린 문제 {list.items.length - correct}개</p>}
           {stage === "variants" && !session.wrongIds.length && <p>틀린 문제가 없어 약점 반복은 건너뛰어요.</p>}
-          {repeat && <p>이번에도 틀린 문제가 있어요. 같은 유형을 한 번 더 풀 수 있어요 (최대 {MAX_REVIEW_ROUNDS}회).</p>}
+          {repeat && <p>이번에도 틀린 문제가 있어요. 모두 맞힐 때까지 같은 유형을 한 번 더 풀 수 있어요.</p>}
           <div className="sd-actions">
             {stage === "variants" && session.wrongIds.length > 0 && (
               <button type="button" className="sd-btn primary" onClick={() => move("review")}>② 틀린 유형 다시 풀기</button>

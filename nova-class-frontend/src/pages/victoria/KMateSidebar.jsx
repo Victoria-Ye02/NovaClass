@@ -4,7 +4,7 @@ import { useLang } from "../../LanguageContext";
 import { useTheme } from "../../ThemeContext";
 import Icon from "../../components/Icon";
 
-// The K_MATE page's own left bar: the ☰ button opens it and folds it down to a narrow strip, and the room in
+// The K_MATE page's own left bar: the button opens it and folds it down to a narrow strip, and the room in
 // the middle is for K_MATE's own tools (pass them as `children`). Dashboard / Classroom / Exam mode / Settings
 // sit at the bottom as icons. It follows the app's light / dark theme (the Homework Coach has its own dark one).
 const COLLAPSE_KEY = "kmate_topik_sidebar_collapsed";
@@ -53,7 +53,7 @@ export default function KMateSidebar({ children }) {
           aria-label={collapsed ? t("coachExpand") : t("coachCollapse")}
           aria-expanded={!collapsed}
           title={collapsed ? t("coachExpand") : t("coachCollapse")}
-        >☰</button>
+        ><Icon name="menu" size="1em" /></button>
         {!collapsed && <span style={k.brand}>Nova Class</span>}
       </div>
 
@@ -96,7 +96,7 @@ const k = {
   navRow: { display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", paddingTop: "10px", borderTop: "1px solid var(--border)" },
   navLink: { width: "38px", height: "38px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "10px", background: "var(--surface-alt)", border: "1px solid var(--border)" },
   foot: { display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", paddingTop: "4px" },
-  avatar: { width: "34px", height: "34px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, flexShrink: 0 },
+  avatar: { width: "34px", height: "34px", borderRadius: "50%", background: "var(--primary)", color: "var(--primary-ink)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, flexShrink: 0 },
   userName: { flex: 1, minWidth: 0, fontSize: "14px", fontWeight: 600, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   themeSwitch: { position: "relative", width: "32px", height: "18px", borderRadius: "9px", border: "none", background: "var(--border)", cursor: "pointer", flexShrink: 0, padding: 0 },
   themeKnob: { position: "absolute", top: "2px", width: "14px", height: "14px", borderRadius: "50%", background: "#fff", transition: "left .15s" },

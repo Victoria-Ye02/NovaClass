@@ -1,9 +1,9 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { useLang } from "../../LanguageContext";
 import API from "../../services/api";
 import { attachmentKind, isReadableCodeFile } from "./codeHomeworkAttachment";
-import { s, apiErrorMessage, loadSessions, saveSessions, newId } from "./coachShared";
-import { CoachSidebar } from "./CoachParts";
+import { s, apiErrorMessage, loadSessions, saveSessions, newId, readKey, writeKey, patchStoredSession, COACH_PATCHED } from "./coachShared";
+import Sidebar from "../../components/Sidebar";
 import CoachAssistantPanel from "./CoachAssistantPanel";
 import CoachNotebook from "./CoachNotebook";
 import { runCode, restartRuntimes, detectLanguage, canRun, askProgramInput, LANGUAGE_NAMES } from "./codeRunner";
@@ -12,17 +12,46 @@ function newCell(code = "") {
   return { id: newId(), code, result: null };
 }
 
-// A saved chat comes back with its last cell as it was left (code, output). The student
-// needs somewhere to write the next piece, so an empty cell always follows such a cell.
-function withEmptyCellAtEnd(cells) {
-  const last = cells[cells.length - 1];
-  return last && (last.code.trim() || last.result) ? [...cells, newCell()] : cells;
+// The chat that was open, so coming back to the page (from another page, or after a reload)
+// shows it again instead of an empty one.
+const ACTIVE_KEY = "kmate_coach_active_v1";
+
+// What a finished "start" does to a saved chat; used when the answer arrives after the page
+// was left (or another chat was opened), so it still lands in the chat it was asked in.
+function startedSession(saved, { fullHomework, data, asNew, guide }) {
+  let next = { ...saved, homework: fullHomework, lesson: data.lesson, coach: data.coach, chat: [...(saved.chat || []), guide] };
+  if (asNew) {
+    const earlier = saved.problems || [];
+    next = {
+      ...next,
+      problems: [...earlier, { id: newId(), homework: saved.homework, lesson: saved.lesson, coach: saved.coach, history: saved.history || [], trace: saved.trace || null, review: null, solved: Boolean(saved.solved) }],
+      solved: false, history: [], trace: null, wrongStreak: 0,
+      cells: [...(saved.cells || []).filter(cl => cl.code.trim() || cl.result).map(cl => (cl.old ? cl : { ...cl, old: true, problemNo: earlier.length + 1, verdict: null })), newCell()],
+    };
+  }
+  return next;
 }
 
-// When `ranId` is the last cell and has code, put `spare` (an empty cell) after it.
-function withTrailingCell(cells, ranId, spare) {
-  const index = cells.findIndex(c => c.id === ranId);
-  return index === cells.length - 1 && cells[index].code.trim() ? [...cells, spare] : cells;
+function mergeCells(group, extra) {
+  if (group.length === 1) return { ...group[0], ...extra };
+  const code = group.map(c => c.code).filter(c => c.trim()).join("\n\n");
+  const ran = [...group].reverse().find(c => c.result);
+  return { ...newCell(code), ...extra, ...(ran ? { result: ran.result } : {}) };
+}
+
+// Every problem has ONE code card: the newest problem's cell (no `old`), and one `old` cell per
+// earlier problem (`problemNo`), shown when that problem's page is open. Chats saved when the
+// notebook had several cells per problem are merged. Old cells without a number belong to the
+// most recent earlier problem.
+function oneCellPerProblem(cells, earlierCount) {
+  const out = [];
+  for (let no = 1; no <= earlierCount; no++) {
+    const group = cells.filter(c => c.old && (c.problemNo || earlierCount) === no);
+    if (group.length) out.push(mergeCells(group, { old: true, problemNo: no }));
+  }
+  const current = cells.filter(c => !c.old);
+  out.push(current.length ? mergeCells(current, {}) : newCell());
+  return out;
 }
 
 // Colab-style coach: a notebook of code cells on the left (write, run, see the
@@ -33,8 +62,11 @@ export default function CodeHomeworkCoach({ header }) {
   const [homework, setHomework] = useState("");
   const [attachment, setAttachment] = useState(null);
   const [cells, setCells] = useState(() => [newCell()]);
-  // The cell that just appeared after a run; it takes the cursor so the student can keep typing.
-  const [focusCellId, setFocusCellId] = useState("");
+  // Bumped to put the cursor back in the code card (after a run, a new problem, a file).
+  const [focusRequest, setFocusRequest] = useState(0);
+  const refocus = () => setFocusRequest(n => n + 1);
+  // The problem page open in the coach panel (null = the newest); the code card follows it.
+  const [viewProblem, setViewProblem] = useState(null);
   const [runningId, setRunningId] = useState("");
   const [loadingPython, setLoadingPython] = useState(false);
   const [lesson, setLesson] = useState(null);
@@ -45,6 +77,9 @@ export default function CodeHomeworkCoach({ header }) {
   const [problems, setProblems] = useState([]);
   const [checkingId, setCheckingId] = useState("");
   const [wrongStreak, setWrongStreak] = useState(0);
+  // The newest problem was judged correct by its last check (earlier problems keep their own `solved`).
+  // A solved problem gets no more hints; a later wrong check clears it.
+  const [solved, setSolved] = useState(false);
   const [trace, setTrace] = useState(null);
   const [review, setReview] = useState(null);
   const [chat, setChat] = useState([]);
@@ -57,9 +92,13 @@ export default function CodeHomeworkCoach({ header }) {
   const [sessions, setSessions] = useState(loadSessions);
   const [activeId, setActiveId] = useState(newId);
   const dirtyRef = useRef(false);
+  const mountedRef = useRef(true);
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
 
   // Cells written for an earlier problem (`old`) stay visible but are never sent to the coach.
-  const allCode = cells.filter(cell => !cell.old).map(cell => cell.code).filter(code => code.trim()).join("\n\n");
+  const currentCell = cells.find(cell => !cell.old) || cells[cells.length - 1];
+  const allCode = currentCell?.old ? "" : (currentCell?.code || "");
 
   // The language follows what is asked and what is written: each cell's own code
   // wins, then the language the coach read from the homework, then Python.
@@ -77,9 +116,9 @@ export default function CodeHomeworkCoach({ header }) {
   const busy = Boolean(loading) || asking || Boolean(runningId);
 
   function buildEntry() {
-    const firstQuestion = chat.find(m => m.role === "user")?.text || homework || "…";
+    const firstQuestion = chat.find(m => m.role === "user")?.text || homework || cells.find(cl => cl.code.trim())?.code.trim().split("\n")[0] || "…";
     const title = firstQuestion.replace(/\s+/g, " ").slice(0, 48);
-    return { id: activeId, title, updatedAt: Date.now(), homework, cells, wrongStreak, lesson, coach, history, problems, trace, chat };
+    return { id: activeId, title, updatedAt: Date.now(), homework, cells, wrongStreak, solved, lesson, coach, history, problems, trace, chat };
   }
 
   function upsertSession(entry) {
@@ -99,8 +138,61 @@ export default function CodeHomeworkCoach({ header }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson, coach, trace, history, problems, chat, cells]);
 
+  const hasContent = () => Boolean(lesson || chat.length || cells.some(cl => cl.code.trim()));
   function leaveCurrentChat() {
-    if (lesson || chat.length) upsertSession(buildEntry());
+    if (hasContent()) upsertSession(buildEntry());
+  }
+
+  // Coming back to the page reopens the chat that was open (before the first paint, no flash).
+  useLayoutEffect(() => {
+    const last = readKey(ACTIVE_KEY);
+    const found = last && sessions.find(x => x.id === last);
+    if (found) applySession(found);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { writeKey(ACTIVE_KEY, activeId); }, [activeId]);
+
+  // Leaving the page (another page, reload, closing the tab) saves the chat as it is, typed code
+  // included, even if nothing was run or asked since the last save.
+  const saveNowRef = useRef(() => {});
+  saveNowRef.current = () => {
+    if (!hasContent()) return;
+    const entry = buildEntry();
+    saveSessions([entry, ...loadSessions().filter(x => x.id !== entry.id)]);
+  };
+  useEffect(() => {
+    mountedRef.current = true;
+    const onUnload = () => saveNowRef.current();
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener("beforeunload", onUnload);
+      saveNowRef.current();
+    };
+  }, []);
+
+  // An answer for this chat that arrived while the page was closed is shown when it lands.
+  useEffect(() => {
+    const onPatched = event => {
+      if (event.detail !== activeIdRef.current) return;
+      const found = loadSessions().find(x => x.id === event.detail);
+      setSessions(loadSessions());
+      if (found) applySession(found);
+    };
+    window.addEventListener(COACH_PATCHED, onPatched);
+    return () => window.removeEventListener(COACH_PATCHED, onPatched);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // True when an answer belongs to a chat that is no longer on screen (page left, or another chat opened).
+  const awayFrom = id => !mountedRef.current || activeIdRef.current !== id;
+  function patchSession(id, change) {
+    if (!mountedRef.current) { patchStoredSession(id, change); return; }
+    setSessions(prev => {
+      const next = prev.map(x => (x.id === id ? change(x) : x));
+      saveSessions(next);
+      return next;
+    });
   }
 
   function resetChat() {
@@ -116,6 +208,7 @@ export default function CodeHomeworkCoach({ header }) {
     setTrace(null);
     setChat([]);
     setWrongStreak(0);
+    setSolved(false);
     setAskError("");
     setError("");
     restartRuntimes();
@@ -130,11 +223,16 @@ export default function CodeHomeworkCoach({ header }) {
     if (session.id === activeId) return;
     leaveCurrentChat();
     restartRuntimes();
+    applySession(session);
+  }
+
+  function applySession(session) {
     setActiveId(session.id);
     setHomework(session.homework || "");
     setAttachment(null);
-    setCells(withEmptyCellAtEnd(session.cells?.length ? session.cells : [newCell(session.code || "")]));
+    setCells(oneCellPerProblem(session.cells?.length ? session.cells : [newCell(session.code || "")], (session.problems || []).length));
     setWrongStreak(session.wrongStreak || 0);
+    setSolved(Boolean(session.solved));
     setLesson(session.lesson || null);
     setCoach(session.coach || null);
     setHistory(session.history || []);
@@ -158,7 +256,9 @@ export default function CodeHomeworkCoach({ header }) {
   // ---- notebook ----------------------------------------------------------
   function changeCode(id, code) {
     // a verdict belongs to the code that produced it, so editing clears it
-    setCells(prev => prev.map(cell => (cell.id === id ? { ...cell, code, verdict: null } : cell)));
+    setCells(prev => (prev.some(cell => cell.id === id)
+      ? prev.map(cell => (cell.id === id ? { ...cell, code, verdict: null } : cell))
+      : [...prev, { ...shownCell, code }]));                  // an earlier problem that had no code yet
   }
 
   // Judges the notebook right after a run: right or wrong, where, why, and a
@@ -170,7 +270,7 @@ export default function CodeHomeworkCoach({ header }) {
     // cells marked before problem numbers were stored belong to the most recent earlier problem
     const earlier = problems[(cell.problemNo || problems.length) - 1];
     if (!earlier?.homework) return null;
-    return { homework: earlier.homework, code: cell.code, current: false };
+    return { homework: earlier.homework, code: cell.code, current: false, index: (cell.problemNo || problems.length) - 1 };
   }
 
   async function checkRun(cellId, scope, run) {
@@ -180,7 +280,9 @@ export default function CodeHomeworkCoach({ header }) {
       // every wrong run in a row earns a more specific hint (levels 1 to 3)
       const { data } = await callCoach({ homework: scope.homework, code: scope.code, action: "check", run, attempt: scope.current ? wrongStreak + 1 : 1 });
       dirtyRef.current = true;
-      if (scope.current) setWrongStreak(data.check.isCorrect ? 0 : wrongStreak + 1);
+      const right = Boolean(data.check?.isCorrect);
+      if (scope.current) { setWrongStreak(right ? 0 : wrongStreak + 1); setSolved(right); }
+      else setProblems(prev => prev.map((pr, i) => (i === scope.index ? { ...pr, solved: right } : pr)));
       setCells(prev => prev.map(c => (c.id === cellId ? { ...c, verdict: data.check } : c)));
     } catch (err) {
       setError(apiErrorMessage(err));
@@ -199,50 +301,12 @@ export default function CodeHomeworkCoach({ header }) {
     setRunningId(id);
     const result = await execute(cell);
     dirtyRef.current = true;
-    // Like Colab: running the last cell opens a fresh one below it (only if there is not
-    // one already, so re-running while fixing an error doesn't pile up empty cells).
-    const next = newCell();
-    setCells(prev => withTrailingCell(prev.map(c => (c.id === id ? { ...c, result, verdict: null } : c)), id, next));
-    if (!cell.old) setFocusCellId(next.id);
+    // One card per problem: the output shows under it and the cursor goes back into the code.
+    // `ranCode`: an error mark is only shown while the code is still what produced it
+    setCells(prev => prev.map(c => (c.id === id ? { ...c, result: { ...result, ranCode: cell.code }, verdict: null } : c)));
     setRunningId("");
+    refocus();
     await checkRun(id, scopeOf(cell), runSummary(result));
-  }
-
-  async function runAll() {
-    if (busy) return;
-    setError("");
-    let last = null;
-    const outputs = [];
-    for (const cell of cells) {
-      if (cell.old || !cell.code.trim()) continue;
-      setRunningId(cell.id);
-      const result = await execute(cell);
-      dirtyRef.current = true;
-      setCells(prev => prev.map(c => (c.id === cell.id ? { ...c, result, verdict: null } : c)));
-      last = { id: cell.id, result };
-      outputs.push(result.output);
-      if (!result.ok) break;
-    }
-    setRunningId("");
-    if (last) {
-      const next = newCell();
-      setCells(prev => withTrailingCell(prev, last.id, next));
-      setFocusCellId(next.id);
-      await checkRun(last.id, { homework, code: allCode, current: true }, { ...runSummary(last.result), output: outputs.join("") });
-    }
-  }
-
-  // The student says which problem a cell belongs to (also fixes chats saved before cells were
-  // tied to a problem). The newest problem's cells are the "current" ones.
-  function assignCell(id, no) {
-    setCells(prev => prev.map(c => (c.id !== id ? c : no === problems.length + 1
-      ? { ...c, old: false, problemNo: undefined, verdict: null }
-      : { ...c, old: true, problemNo: no, verdict: null })));
-    dirtyRef.current = true;
-  }
-
-  function deleteCell(id) {
-    setCells(prev => (prev.length > 1 ? prev.filter(c => c.id !== id) : prev));
   }
 
   function restartRuntime() {
@@ -262,7 +326,9 @@ export default function CodeHomeworkCoach({ header }) {
     const kind = attachmentKind(file);
     if (isReadableCodeFile(file)) {
       const source = await file.text();
-      setCells(prev => (prev.every(c => !c.code.trim()) ? [{ ...prev[0], code: source }, ...prev.slice(1)] : [...prev, newCell(source)]));
+      // a code file goes into the one code card (after what is already there)
+      setCells(prev => prev.map(c => (c.old ? c : { ...c, code: c.code.trim() ? `${c.code.replace(/\s+$/, "")}\n\n${source}` : source, verdict: null })));
+      refocus();
       setAttachment({ file, kind, context: `Source file (${file.name}):\n${source.slice(0, 12000)}` });
     } else {
       setAttachment({ file, kind, context: "" });
@@ -301,6 +367,7 @@ export default function CodeHomeworkCoach({ header }) {
     }
     const userMessage = { id: newId(), role: "user", text: text || attachment?.file.name || "" };
     const sentAttachment = attachment;
+    const sentId = activeId;
     setChat(prev => [...prev, userMessage]);
     setAttachment(null);
     try {
@@ -308,16 +375,21 @@ export default function CodeHomeworkCoach({ header }) {
       // not sent (the first hint must be about the new problem), and the old problem is only
       // archived once the new one has really been set up.
       const { data } = await callCoach({ homework: fullHomework, code: asNew ? "" : allCode, action: "start" });
+      if (awayFrom(sentId)) {
+        patchSession(sentId, saved => startedSession(saved, { fullHomework, data, asNew, guide: { id: newId(), role: "assistant", answer: t("coachGuideReady") } }));
+        return asNew ? "new" : true;
+      }
       dirtyRef.current = true;
       if (asNew) {
-        setProblems(prev => [...prev, { id: newId(), homework, lesson, coach, history, trace, review }]);
+        setProblems(prev => [...prev, { id: newId(), homework, lesson, coach, history, trace, review, solved }]);
+        setSolved(false);
         setHistory([]);
         setReview(null);
         setTrace(null);
         setWrongStreak(0);
         const fresh = newCell();
         setCells(prev => [...prev.filter(c => c.code.trim() || c.result).map(c => (c.old ? c : { ...c, old: true, problemNo: problems.length + 1, verdict: null })), fresh]);
-        setFocusCellId(fresh.id);
+        refocus();
       }
       setHomework(fullHomework);
       setLesson(data.lesson);
@@ -325,6 +397,10 @@ export default function CodeHomeworkCoach({ header }) {
       setChat(prev => [...prev, { id: newId(), role: "assistant", answer: t("coachGuideReady") }]);
       return asNew ? "new" : true;
     } catch (err) {
+      if (awayFrom(sentId)) {
+        patchSession(sentId, saved => ({ ...saved, chat: (saved.chat || []).filter(m => m.id !== userMessage.id) }));
+        return false;
+      }
       setAskError(apiErrorMessage(err));
       setChat(prev => prev.filter(m => m.id !== userMessage.id));
       setAttachment(sentAttachment);
@@ -367,13 +443,23 @@ export default function CodeHomeworkCoach({ header }) {
     for (let i = 0; i < chat.length - 1; i++) {
       if (chat[i].role === "user" && chat[i + 1].role === "assistant") turns.push({ q: chat[i].text, a: chat[i + 1].answer });
     }
+    const sentId = activeId;
     setChat(prev => [...prev, userMessage]);
     try {
-      const { data } = await callCoach({ homework, code: allCode, action: "ask", question: text, chat: turns.slice(-3) });
+      const { data } = await callCoach({ homework, code: allCode, action: "ask", question: text, chat: turns.slice(-3), solved });
+      const reply = { id: newId(), role: "assistant", ...data.ask };
+      if (awayFrom(sentId)) {
+        patchSession(sentId, saved => ({ ...saved, chat: [...(saved.chat || []), reply] }));
+        return true;
+      }
       dirtyRef.current = true;
-      setChat(prev => [...prev, { id: newId(), role: "assistant", ...data.ask }]);
+      setChat(prev => [...prev, reply]);
       return true;
     } catch (err) {
+      if (awayFrom(sentId)) {
+        patchSession(sentId, saved => ({ ...saved, chat: (saved.chat || []).filter(m => m.id !== userMessage.id) }));
+        return false;
+      }
       setAskError(apiErrorMessage(err));
       setChat(prev => prev.filter(m => m.id !== userMessage.id));
       return false;
@@ -404,6 +490,10 @@ export default function CodeHomeworkCoach({ header }) {
 
   // Cells marked before problem numbers were stored belong to the most recent earlier problem.
   const cellProblem = c => c.problemNo || problems.length;
+  const viewIndex = Math.min(viewProblem ?? problems.length, problems.length);
+  const shownCell = viewIndex === problems.length
+    ? currentCell
+    : cells.find(c => c.old && cellProblem(c) === viewIndex + 1) || { id: `problem-${viewIndex + 1}`, code: "", result: null, old: true, problemNo: viewIndex + 1 };
   const codeOfProblem = index => cells
     .filter(c => (index === problems.length ? !c.old : c.old && cellProblem(c) === index + 1))
     .map(c => c.code).filter(c => c.trim()).join("\n\n");
@@ -419,6 +509,12 @@ export default function CodeHomeworkCoach({ header }) {
   // `onlyCode`: visualize just this code (the cell whose menu was used).
   async function runCoach(action, onlyCode, problemIndex = problems.length) {
     if (busy) return;
+    if (action === "hint") {
+      // no hint for a problem that is already solved, none while its check is still running,
+      // and none before there is a problem to hint at
+      if (!homework || checkingId) return;
+      if (solved) { setError(""); return; }
+    }
     const isCurrent = problemIndex === problems.length;
     const targetHomework = isCurrent ? homework : problems[problemIndex]?.homework || "";
     const targetCode = onlyCode ?? codeOfProblem(problemIndex);
@@ -454,42 +550,40 @@ export default function CodeHomeworkCoach({ header }) {
   }
 
   return (
-    <div style={{ display: "flex", height: "100vh", background: "#131417" }}>
-      <CoachSidebar
-        sessions={sessions}
-        activeId={activeId}
-        busy={busy}
-        onNew={newChat}
-        onOpen={openSession}
-        onDelete={deleteSession}
-      />
-      <main style={{ flex: 1, minWidth: 0, boxSizing: "border-box", height: "100vh", display: "flex", flexDirection: "column", padding: "24px 32px", background: "#131417" }}>
+    // Same frame as the TOPIK Tutor tab: the app sidebar (with this tab's chats), the same page
+    // padding and header, so switching tabs only swaps the content below the header.
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg)" }}>
+      <Sidebar chats={{
+        items: sessions.map(x => ({ id: x.id, title: x.title && x.title !== "…" ? x.title : t("sideNewChat") })),
+        activeId,
+        busy,
+        onNew: newChat,
+        onPick: id => { const found = sessions.find(x => x.id === id); if (found) openSession(found); },
+        onDelete: deleteSession,
+      }} />
+      <main style={{ marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, boxSizing: "border-box", height: "100vh", display: "flex", flexDirection: "column", padding: "34px 40px 14px" }}>
         {header}
         <div style={s.coachShell}>
           <section style={s.coachWorkPanel}>
             <CoachNotebook
-              cells={cells}
-              focusCellId={focusCellId}
+              cell={shownCell}
+              focusRequest={focusRequest}
               language={notebookLanguage}
               onCode={changeCode}
               onRun={runCell}
-              onRunAll={runAll}
-              onAdd={() => setCells(prev => [...prev, newCell()])}
-              onDelete={deleteCell}
+              onClearOutput={id => setCells(prev => prev.map(c => (c.id === id ? { ...c, result: null, verdict: null } : c)))}
               onRestart={restartRuntime}
+              note={loading ? t("coachPreparing") : !homework ? t("coachHomeworkRight") : problems.length ? t("coachOldCellNo").replace("{n}", viewIndex + 1) : ""}
               onHint={() => runCoach("hint")}
-              onAssign={assignCell}
-              problemCount={problems.length + 1}
               onVisualize={cell => runCoach("trace", cell.code, cell.old ? cellProblem(cell) - 1 : problems.length)}
               canCoach={Boolean(homework)}
+              solved={shownCell.old ? Boolean(problems[viewIndex]?.solved) : solved}
               coachBusy={Boolean(loading) || asking}
               runningId={runningId}
               loadingPython={loadingPython}
               checkingId={checkingId}
             />
 
-            {!homework && <div style={s.coachActions}><span style={s.nextStep}>{t("coachHomeworkRight")}</span></div>}
-            {loading && <div style={s.nextStep}>{t("coachPreparing")}</div>}
             {error && <div style={s.coachError}>{error}</div>}
           </section>
 
@@ -504,7 +598,9 @@ export default function CodeHomeworkCoach({ header }) {
             onRegenerate={regenerateLesson}
             regenerating={loading === "regenerate"}
             reveal={reveal}
+            onPageChange={setViewProblem}
             onNextHint={() => runCoach("hint")}
+            solved={solved}
             hintLoading={loading === "hint"}
             review={review}
             onReview={index => runCoach("review", undefined, index)}

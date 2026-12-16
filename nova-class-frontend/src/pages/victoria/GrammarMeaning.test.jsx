@@ -239,7 +239,7 @@ describe("Similar grammar accordion", () => {
     expect(cards[0].textContent).toContain("-(으)ㄴ/는 것 같다 ≈ -(으)ㄴ/는 듯하다 ≈ -나 보다 ≈ -(으)ㄴ/는 모양이다");
     expect(cards[0].textContent).toContain("-듯하다 is formal writing");
     expect(within(cards[0]).queryByTestId("swap-builder")).toBeNull();
-    expect(cards[0].querySelector("[aria-hidden]").textContent).toBe("⌄");
+    expect(cards[0].querySelector("svg.lucide-chevron-down")).toBeTruthy();
   });
 
   it("expanding shows one sentence with the grammar as a pill, and a chip for each grammar", () => {
@@ -494,7 +494,7 @@ describe("Vocabulary: rows, flashcards and saved words", () => {
 
   it("shows the three view modes and the level tabs", () => {
     openMeaning();
-    expect(within(screen.getByRole("group", { name: "View mode" })).getAllByRole("button").map(b => b.textContent)).toEqual(["📋 List View", "🗂️ Flashcard Mode", "⭐ Saved Words (0)"]);
+    expect(within(screen.getByRole("group", { name: "View mode" })).getAllByRole("button").map(b => b.textContent)).toEqual(["List View", "Flashcard Mode", "Saved Words (0)"]);
     expect(within(screen.getByRole("group", { name: "TOPIK level" })).getAllByRole("button")).toHaveLength(4);
   });
 
@@ -721,9 +721,9 @@ describe("Flashcard design and self-assessment", () => {
     const play = screen.getByRole("button", { name: "Play: 가입하다" });
     expect(play.textContent).toBe("Play Audio");
     const bookmark = screen.getByRole("button", { name: "Save 가입하다 to My Saved Words" });
-    expect(bookmark.textContent).toBe("☆ Bookmark");
+    expect(bookmark.textContent).toBe("Bookmark");
     fireEvent.click(bookmark);
-    expect(screen.getByRole("button", { name: "Remove 가입하다 from My Saved Words" }).textContent).toBe("★ Saved");
+    expect(screen.getByRole("button", { name: "Remove 가입하다 from My Saved Words" }).textContent).toBe("Saved");
   });
 
   it("the self-assessment buttons appear only when the card is flipped", () => {
@@ -731,8 +731,8 @@ describe("Flashcard design and self-assessment", () => {
     expect(screen.queryByTestId("self-assessment")).toBeNull();
     flip();
     const box = screen.getByTestId("self-assessment");
-    expect(within(box).getByRole("button", { name: "🔴 Review Later" })).toBeTruthy();
-    expect(within(box).getByRole("button", { name: "🟢 Got It!" })).toBeTruthy();
+    expect(within(box).getByRole("button", { name: "Review Later" })).toBeTruthy();
+    expect(within(box).getByRole("button", { name: "Got It!" })).toBeTruthy();
     fireEvent.click(screen.getByLabelText("Show the word"));
     expect(screen.queryByTestId("self-assessment")).toBeNull();
   });
@@ -740,16 +740,16 @@ describe("Flashcard design and self-assessment", () => {
   it("Got It! and Review Later are remembered, move to the next card and keep a tally", () => {
     openCards();
     flip();
-    fireEvent.click(screen.getByRole("button", { name: "🟢 Got It!" }));
+    fireEvent.click(screen.getByRole("button", { name: "Got It!" }));
     expect(screen.getByTestId("card-counter").textContent).toBe("2 / 100");           // moved on, front side first
     expect(screen.getByTestId("flashcard").dataset.flipped).toBe("false");
-    expect(screen.getByTestId("card-tally").textContent).toBe("🟢 1 got it");
+    expect(screen.getByTestId("card-tally").textContent).toBe("1 got it");
     flip();
-    fireEvent.click(screen.getByRole("button", { name: "🔴 Review Later" }));
+    fireEvent.click(screen.getByRole("button", { name: "Review Later" }));
     expect(JSON.parse(localStorage.getItem("topik_card_progress"))).toEqual({ "3:1": "got", "3:2": "later" });
     fireEvent.click(screen.getByRole("button", { name: /Previous/ }));
     fireEvent.click(screen.getByRole("button", { name: /Previous/ }));
-    expect(screen.getByLabelText("Show the meaning").textContent).toContain("🟢 Got it");   // the card shows its mark
+    expect(screen.getByLabelText("Show the meaning").textContent).toContain("Got it");   // the card shows its mark
   });
 
   it("the Review later deck holds only those cards, and a card marked Got It leaves it", () => {
@@ -759,11 +759,11 @@ describe("Flashcard design and self-assessment", () => {
     expect(screen.getByTestId("card-counter").textContent).toBe("1 / 2");
     expect(screen.getByTestId("flashcard").textContent).toContain("가능하다");
     flip();
-    fireEvent.click(screen.getByRole("button", { name: "🟢 Got It!" }));
+    fireEvent.click(screen.getByRole("button", { name: "Got It!" }));
     expect(screen.getByTestId("card-counter").textContent).toBe("1 / 1");
     expect(screen.getByTestId("flashcard").textContent).toContain("감동");
     flip();
-    fireEvent.click(screen.getByRole("button", { name: "🟢 Got It!" }));
+    fireEvent.click(screen.getByRole("button", { name: "Got It!" }));
     expect(screen.getByTestId("later-empty")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /All cards/ }));
     expect(screen.getByTestId("card-counter").textContent).toBe("1 / 100");
@@ -878,7 +878,7 @@ describe("Grammar & Meaning in Vietnamese", () => {
   it("the vocabulary list and flashcards are Vietnamese", () => {
     render(<GrammarMeaning />);
     fireEvent.click(screen.getAllByRole("tab")[1]);
-    expect(within(screen.getByRole("group", { name: "View mode" })).getAllByRole("button").map(b => b.textContent)).toEqual(["📋 Danh sách", "🗂️ Thẻ ghi nhớ", "⭐ Từ đã lưu (0)"]);
+    expect(within(screen.getByRole("group", { name: "View mode" })).getAllByRole("button").map(b => b.textContent)).toEqual(["Danh sách", "Thẻ ghi nhớ", "Từ đã lưu (0)"]);
     expect(screen.getByRole("button", { name: /Cấp 4/ })).toBeTruthy();
     expect(screen.getByRole("searchbox", { name: "Search vocabulary" }).placeholder).toBe("Tìm một từ hoặc nghĩa của nó");
     fireEvent.change(screen.getByRole("searchbox", { name: "Search vocabulary" }), { target: { value: "zzzz" } });
@@ -888,7 +888,7 @@ describe("Grammar & Meaning in Vietnamese", () => {
     expect(screen.getByTestId("card-level").textContent).toBe("Cấp 3");
     expect(screen.getByLabelText("Show the meaning").textContent).toContain("Nhấn để lật thẻ");
     expect(screen.getByRole("button", { name: /Trước/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Save 가입하다 to My Saved Words" }).textContent).toBe("☆ Lưu");
+    expect(screen.getByRole("button", { name: "Save 가입하다 to My Saved Words" }).textContent).toBe("Lưu");
     expect(screen.getByRole("button", { name: "Play: 가입하다" }).textContent).toBe("Phát âm thanh");
     fireEvent.click(screen.getByLabelText("Show the meaning"));
     expect(screen.getByTestId("self-assessment").textContent).toContain("Đã nhớ!");

@@ -30,6 +30,7 @@ app.use("/api/admin",     require("./routes/victoria/admin.routes"));
 app.use("/api/notifications", require("./routes/victoria/notification.routes"));
 app.use("/api/calendar",      require("./routes/victoria/calendar.routes"));
 app.use("/api/topik/writing", require("./routes/victoria/writing.routes"));
+app.use("/api/topik/study",   require("./routes/victoria/study.routes"));
 
 // --- Thine's routes (add as they land in routes/thine/) ---
 app.use("/api/topik", require("./routes/thine/exam.routes"));

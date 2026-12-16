@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { useLang } from "../../LanguageContext";
 import Icon from "../../components/Icon";
-import { s } from "./coachShared";
+import { s, readKey, writeKey } from "./coachShared";
 import { HighlightedCode, TraceView } from "./CoachParts";
 import { LANGUAGE_NAMES, lessonMatchesLanguage } from "./coachLanguage";
 
-const SEVERITY_COLOR = { info: "#7DD3FC", warn: "#FCD34D", error: "#FCA5A5" };
+const SEVERITY_COLOR = { info: "var(--c-info)", warn: "var(--c-warn)", error: "var(--c-bad)" };
 const TABS = ["hint", "concepts", "visualizer", "review", "chat"];
 
 // Right-hand panel, like Colab's: ONE menu button (the list icon) opens a dropdown of
@@ -13,13 +13,17 @@ const TABS = ["hint", "concepts", "visualizer", "review", "chat"];
 // and the bar beside it names the one that is open. A row of four tabs never fit this
 // narrow panel (Burmese labels are long), so the last one used to be hidden.
 export default function CoachAssistantPanel({
-  lesson, coach, history, trace, onCloseTrace, onVisualize, vizLoading, homework, problems = [], reveal, onRegenerate, regenerating, onNextHint, hintLoading, review, onReview, reviewLoading,
+  lesson, coach, history, trace, onCloseTrace, onVisualize, vizLoading, homework, problems = [], reveal, onPageChange, onRegenerate, regenerating, onNextHint, hintLoading, solved, review, onReview, reviewLoading,
   chat, asking, askError, onAsk, homeworkSet, attachment, onAttach, onRemoveAttachment,
   sessions, activeId, onOpenSession,
 }) {
   const { t, lang } = useLang();
   const [tab, setTab] = useState(homeworkSet ? "hint" : "chat");
-  const [draft, setDraft] = useState("");
+  // the unsent message is kept per chat, so leaving the page and coming back does not lose it
+  // (a chat not saved yet has a new id each time the page opens, so its draft is kept as "new")
+  const draftKey = `kmate_coach_draft_${activeId && sessions.some(x => x.id === activeId) ? activeId : "new"}`;
+  const [draft, setDraft] = useState(() => readKey(draftKey, ""));
+  useEffect(() => { writeKey(draftKey, draft); }, [draftKey, draft]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openQuestions, setOpenQuestions] = useState(() => new Set());
   // Problems whose guide and hints are folded away (all open by default).
@@ -78,6 +82,9 @@ export default function CoachAssistantPanel({
 
   const pageCount = problems.length + 1;
   const shown = Math.min(viewed ?? pageCount - 1, pageCount - 1);
+  // the code card on the left shows the code of the problem whose page is open here
+  // (null = the newest problem, so a problem added later is followed automatically)
+  useEffect(() => { onPageChange?.(shown === pageCount - 1 ? null : shown); }, [shown, pageCount, onPageChange]);
   function turnPage(direction) {
     setViewed(Math.min(Math.max(shown + direction, 0), pageCount - 1));
     hintBodyRef.current?.scrollTo?.({ top: 0 });
@@ -192,7 +199,7 @@ export default function CoachAssistantPanel({
                 onClick={() => { setTab(key); setMenuOpen(false); }}
               >
                 <span>{labels[key]}</span>
-                {tab === key && <span aria-hidden="true" style={p.menuCheck}>✓</span>}
+                {tab === key && <span aria-hidden="true" style={p.menuCheck}><Icon name="checkmark" size="1em" /></span>}
               </button>
             ))}
           </div>
@@ -275,7 +282,19 @@ export default function CoachAssistantPanel({
                     );
                   })}
 
-                  {isNewest && coach && (
+                  {(isNewest ? solved : problem.solved) && (
+                    <div style={p.solvedBox} role="status" data-testid="coach-solved">
+                      <strong>{t("coachSolvedTitle")}</strong>
+                      <span>{t("coachSolvedBody")}</span>
+                      {isNewest && (
+                        <div style={p.nextHintRow}>
+                          <button type="button" style={p.vizBtn} onClick={() => { setTab("review"); onReview?.(shown); }} disabled={reviewLoading}>{t("coachSolvedReview")}</button>
+                          <button type="button" style={p.ghostBtn} onClick={() => { setMode("new"); setTab("chat"); }}>＋ {t("coachModeNew")}</button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {isNewest && coach && !solved && (
                     <div style={p.nextHintRow}>
                       <button
                         type="button"
@@ -360,7 +379,7 @@ export default function CoachAssistantPanel({
               <div style={p.card}>
                 <span style={s.coachEyebrow}>{t("coachReviewScore")}</span>
                 <div style={p.scoreRow}>
-                  <strong style={{ ...p.score, color: pageReview.score >= 80 ? "#86EFAC" : pageReview.score >= 50 ? "#FCD34D" : "#FCA5A5" }}>{pageReview.score}</strong>
+                  <strong style={{ ...p.score, color: pageReview.score >= 80 ? "var(--c-ok)" : pageReview.score >= 50 ? "var(--c-warn)" : "var(--c-bad)" }}>{pageReview.score}</strong>
                   <span style={p.scoreMax}>/ 100</span>
                 </div>
                 {pageReview.summary && <span>{pageReview.summary}</span>}
@@ -410,7 +429,7 @@ export default function CoachAssistantPanel({
                   <div style={p.recent}>
                     <span style={s.coachEyebrow}>{t("coachRecentChats")}</span>
                     {recent.map(session => (
-                      <button key={session.id} type="button" style={p.recentBtn} onClick={() => onOpenSession(session)} title={session.title}>{session.title}</button>
+                      <button key={session.id} type="button" style={p.recentBtn} onClick={() => onOpenSession(session)} title={session.title}>{session.title && session.title !== "…" ? session.title : t("sideNewChat")}</button>
                     ))}
                   </div>
                 )}
@@ -453,9 +472,9 @@ export default function CoachAssistantPanel({
               </div>
             )}
             {!asking && homeworkSet && mode !== "new" && (
-              <div style={p.pills}>
+              <div className="km-suggest">
                 {suggestions.map(text => (
-                  <button key={text} type="button" style={p.pill} onClick={() => submit(text, { forceAsk: true })}>{text}</button>
+                  <button key={text} type="button" onClick={() => submit(text, { forceAsk: true })}>{text}</button>
                 ))}
               </div>
             )}
@@ -465,27 +484,30 @@ export default function CoachAssistantPanel({
                 <button type="button" style={p.attachX} aria-label="Remove attachment" onClick={onRemoveAttachment}>×</button>
               </div>
             )}
-            <div style={p.composer}>
+            {/* the same input box as the TOPIK Tutor tab (kmateChat.css) */}
+            <div className="km-composer"><div>
               {(!homeworkSet || mode === "new") && (
                 <>
                   <input ref={fileRef} type="file" accept="image/*,.pdf,.docx,.js,.jsx,.ts,.tsx,.py,.java,.c,.cc,.cpp,.cs,.php,.rb,.go,.rs,.html,.css,.sql,.txt" onChange={onAttach} style={{ display: "none" }} />
-                  <button type="button" style={p.attach} onClick={() => fileRef.current?.click()} disabled={asking} aria-label={t("coachAttach")} title={t("coachAttach")}>
-                    <Icon name="attachment" size={17} alt="" />
+                  <button type="button" className="km-ic" onClick={() => fileRef.current?.click()} disabled={asking} aria-label={t("coachAttach")} title={t("coachAttach")}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                   </button>
                 </>
               )}
               <textarea
                 style={p.input}
                 value={draft}
-                rows={homeworkSet && mode !== "new" ? 2 : 3}
+                rows={1}
                 onChange={e => setDraft(e.target.value)}
                 onKeyDown={onKeyDown}
                 placeholder={homeworkSet && mode !== "new" ? t("coachAskPlaceholder") : t("coachHomeworkHere")}
                 aria-label={homeworkSet && mode !== "new" ? t("coachAskPlaceholder") : t("coachHomeworkHere")}
                 disabled={asking}
               />
-              <button type="button" style={{ ...p.send, opacity: asking || (!draft.trim() && !attachment) ? 0.45 : 1 }} onClick={() => submit(draft)} disabled={asking || (!draft.trim() && !attachment)} aria-label={t("coachSend")} title={t("coachSend")}>➤</button>
-            </div>
+              <button type="button" className="km-send" onClick={() => submit(draft)} disabled={asking || (!draft.trim() && !attachment)} aria-label={t("coachSend")} title={t("coachSend")}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+              </button>
+            </div></div>
           </div>
         </>
       )}
@@ -494,67 +516,63 @@ export default function CoachAssistantPanel({
 }
 
 const p = {
-  panel: { minHeight: 0, minWidth: 0, display: "flex", flexDirection: "column", padding: "10px 18px 16px", background: "linear-gradient(150deg, #182333, #11181F)", border: "1px solid #284154", borderRadius: "16px", color: "#DDEBFA", overflow: "hidden" },
-  bar: { position: "relative", display: "flex", alignItems: "center", gap: "12px", flexShrink: 0, paddingBottom: "10px", borderBottom: "1px solid #284154" },
-  menuBtn: { width: "40px", height: "40px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #2F4558", borderRadius: "12px", background: "#1B2A3A", color: "#DDEBFA", cursor: "pointer" },
-  menuBtnOn: { background: "#22394D", borderColor: "#5CC8B8", color: "#9DE5D9" },
-  barTitle: { minWidth: 0, fontSize: "14px", fontWeight: 700, lineHeight: 1.35, color: "#F8FAFC" },
-  menu: { position: "absolute", top: "50px", left: 0, zIndex: 20, minWidth: "260px", maxWidth: "calc(100% - 4px)", padding: "6px", borderRadius: "14px", border: "1px solid #2F4558", background: "#12202C", boxShadow: "0 14px 34px rgba(0,0,0,.55)" },
-  menuHead: { padding: "8px 12px 6px", fontSize: "11.5px", fontWeight: 700, letterSpacing: ".5px", color: "#6F8499" },
-  menuItem: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "11px 12px", border: "none", borderRadius: "10px", background: "transparent", color: "#DDEBFA", fontSize: "13.5px", fontWeight: 600, lineHeight: 1.35, textAlign: "left", cursor: "pointer" },
-  menuItemOn: { background: "rgba(92,200,184,.12)", color: "#F8FAFC" },
-  menuCheck: { color: "#5CC8B8", fontWeight: 800 },
+  panel: { minHeight: 0, minWidth: 0, display: "flex", flexDirection: "column", padding: "10px 18px 16px", background: "linear-gradient(150deg, var(--c-s1), var(--c-code))", border: "1px solid var(--c-line)", borderRadius: "16px", color: "var(--c-ink)", overflow: "hidden" },
+  bar: { position: "relative", display: "flex", alignItems: "center", gap: "12px", flexShrink: 0, paddingBottom: "10px", borderBottom: "1px solid var(--c-line)" },
+  menuBtn: { width: "40px", height: "40px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--c-line)", borderRadius: "12px", background: "var(--c-s1)", color: "var(--c-ink)", cursor: "pointer" },
+  menuBtnOn: { background: "var(--c-s2)", borderColor: "var(--c-acc)", color: "var(--c-acc-text)" },
+  barTitle: { minWidth: 0, fontSize: "14px", fontWeight: 700, lineHeight: 1.35, color: "var(--c-ink)" },
+  menu: { position: "absolute", top: "50px", left: 0, zIndex: 20, minWidth: "260px", maxWidth: "calc(100% - 4px)", padding: "6px", borderRadius: "14px", border: "1px solid var(--c-line)", background: "var(--c-s1)", boxShadow: "0 14px 34px rgba(0,0,0,.55)" },
+  menuHead: { padding: "8px 12px 6px", fontSize: "11.5px", fontWeight: 700, letterSpacing: ".5px", color: "var(--c-mute)" },
+  menuItem: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "11px 12px", border: "none", borderRadius: "10px", background: "transparent", color: "var(--c-ink)", fontSize: "13.5px", fontWeight: 600, lineHeight: 1.35, textAlign: "left", cursor: "pointer" },
+  menuItemOn: { background: "var(--c-acc-soft)", color: "var(--c-ink)" },
+  menuCheck: { color: "var(--c-acc)", fontWeight: 800 },
   body: { flex: 1, minHeight: 0, overflowY: "auto", padding: "16px 2px", display: "flex", flexDirection: "column", gap: "14px", fontSize: "14px", lineHeight: 1.7 },
-  empty: { margin: "auto", maxWidth: "360px", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", textAlign: "center", color: "#8FA3B8", fontSize: "13px" },
-  linkBtn: { padding: "8px 14px", borderRadius: "999px", border: "1px solid #36535A", background: "rgba(92,200,184,.10)", color: "#9DE5D9", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
+  empty: { margin: "auto", maxWidth: "360px", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", textAlign: "center", color: "var(--c-mute)", fontSize: "13px" },
+  linkBtn: { padding: "8px 14px", borderRadius: "999px", border: "1px solid var(--c-acc-line)", background: "var(--c-acc-soft)", color: "var(--c-acc-text)", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
   recent: { width: "100%", display: "flex", flexDirection: "column", gap: "6px", marginTop: "10px", textAlign: "left" },
-  recentBtn: { padding: "9px 12px", borderRadius: "10px", border: "1px solid #2F4558", background: "rgba(255,255,255,.03)", color: "#BFD0E0", fontSize: "13px", textAlign: "left", cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  card: { display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "14px", background: "rgba(255,255,255,.04)", border: "1px solid #284154" },
-  steps: { margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px", color: "#E6EEF7" },
-  whyBlock: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "rgba(92,200,184,.10)", border: "1px solid #36535A", color: "#E6EEF7" },
-  mistakeBlock: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "rgba(252,211,77,.07)", border: "1px solid #6B5A2E", color: "#FDE9A8" },
-  block: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "rgba(255,255,255,.04)", border: "1px solid #284154" },
+  recentBtn: { padding: "9px 12px", borderRadius: "10px", border: "1px solid var(--c-line)", background: "var(--c-hover)", color: "var(--c-ink)", fontSize: "13px", textAlign: "left", cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  card: { display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "14px", background: "var(--c-hover)", border: "1px solid var(--c-line)" },
+  steps: { margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px", color: "var(--c-ink)" },
+  whyBlock: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "var(--c-acc-soft)", border: "1px solid var(--c-acc-line)", color: "var(--c-ink)" },
+  mistakeBlock: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "var(--c-warn-soft)", border: "1px solid var(--c-warn-line)", color: "var(--c-warn)" },
+  block: { display: "flex", flexDirection: "column", gap: "4px", padding: "12px", borderRadius: "10px", background: "var(--c-hover)", border: "1px solid var(--c-line)" },
   vizBar: { display: "flex", alignItems: "center", gap: "12px" },
-  vizBtn: { padding: "9px 14px", borderRadius: "10px", border: "none", background: "#5CC8B8", color: "#0F1717", fontSize: "13px", fontWeight: 800, cursor: "pointer" },
+  vizBtn: { padding: "9px 14px", borderRadius: "10px", border: "none", background: "var(--c-acc)", color: "var(--c-acc-ink)", fontSize: "13px", fontWeight: 800, cursor: "pointer" },
   rowLeft: { display: "flex", alignItems: "flex-start", gap: "10px" },
   rowRight: { display: "flex", justifyContent: "flex-end" },
-  avatar: { width: "28px", height: "28px", borderRadius: "9px", background: "#1B2A3A", border: "1px solid #284154", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  avatar: { width: "28px", height: "28px", borderRadius: "9px", background: "var(--c-s1)", border: "1px solid var(--c-line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   assistantCol: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "10px" },
-  answer: { whiteSpace: "pre-wrap", color: "#E6EEF7" },
-  userBubble: { maxWidth: "85%", padding: "10px 14px", borderRadius: "14px 14px 4px 14px", background: "#22313F", border: "1px solid #2F4558", whiteSpace: "pre-wrap" },
-  hintBox: { display: "flex", flexDirection: "column", gap: "8px", padding: "12px", borderRadius: "12px", border: "1px solid #36535A", background: "rgba(92,200,184,.08)", boxShadow: "0 0 18px rgba(92,200,184,.10)" },
-  question: { position: "sticky", top: "-16px", zIndex: 2, margin: "0 -2px", padding: "14px 2px 12px", display: "flex", flexDirection: "column", gap: "6px", background: "#152030", borderBottom: "1px solid #284154" },
+  answer: { whiteSpace: "pre-wrap", color: "var(--c-ink)" },
+  userBubble: { maxWidth: "85%", padding: "10px 14px", borderRadius: "14px 14px 4px 14px", background: "var(--c-s2)", border: "1px solid var(--c-line)", whiteSpace: "pre-wrap" },
+  hintBox: { display: "flex", flexDirection: "column", gap: "8px", padding: "12px", borderRadius: "12px", border: "1px solid var(--c-acc-line)", background: "var(--c-acc-soft)", boxShadow: "0 0 18px var(--c-acc-soft)" },
+  question: { position: "sticky", top: "-16px", zIndex: 2, margin: "0 -2px", padding: "14px 2px 12px", display: "flex", flexDirection: "column", gap: "6px", background: "var(--c-s1)", borderBottom: "1px solid var(--c-line)" },
   questionFirst: { marginTop: "-16px" },
   problemBlock: { display: "flex", flexDirection: "column", gap: "14px" },
-  pageNo: { alignSelf: "center", padding: "0 6px", color: "#9DE5D9", fontSize: "12px", fontWeight: 700, whiteSpace: "nowrap" },
-  foldBtn: { alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", padding: "4px 2px", border: "none", background: "transparent", color: "#9DE5D9", fontSize: "13px", fontWeight: 800, cursor: "pointer" },
+  pageNo: { alignSelf: "center", padding: "0 6px", color: "var(--c-acc-text)", fontSize: "12px", fontWeight: 700, whiteSpace: "nowrap" },
+  foldBtn: { alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", padding: "4px 2px", border: "none", background: "transparent", color: "var(--c-acc-text)", fontSize: "13px", fontWeight: 800, cursor: "pointer" },
   arrows: { marginLeft: "auto", display: "flex", gap: "6px", flexShrink: 0 },
-  arrowBtn: { width: "30px", height: "30px", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #2F4558", borderRadius: "9px", background: "#1B2A3A", color: "#DDEBFA", cursor: "pointer" },
-  ghostBtn: { padding: "9px 14px", borderRadius: "10px", border: "1px solid #36535A", background: "transparent", color: "#9DE5D9", fontSize: "13px", fontWeight: 700, cursor: "pointer" },
+  arrowBtn: { width: "30px", height: "30px", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--c-line)", borderRadius: "9px", background: "var(--c-s1)", color: "var(--c-ink)", cursor: "pointer" },
+  ghostBtn: { padding: "9px 14px", borderRadius: "10px", border: "1px solid var(--c-acc-line)", background: "transparent", color: "var(--c-acc-text)", fontSize: "13px", fontWeight: 700, cursor: "pointer" },
   modeRow: { display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "8px" },
-  modeChip: { padding: "6px 12px", borderRadius: "999px", border: "1px solid #2F4558", background: "transparent", color: "#8FA3B8", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
-  modeHint: { alignSelf: "center", fontSize: "11.5px", color: "#7C93A8" },
-  modeChipOn: { borderColor: "#5CC8B8", background: "rgba(92,200,184,.14)", color: "#F8FAFC" },
-  questionText: { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", whiteSpace: "pre-wrap", fontSize: "13.5px", lineHeight: 1.55, color: "#E6EEF7" },
-  questionTextOpen: { maxHeight: "34vh", overflowY: "auto", whiteSpace: "pre-wrap", fontSize: "13.5px", lineHeight: 1.55, color: "#E6EEF7" },
-  questionToggle: { alignSelf: "flex-start", padding: 0, border: "none", background: "transparent", color: "#9DE5D9", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
-  langNotice: { display: "flex", flexDirection: "column", gap: "10px", padding: "12px 14px", borderRadius: "12px", border: "1px solid #6B5A2E", background: "rgba(252,211,77,.08)", color: "#FDE9A8", fontSize: "13px", lineHeight: 1.5 },
+  modeChip: { padding: "6px 12px", borderRadius: "999px", border: "1px solid var(--c-line)", background: "transparent", color: "var(--c-mute)", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
+  modeHint: { alignSelf: "center", fontSize: "11.5px", color: "var(--c-mute)" },
+  modeChipOn: { borderColor: "var(--c-acc)", background: "var(--c-acc-soft)", color: "var(--c-ink)" },
+  questionText: { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", whiteSpace: "pre-wrap", fontSize: "13.5px", lineHeight: 1.55, color: "var(--c-ink)" },
+  questionTextOpen: { maxHeight: "34vh", overflowY: "auto", whiteSpace: "pre-wrap", fontSize: "13.5px", lineHeight: 1.55, color: "var(--c-ink)" },
+  questionToggle: { alignSelf: "flex-start", padding: 0, border: "none", background: "transparent", color: "var(--c-acc-text)", fontSize: "12px", fontWeight: 700, cursor: "pointer" },
+  langNotice: { display: "flex", flexDirection: "column", gap: "10px", padding: "12px 14px", borderRadius: "12px", border: "1px solid var(--c-warn-line)", background: "var(--c-warn-soft)", color: "var(--c-warn)", fontSize: "13px", lineHeight: 1.5 },
+  solvedBox: { display: "flex", flexDirection: "column", gap: "8px", padding: "14px 16px", borderRadius: "12px", border: "1px solid var(--c-ok-line)", background: "var(--c-ok-soft)", color: "var(--c-ok)", fontSize: "13px", lineHeight: 1.6 },
   nextHintRow: { display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" },
   scoreRow: { display: "flex", alignItems: "baseline", gap: "6px" },
   score: { fontSize: "36px", lineHeight: 1 },
-  scoreMax: { color: "#8FA3B8", fontSize: "13px" },
+  scoreMax: { color: "var(--c-mute)", fontSize: "13px" },
   issueHead: { display: "flex", alignItems: "center", gap: "8px" },
   tag: { padding: "2px 9px", borderRadius: "999px", border: "1px solid", fontSize: "11px", fontWeight: 800, textTransform: "uppercase", letterSpacing: ".4px" },
-  lineTag: { color: "#8FA3B8", fontSize: "12px" },
-  hintText: { fontWeight: 600, color: "#F2F5F7" },
-  thinking: { padding: "4px 0", color: "#9DE5D9", fontSize: "13px" },
+  lineTag: { color: "var(--c-mute)", fontSize: "12px" },
+  hintText: { fontWeight: 600, color: "var(--c-ink)" },
+  thinking: { padding: "4px 0", color: "var(--c-acc-text)", fontSize: "13px" },
   composerArea: { flexShrink: 0, paddingTop: "8px" },
-  pills: { display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "10px" },
-  pill: { padding: "7px 12px", borderRadius: "999px", border: "1px solid #2F4558", background: "rgba(255,255,255,.03)", color: "#BFD0E0", fontSize: "12px", textAlign: "left", cursor: "pointer" },
-  composer: { display: "flex", alignItems: "flex-end", gap: "8px", padding: "8px 8px 8px 14px", borderRadius: "16px", background: "#0F1519", border: "1px solid #36535A", boxShadow: "0 0 0 3px rgba(92,200,184,.08)" },
-  input: { flex: 1, minWidth: 0, resize: "none", padding: "6px 0", border: "none", background: "transparent", color: "#F2F5F7", font: "inherit", fontSize: "14px", lineHeight: 1.5, outline: "none" },
-  send: { width: "38px", height: "38px", borderRadius: "11px", border: "none", background: "#5CC8B8", color: "#0F1717", fontSize: "16px", fontWeight: 800, cursor: "pointer", flexShrink: 0 },
-  attach: { width: "36px", height: "36px", borderRadius: "10px", border: "none", background: "#1B2A3A", cursor: "pointer", flexShrink: 0 },
-  attachChip: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "8px", padding: "7px 10px", borderRadius: "8px", border: "1px solid #36535A", background: "rgba(92,200,184,.08)", color: "#BAE6DF", fontSize: "12px", fontWeight: 700 },
-  attachX: { border: "none", background: "transparent", color: "#BAE6DF", fontSize: "15px", cursor: "pointer" },
+  input: { flex: 1, minWidth: 0, resize: "none", padding: "8px 0", border: "none", background: "transparent", color: "var(--text)", font: "inherit", fontSize: "14.5px", lineHeight: 1.5, outline: "none", fieldSizing: "content", maxHeight: "9em" },
+  attachChip: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "8px", padding: "7px 10px", borderRadius: "8px", border: "1px solid var(--c-acc-line)", background: "var(--c-acc-soft)", color: "var(--c-acc-text)", fontSize: "12px", fontWeight: 700 },
+  attachX: { border: "none", background: "transparent", color: "var(--c-acc-text)", fontSize: "15px", cursor: "pointer" },
 };

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import API from "../../services/api";
 import PlayButton from "./PlayButton";
+import Icon from "../../components/Icon";
 
 // "Explain" for a grammar row: a structured explanation (pattern, meaning, explanation, usage notes, example) written by the
 // model strictly in the language chosen in Settings (English, Burmese, Vietnamese or Korean). The server keeps each
@@ -15,7 +16,7 @@ const explainUi = lang => UI[lang] || UI.en;
 
 export function ExplainButton({ open, onClick, lang }) {
   const ui = explainUi(lang);
-  return <button type="button" style={x.btn} onClick={onClick} aria-expanded={open}>💬 {open ? ui.hide : ui.explain}</button>;
+  return <button type="button" style={x.btn} onClick={onClick} aria-expanded={open}><Icon name="chat" size="1em" /> {open ? ui.hide : ui.explain}</button>;
 }
 
 export function ExplainPanel({ pattern, lang, speed }) {

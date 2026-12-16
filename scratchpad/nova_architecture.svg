@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#3F6F6A"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="640" fill="#fff"/>
+  <text x="47" y="92" font-size="38" font-weight="bold" fill="#222">NovaClass 시스템 아키텍처</text>
+
+  <g stroke="#3F6F6A" stroke-width="2">
+    <!-- row 1 -->
+    <rect x="47" y="133" width="396" height="106" fill="#fff"/>
+    <rect x="504" y="133" width="396" height="106" fill="#fff"/>
+    <rect x="962" y="133" width="397" height="106" fill="#fff"/>
+    <!-- row 2 -->
+    <rect x="47" y="322" width="396" height="105" fill="#EEF3F2"/>
+    <rect x="504" y="322" width="396" height="105" fill="#EEF3F2"/>
+    <rect x="962" y="322" width="397" height="105" fill="#EEF3F2"/>
+    <!-- row 3 -->
+    <rect x="47" y="478" width="396" height="115" fill="#fff"/>
+    <rect x="504" y="478" width="188" height="115" fill="#fff"/>
+    <rect x="712" y="478" width="188" height="115" fill="#fff"/>
+    <rect x="962" y="478" width="188" height="115" fill="#fff"/>
+    <rect x="1171" y="478" width="188" height="115" fill="#fff"/>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#3F6F6A" stroke-width="2" fill="none">
+    <line x1="443" y1="186" x2="503" y2="186" marker-end="url(#a)"/>
+    <line x1="900" y1="186" x2="961" y2="186" marker-end="url(#a)"/>
+    <path d="M702 239 V282"/>
+    <path d="M245 282 H1160"/>
+    <path d="M245 282 V321" marker-end="url(#a)"/>
+    <path d="M702 282 V321" marker-end="url(#a)"/>
+    <path d="M1160 282 V321" marker-end="url(#a)"/>
+    <path d="M245 427 V477" marker-end="url(#a)"/>
+    <path d="M598 427 V477" marker-end="url(#a)"/>
+    <path d="M807 427 V477" marker-end="url(#a)"/>
+    <path d="M1057 427 V477" marker-end="url(#a)"/>
+    <path d="M1265 427 V477" marker-end="url(#a)"/>
+  </g>
+
+  <g text-anchor="middle" fill="#222">
+    <!-- row 1 -->
+    <text x="245" y="178" font-size="22" font-weight="bold">브라우저</text>
+    <text x="245" y="210" font-size="15" fill="#666">React 19 · Vite · :5173</text>
+    <text x="702" y="178" font-size="22" font-weight="bold">API 서버</text>
+    <text x="702" y="210" font-size="15" fill="#666">Node.js · Express · JWT · :5001</text>
+    <text x="1160" y="178" font-size="22" font-weight="bold">DB</text>
+    <text x="1160" y="210" font-size="15" fill="#666">MySQL</text>
+    <!-- row 2 -->
+    <text x="245" y="368" font-size="22" font-weight="bold">Classroom</text>
+    <text x="245" y="397" font-size="15" fill="#666">공지 · 자료 · 과제 · 출석</text>
+    <text x="702" y="368" font-size="22" font-weight="bold">Professor Nova</text>
+    <text x="702" y="397" font-size="15" fill="#666">음성 AI 교수</text>
+    <text x="1160" y="368" font-size="22" font-weight="bold">K-Mate</text>
+    <text x="1160" y="397" font-size="15" fill="#666">Homework Coach · TOPIK</text>
+    <!-- row 3 -->
+    <text x="245" y="522" font-size="21" font-weight="bold">자료 AI 요약</text>
+    <text x="245" y="551" font-size="14" fill="#666">PDF 하이라이트 · OpenAI</text>
+    <text x="598" y="522" font-size="21" font-weight="bold">음성 인식</text>
+    <text x="598" y="548" font-size="14" fill="#666">Whisper</text>
+    <text x="598" y="570" font-size="13" fill="#888">(Groq 호스팅)</text>
+    <text x="807" y="522" font-size="21" font-weight="bold">음성 합성</text>
+    <text x="807" y="548" font-size="14" fill="#666">ElevenLabs</text>
+    <text x="807" y="570" font-size="13" fill="#888">실패 시 Azure</text>
+    <text x="1057" y="522" font-size="21" font-weight="bold">텍스트 AI</text>
+    <text x="1057" y="548" font-size="14" fill="#666">OpenAI (기본)</text>
+    <text x="1057" y="570" font-size="13" fill="#888">Claude (선택)</text>
+    <text x="1265" y="522" font-size="21" font-weight="bold">Python 서비스</text>
+    <text x="1265" y="548" font-size="14" fill="#666">TOPIK · :8010</text>
+    <text x="1265" y="570" font-size="14" fill="#666">K-Mate · :8082</text>
+  </g>
+</svg>

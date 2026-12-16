@@ -5,320 +5,234 @@
 
 ## 🗺️ Project Overview
 
-NOVA CLASS is a full-stack AI education platform. Its flagship feature is **K.MATE** — an AI-powered Korean language tutor that helps foreign students prepare for the TOPIK II exam using RAG (Retrieval-Augmented Generation) with official past papers.
+NOVA CLASS is a full-stack AI education platform: classrooms (teachers and students, materials, assignments, grades, attendance), plus **K.MATE**, an AI tutor that helps students prepare for the TOPIK II Korean exam. K.MATE includes TOPIK practice quizzes, a mock exam, Writing Clinic, Smart Drill, and a Homework Coach for programming.
 
-### Architecture (3 services)
+### Repository layout (this workspace)
 
 ```
-React.js (port 5173)
-     │  Axios + JWT
-     ▼
-Node.js / Express (port 3000)  ←──→  MySQL (217.142.136.244:3307)
-     │  HTTP / Axios
-     ▼
-Python FastAPI (port 8082)
-     ├── Google Gemini 2.5 Flash Lite  (LLM answers)
-     ├── ChromaDB (217.142.136.244:8001)  (RAG vector search)
-     └── SentenceTransformer (multilingual MiniLM)  (embeddings)
+NovaClass/
+├── nova-class-frontend/   ← React 19 + Vite 8 + Tailwind CSS 4 (this repo's CLAUDE.md)
+├── nova-class-backend/    ← Express 5 REST API (CommonJS, MySQL)
+├── kmate/, exam/          ← separate work areas (own CLAUDE.md files)
+└── README.md, docs/
 ```
+
+### Architecture
+
+```
+React SPA (Vite dev server, port 5173)
+     │  axios + JWT (Bearer)            fetch (streaming answers)
+     ▼
+Express 5 API (nova-class-backend, port 5001 by default)
+     ├── MySQL  (DB_HOST / DB_NAME, mysql2 pool)
+     ├── External AI services, called over HTTP:
+     │     KMATE_AI_URL (default http://localhost:8082), RAG_URL, TOPIK_AI_URL
+     ├── Direct provider SDKs: OpenAI, Groq, Google Vision, msedge-tts (Azure TTS)
+     └── ElevenLabs (voice agent signed URLs and TTS)
+```
+
+> The Python RAG/TOPIK AI service is **not** in this workspace. The backend reads its URL from `KMATE_AI_URL`, `RAG_URL`, and `TOPIK_AI_URL`. Check those values in `nova-class-backend/.env` before running.
 
 ---
 
-## 📁 Repo Structure
+## 📁 Frontend structure (`nova-class-frontend/`)
 
 ```
-nova-class-frontend/        ← THIS repo (React.js)
-├── CLAUDE.md               ← You are here
-├── src/
-│   ├── App.jsx             ← Router + ProtectedRoute
-│   ├── index.css           ← Global styles & CSS variables
-│   ├── services/
-│   │   └── api.js          ← Axios instance (auto-attaches JWT)
-│   ├── components/
-│   │   └── Sidebar.jsx     ← Fixed left nav (240px)
-│   └── pages/
-│       ├── Login.jsx       ← Split layout: blue left / white right
-│       ├── Dashboard.jsx   ← Stats + Classes grid + Calendar
-│       ├── KMate.jsx       ← Chat interface + Practice Quiz mode
-│       ├── Exam.jsx        ← Timed exam: home→settings→exam→results
-│       ├── Classroom.jsx   ← Course cards with progress bars
-│       └── Settings.jsx    ← Profile / preferences / password
+src/
+├── main.jsx, App.jsx        ← entry; App = ThemeProvider > LanguageProvider > BrowserRouter > routes
+├── ThemeContext.jsx         ← light / dark theme (nova_theme)
+├── LanguageContext.jsx      ← UI language (nova_lang)
+├── index.css                ← global tokens, fonts, base reset
+├── services/api.js          ← axios instance; attaches Bearer token; handles 401
+├── components/
+│   ├── Sidebar.jsx          ← fixed left nav, 260px wide (--sidebar-w), can fold; K.MATE chat list
+│   ├── PdfLessonViewer.jsx  ← lesson PDF viewer
+│   └── Icon.jsx             ← icon wrapper
+└── pages/victoria/
+    ├── Login.jsx            ← split layout: gradient brand panel left, sign-in card right
+    ├── Dashboard.jsx        ← welcome header, stats, AI Today Plan, classes grid, calendar, deadlines
+    ├── Classroom.jsx        ← "My Classes": class cards, join-by-code
+    ├── ClassDetail.jsx      ← one class: Stream, Classwork, Grades, People, Attendance tabs
+    ├── MaterialPreview.jsx  ← material viewer (also used as a modal overlay)
+    ├── KMate.jsx            ← K.MATE: TOPIK Tutor chat + voice; switches to Homework Coach
+    ├── CodeHomeworkCoach.jsx← programming homework coach (dark theme)
+    ├── Exam.jsx             ← TOPIK II mock exam: home → picker → exam → results
+    ├── SmartDrill.jsx       ← practice by question number
+    ├── GrammarMeaning.jsx, TopikBooster.jsx, TopikQr.jsx
+    ├── writing/WritingClinic.jsx
+    ├── Settings.jsx         ← profile / preferences
+    └── AdminDashboard.jsx   ← admin
+```
 
-nova-api/                   ← Separate repo (Node.js backend)
-├── src/
-│   ├── config/db.js        ← MySQL connection pool (mysql2)
-│   ├── middleware/auth.js  ← JWT protect middleware
-│   ├── controllers/
-│   │   ├── authController.js     ← register / login
-│   │   ├── kmateController.js    ← ask / getHistory / generateQuiz / checkQuiz
-│   │   ├── progressController.js ← dashboard stats
-│   │   └── quizController.js     ← quiz history
-│   └── routes/
-│       ├── auth.js         ← POST /api/auth/register, /api/auth/login
-│       ├── kmate.js        ← POST /api/kmate/ask, /quiz/generate, /quiz/check
-│       ├── progress.js     ← GET  /api/progress/summary
-│       └── quiz.js         ← GET  /api/quiz/history
+Styles are per-page CSS files (`dashboard.css`, `kmateChat.css`, `exam.css`, `smartDrill.css`, `writing/writingClinic.css`, `settings.css`, `components/sidebar.css`, `components/mobile-nav.css`) plus inline `style={{}}` objects in several pages. Class prefixes: `db-*` (dashboard/classroom), `nsb-*` (sidebar), `km-*`/`kmate-*` (K.MATE), `ex-*` (exam), `sd-*` (smart drill), `wc-*` (writing clinic).
 
-nova_rag/                   ← Separate repo (Python AI service)
-└── scripts/
-    ├── ai_service.py       ← FastAPI: /ask, /quiz/generate, /quiz/check
-    ├── embed_store.py      ← PDF → chunks → embeddings → ChromaDB
-    ├── load_data.py        ← Load TOPIK PDF data
-    ├── create_tables.py    ← MySQL table setup
-    └── db.py               ← DB connection helper
+---
+
+## 🗂️ Backend structure (`nova-class-backend/`)
+
+```
+server.js                    ← Express 5 app: CORS, JSON body limit 5mb, route mounts, error handler
+config/ controllers/ middleware/ routes/ services/ scripts/ test/ data/ uploads/
+routes/victoria/             ← auth, ai, classroom, kmate, progress, multimodal, admin,
+                               notification, calendar, writing, study, uploads
+routes/thine/exam.routes.js  ← TOPIK exam endpoints (mounted at /api/topik)
+services/                    ← access, ai, code, highlights, lecture, materials, topik, notifications.js
+scripts/eval/                ← model evaluation harness (benchmark + local eval)
 ```
 
 ---
 
 ## 🚀 How to Run Locally
 
-### 1. Python AI Service
-```bash
-cd nova_rag
-source .venv/bin/activate
-python scripts/ai_service.py
-# → Runs on http://localhost:8082
-# Wait for "AI Service ready (XXXX chunks loaded)"
-```
+Start order: **backend first** (the frontend calls it), then the frontend.
 
-### 2. Node.js API
 ```bash
-cd nova-api
+# 1. Backend (port 5001 unless PORT is set in .env)
+cd nova-class-backend
 npm install
-node src/index.js
-# → Runs on http://localhost:3000
-```
+npm run dev            # nodemon server.js
 
-### 3. React Frontend
-```bash
+# 2. Frontend (Vite, port 5173)
 cd nova-class-frontend
 npm install
 npm run dev
-# → Runs on http://localhost:5173
 ```
 
-> ⚠️ **Start order matters**: Python AI Service → Node.js → React
+Other scripts (frontend): `npm run build`, `npm run lint`, `npm test` (Vitest with jsdom).
+Other scripts (backend): `npm test` (Node test runner), `npm run study:export`, `npm run api:check`, `npm run bench`.
+
+The frontend reads `VITE_API_ORIGIN` at build time and defaults to `http://localhost:5001`. Set it to the deployed backend URL for production builds.
 
 ---
 
-## 🌐 API Endpoints
+## 🛣️ Frontend routes
 
-### Python AI Service (`localhost:8082`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Health check |
-| POST | `/ask` | `{ question }` → `{ answer }` |
-| POST | `/quiz/generate` | `{ topic, count }` → `{ questions[] }` |
-| POST | `/quiz/check` | `{ questions[], answers[], language }` → `{ score, explanation }` |
+| Path | Page | Access |
+|------|------|--------|
+| `/login` | Login | public |
+| `/` | Dashboard | signed in |
+| `/classroom` | Classroom (class list) | signed in |
+| `/classroom/:id` | ClassDetail | signed in |
+| `/classroom/:id/material/:materialId` | MaterialPreview (overlay when opened from a class) | signed in |
+| `/kmate` | K.MATE (TOPIK Tutor / Homework Coach) | signed in |
+| `/topik-hub/grammar` | Grammar | signed in |
+| `/topik-hub/booster` | TOPIK Booster | signed in |
+| `/topik-hub/smart-drill` | Smart Drill | signed in |
+| `/topik-hub/writing` | Writing Clinic | signed in |
+| `/exam` | TOPIK II Exam | signed in |
+| `/topik-qr` | TOPIK QR | signed in |
+| `/settings` | Settings | signed in |
+| `/admin` | Admin Dashboard | **not protected in App.jsx** — see note |
+| `*` | redirects to `/` | — |
 
-### Node.js REST API (`localhost:3000/api`)
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | `/auth/register` | ❌ | Create account |
-| POST | `/auth/login` | ❌ | Login → JWT token |
-| POST | `/kmate/ask` | ✅ | Send question to K.MATE |
-| GET | `/kmate/history` | ✅ | Chat history (last 20) |
-| POST | `/kmate/quiz/generate` | ✅ | Generate quiz questions |
-| POST | `/kmate/quiz/check` | ✅ | Check answers + explanations |
-| GET | `/progress/summary` | ✅ | Dashboard stats |
-
-**Auth header**: `Authorization: Bearer <token>`
+> ⚠️ `/admin` is not wrapped in `ProtectedRoute`. Check the page itself, or the backend, before relying on it for access control.
 
 ---
 
-## 🎨 Frontend Design Rules
+## 🌐 Backend API (base `/api`)
 
-### CSS Variables (defined in `index.css`)
+Auth header: `Authorization: Bearer <token>` (added by `services/api.js`).
+
+| Mount | Purpose |
+|-------|---------|
+| `/api/auth` | register, login, Google sign-in |
+| `/api/classroom` | classes, materials, assignments, grades, attendance, deadlines |
+| `/api/kmate` | `ask`, `ask/stream`, `code-ask`, `code-coach`, run-code (Java, native, SQL), `history`, quiz (`generate`, `followup`, `check`, `weaknesses`, `options`, `strategy`, `explain`), `grammar/explain`, `tts`, `drill/*` |
+| `/api/ai` | `voice-signed-url` (ElevenLabs voice agent) |
+| `/api/progress` | `summary`, `today-plan` |
+| `/api/multimodal` | `analyze` (image, audio, or file) |
+| `/api/notifications` | list, unread count, mark read |
+| `/api/calendar` | events by month, add, delete |
+| `/api/topik` | exam (`exam/fresh`, `exam/submit`), `analytics`, `/api/topik/writing`, `/api/topik/study` |
+| `/api/admin` | admin |
+| `/uploads` | uploaded files (served with `?token=` for file links) |
+
+---
+
+## 🎨 Frontend design tokens
+
+Defined in `src/index.css` on `:root`, with a `[data-theme]` override for dark mode:
+
 ```css
---primary:    #3B37CC   /* main brand blue-purple */
---purple:     #7C3AED   /* accent purple */
---success:    #10B981   /* green */
---warning:    #F59E0B   /* orange */
---danger:     #EF4444   /* red */
---gray-50:    #F9FAFB
---gray-100:   #F3F4F6
---text:       #1a1a2e
---text-light: #6b7280
+--primary:  #1a73e8        /* brand blue */
+--bg:       #f6f8fb
+--surface:  #ffffff
+--text:     #1d2433
+--border:   #e2e7ef
+--sidebar-w: 260px         /* set by Sidebar (wide or folded) */
 ```
 
-### Fonts (loaded via Google Fonts)
-- `Inter` — UI text
-- `Noto Sans KR` — Korean text
-- `Noto Sans Myanmar` — Burmese text
+Light theme is "Classic blue"; dark is "Midnight". Homework Coach uses its own `--c-*` tokens and a dark panel.
 
-### Layout Pattern
-```
-┌─────────────┬─────────────────────────────┐
-│             │                             │
-│  Sidebar    │   Page Content              │
-│  (240px)    │   (margin-left: 240px)      │
-│  fixed      │                             │
-└─────────────┴─────────────────────────────┘
-```
-Every page (except Login) includes `<Sidebar />` + a content div with `marginLeft: "240px"`.
+### Fonts (Google Fonts, imported in index.css)
+- `Inter`: UI text
+- `Noto Sans KR`: Korean
+- `Noto Sans Myanmar`: Burmese
 
-### Authentication Flow
-```
-Login page → POST /api/auth/login
-          → save token as "nova_token" in localStorage
-          → save name  as "nova_name" in localStorage
-          → navigate to "/"
-
-ProtectedRoute → checks localStorage.getItem("nova_token")
-              → if missing → redirect to /login
-
-Logout → remove nova_token + nova_name → navigate to /login
-```
+### Layout pattern
+Pages render `<Sidebar />` next to a `<main>` with `marginLeft: "var(--sidebar-w)"`. Login is the only page without the sidebar.
 
 ---
 
-## 🗄️ Database Schema (MySQL)
+## 🔐 Authentication and session
 
-```sql
--- Users
-CREATE TABLE users (
-  id            INT AUTO_INCREMENT PRIMARY KEY,
-  name          VARCHAR(100),
-  email         VARCHAR(100) UNIQUE,
-  password_hash VARCHAR(255),
-  topik_level   INT DEFAULT 0,
-  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Chat history
-CREATE TABLE chat_history (
-  id         INT AUTO_INCREMENT PRIMARY KEY,
-  user_id    INT,
-  question   TEXT,
-  answer     TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
--- Quiz results
-CREATE TABLE quiz_results (
-  id              INT AUTO_INCREMENT PRIMARY KEY,
-  user_id         INT,
-  score           INT,
-  total_questions INT,
-  created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
 ```
+Login → POST /api/auth/login (or /api/auth/google)
+      → localStorage: nova_token, nova_name, nova_role, nova_email
+      → navigate to "/"
+
+ProtectedRoute → checks localStorage "nova_token"; missing → /login
+api.js 401 response (except on /auth/ URLs)
+      → clears nova_token, nova_name, nova_role, nova_email → /login
+```
+
+Other localStorage keys: `nova_theme`, `nova_lang`, and K.MATE state (`kmate_topik_chats_v1`, `kmate_mode_v1`, `kmate_topik_active_v1`, `kmate_topik_draft_v1`).
+
+> `ProtectedRoute` only checks that a token exists. It does not verify the token with the server.
 
 ---
 
-## 🤖 K.MATE AI Logic
+## 🤖 K.MATE
 
-### RAG Flow
+### Modes
+- **TOPIK Tutor** (`/kmate`, mode `topik`): streams answers from `POST /api/kmate/ask/stream` (read with `fetch`, because axios cannot stream). Chats are kept in localStorage and listed in the sidebar. Voice calls use the `@elevenlabs/client` SDK.
+- **Homework Coach** (mode `code`): `POST /api/kmate/code-ask`. Code-only, with a dark theme.
+
+### Text rendering
+Answers use markdown-style `**bold**` and newlines. `KMate.jsx` converts them with `formatText()` before `dangerouslySetInnerHTML`, after stripping HTML tags.
+
+### Quiz format (current)
+The quiz API uses **letters** on the wire:
+```js
+// POST /api/kmate/quiz/check
+{ questions, answers: ["A", "C", "B"], language, topic, kind }
 ```
-User question
-    → SentenceTransformer.encode()   (multilingual embedding)
-    → ChromaDB.query(n_results=5)    (semantic search in TOPIK data)
-    → context (top 5 chunks)
-    → Gemini prompt with context
-    → answer
-```
-
-### TOPIK Data Loaded (ChromaDB `topik_collection`)
-- 83rd TOPIK II exam
-- 91st TOPIK II exam
-- 96th TOPIK II exam
-- 102nd TOPIK II exam
-
-### Language Support
-K.MATE auto-detects question language and replies in the **same language**:
-- 🇬🇧 English
-- 🇰🇷 한국어 (Korean)
-- 🇲🇲 မြန်မာဘာသာ (Burmese)
-
----
-
-## 📝 Quiz System
-
-### Question Format (from AI)
-```json
-{
-  "q": "책을 많이 ( ) 지식을 쌓을 수 있다",
-  "opts": ["읽으면", "읽어서", "읽지만", "읽는데"],
-  "ans": 1,
-  "section": "grammar"
-}
-```
-> ⚠️ `ans` is **1-based** (1=first option, not 0)
+In the UI, `answers` holds 1-based picks (1 = first option), and `KMate.jsx` maps them to letters before sending (`"ABCD"[n - 1]`).
 
 ### Sections
-- `grammar` — Korean grammar patterns
-- `vocabulary` — Korean vocabulary
-- `reading` — Reading comprehension
+- `grammar`, `vocabulary`, `mixed` (topic picker)
+- TOPIK II exam domains: reading, listening, writing (`Exam.jsx`)
 
 ---
 
-## 🔑 Environment Variables
+## 🔑 Environment variables (names only; values live in `.env`, never commit them)
 
-### nova-api `.env`
-```
-PORT=3000
-GEMINI_API_KEY=your_key_here
-MYSQL_HOST=217.142.136.244
-MYSQL_PORT=3307
-MYSQL_USER=your_user
-MYSQL_PASSWORD=your_password
-MYSQL_DATABASE=nova_class
-CHROMA_HOST=217.142.136.244
-CHROMA_PORT=8001
-JWT_SECRET=your_jwt_secret
-```
+### nova-class-backend `.env`
+`PORT`, `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `KMATE_AI_URL`, `RAG_URL`, `TOPIK_AI_URL`, `OPENAI_API_KEY`, `GROQ_API_KEY`, `GOOGLE_APPLICATION_CREDENTIALS`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `ELEVENLABS_TTS_MODEL_ID`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `AZURE_SPEECH_VOICE`
 
-### nova_rag `.env`
-```
-GEMINI_API_KEY=your_key_here
-CHROMA_HOST=217.142.136.244
-CHROMA_PORT=8001
-```
+Template: `nova-class-backend/.env.example`.
+
+### nova-class-frontend `.env`
+`VITE_API_ORIGIN`, `VITE_GOOGLE_CLIENT_ID`, `VITE_PUBLIC_BASE`
 
 ---
 
-## ⚙️ Key Implementation Notes
+## 📝 Notes for contributors
 
-### Text Rendering (KMate.jsx)
-K.MATE responses use **markdown** (`**bold**`, `\n` newlines).
-Use `formatText()` to convert before rendering with `innerHTML`:
-```js
-function formatText(text) {
-  return text
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\n/g, "<br>");
-}
-// Usage: element.innerHTML = formatText(answer)
-```
-
-### JWT Token Usage
-```js
-// api.js already handles this automatically via interceptor
-// Just call API.post("/kmate/ask", { question }) — token auto-attached
-```
-
-### Quiz Answer Submission
-```js
-// answers array is 1-based to match "ans" field
-const answers = [1, 3, 2, 4, 1]; // user's choices (1=first option)
-await API.post("/kmate/quiz/check", { questions, answers, language: "English" });
-```
-
----
-
-## 🚧 Planned Features (Not Yet Built)
-
-| Feature | Status |
-|---------|--------|
-| Attendance Management | 🔲 Planned |
-| AI Auto Summary (lecture notes) | 🔲 Planned |
-| Mobile App | 🔲 Planned |
-| Progress Analytics Charts | 🔲 Planned |
-| Teacher Dashboard | 🔲 Planned |
-| More TOPIK Papers (past 102nd) | 🔲 Planned |
+- Keep page-level styles in the page's own CSS file, with the prefix for that area.
+- Use `API` from `services/api.js` for requests. It adds the token and handles expired sessions.
+- Use the sidebar width token (`--sidebar-w`), not a hard-coded number.
+- Run `npm run lint` and `npm test` before committing. The pre-commit hook runs the frontend lint and tests and the backend tests.
 
 ---
 
@@ -329,14 +243,13 @@ await API.post("/kmate/quiz/check", { questions, answers, language: "English" })
 | Lead Developer / Backend | Thine Htike Aung |
 | Frontend Developer | Victoria |
 
-**Institution**: 전주비전대학교 (Jeonju Vision University)  
+**Institution**: 전주비전대학교 (Jeonju Vision University)
 **Project**: 혁신지원사업 2026 — D-MIX Contest submission
 
 ---
 
 ## 💬 Contact / Notes
 
-- Ask Thine for `.env` credentials (never commit them)
-- Python AI service takes ~30 seconds to load on first start (downloading model weights)
-- ChromaDB and MySQL live on VPS `217.142.136.244` — must be connected to run
-- Gemini API key has usage limits — use `gemini-2.5-flash-lite` (cheapest model)
+- Ask Thine for `.env` credentials (never commit them).
+- ChromaDB and MySQL live on a remote VPS. The backend needs them to run the RAG features.
+- Gemini and other cloud AI keys have usage limits. Check the provider dashboard before a demo.

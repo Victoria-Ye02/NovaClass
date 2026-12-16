@@ -9,21 +9,21 @@ export const SKILLS = {
 };
 
 export const TIP_KINDS = {
-  context: { icon: "🔍", en: "Context First", my: "ရှေ့နောက်စာသား အရင်ကြည့်", vi: "Xem ngữ cảnh trước", ko: "문맥 먼저" },
-  tense: { icon: "⏰", en: "Tense Check", my: "ကာလ စစ်ဆေး", vi: "Kiểm tra thì", ko: "시제 확인" },
-  nuance: { icon: "💡", en: "Grammar Nuance", my: "သဒ္ဒါ အရိပ်အမြွက်", vi: "Sắc thái ngữ pháp", ko: "문법의 뉘앙스" },
-  time: { icon: "⏱️", en: "Time Limit", my: "အချိန်ကန့်သတ်", vi: "Giới hạn thời gian", ko: "시간 제한" },
-  trap: { icon: "⚠️", en: "Watch Out", my: "သတိထားရန်", vi: "Cần lưu ý", ko: "주의" },
-  key: { icon: "🔑", en: "Key Idea", my: "အဓိက သော့ချက်", vi: "Ý chính", ko: "핵심 아이디어" },
-  point: { icon: "📌", en: "Key Point", my: "အဓိကအချက်", vi: "Điểm quan trọng", ko: "핵심 포인트" },
-  example: { icon: "📝", en: "Example", my: "ဥပမာ", vi: "Ví dụ", ko: "예시" },
-  check: { icon: "✅", en: "Check", my: "စစ်ဆေးရန်", vi: "Kiểm tra", ko: "확인" },
+  context: { icon: "search", en: "Context First", my: "ရှေ့နောက်စာသား အရင်ကြည့်", vi: "Xem ngữ cảnh trước", ko: "문맥 먼저" },
+  tense: { icon: "clock", en: "Tense Check", my: "ကာလ စစ်ဆေး", vi: "Kiểm tra thì", ko: "시제 확인" },
+  nuance: { icon: "idea", en: "Grammar Nuance", my: "သဒ္ဒါ အရိပ်အမြွက်", vi: "Sắc thái ngữ pháp", ko: "문법의 뉘앙스" },
+  time: { icon: "timer", en: "Time Limit", my: "အချိန်ကန့်သတ်", vi: "Giới hạn thời gian", ko: "시간 제한" },
+  trap: { icon: "alert", en: "Watch Out", my: "သတိထားရန်", vi: "Cần lưu ý", ko: "주의" },
+  key: { icon: "key", en: "Key Idea", my: "အဓိက သော့ချက်", vi: "Ý chính", ko: "핵심 아이디어" },
+  point: { icon: "pin", en: "Key Point", my: "အဓိကအချက်", vi: "Điểm quan trọng", ko: "핵심 포인트" },
+  example: { icon: "note", en: "Example", my: "ဥပမာ", vi: "Ví dụ", ko: "예시" },
+  check: { icon: "check-circle", en: "Check", my: "စစ်ဆေးရန်", vi: "Kiểm tra", ko: "확인" },
   note: { icon: "ℹ️", en: "Note", my: "မှတ်ချက်", vi: "Ghi chú", ko: "참고" },
 };
 
 // shown above the list: a tip that works for every question
 export const GENERAL_TIP = {
-  icon: "💡",
+  icon: "idea",
   en: "Read the question before you read the passage. If you know what to look for, you save a lot of time.",
   my: "မေးခွန်းကို စာမဖတ်ခင် အရင်ဖတ် ပါ။ ဘာရှာရမလဲ သိရင် အချိန်အများကြီး သက်သာပါတယ်။",
 };
@@ -32,7 +32,7 @@ export const GENERAL_TIP = {
 // [label, minutes]; `list` is an ordered list whose items may have a bold lead-in (`lead`).
 export const GUIDES = [
   {
-    id: "reading-time", skill: "reading", icon: "⏱️",
+    id: "reading-time", skill: "reading", icon: "timer",
     title: { en: "Time management tips", my: "အချိန်ခွဲဝေမှု အကြံပြုချက်" },
     table: {
       head: { en: ["Part", "Time"], my: ["အပိုင်း", "အချိန်"] },
@@ -52,7 +52,7 @@ export const GUIDES = [
     ],
   },
   {
-    id: "listening-habits", skill: "listening", icon: "🏆",
+    id: "listening-habits", skill: "listening", icon: "trophy",
     title: { en: "The 5 most important habits (for Listening)", my: "အရေးကြီးဆုံး ကျင့်စဉ် ၅ ချက် (listening အတွက်)" },
     listTitle: null,
     list: [

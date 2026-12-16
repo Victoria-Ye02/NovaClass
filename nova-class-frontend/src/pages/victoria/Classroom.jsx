@@ -2,11 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import API from "../../services/api";
-
-const CARD_COLORS = [
-  "var(--primary)", "#E97316", "var(--primary)", "#059669",
-  "#E05252", "#0891B2", "#9333EA", "#D97706", "#0D9488",
-];
+import "./dashboard.css";
+import Icon from "../../components/Icon";
 
 export default function Classroom() {
   const navigate = useNavigate();
@@ -64,143 +61,71 @@ export default function Classroom() {
     setCreateForm({ name: "", subject: "", description: "" });
   }
 
+  const teaching = classes.filter(c => c.my_role === "teacher");
+  const enrolled = classes.filter(c => c.my_role === "student");
+  const banners = ["b1", "b2", "b3"];
+  const card = (cls, idx) => {
+    const isTeacher = cls.my_role === "teacher";
+    const count = cls.student_count || 0;
+    return (
+      <div key={cls.id} role="link" tabIndex={0} className="db-card db-class" onClick={() => navigate(`/classroom/${cls.id}`)}
+        onKeyDown={e => { if (e.key === "Enter") navigate(`/classroom/${cls.id}`); }}>
+        <div className={`db-banner ${banners[idx % 3]}`}>
+          <b>{cls.name}</b>
+          <small>{cls.subject || "General"}</small>
+          <span className="db-teacher" aria-hidden="true">{(cls.teacher_name || "T")[0].toUpperCase()}</span>
+        </div>
+        <div className="db-class-body">{cls.teacher_name || "Teacher"}{isTeacher && cls.code ? <> · <span className="cr-code">{cls.code}</span></> : null}</div>
+        <div className="db-class-foot">
+          <span className={`db-tag ${isTeacher ? "teach" : "learn"}`}>{isTeacher ? "Teacher" : "Student"}</span>
+          <span>{count} student{count !== 1 ? "s" : ""}</span>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg)" }}>
       <Sidebar />
-      <main style={{ marginLeft: "240px", flex: 1, padding: "32px" }}>
-        {/* Header */}
-        <div style={{ marginBottom: "32px", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+      <main className="db-page" style={{ marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0, padding: "34px 40px 64px", boxSizing: "border-box" }}>
+        <div className="db-head">
           <div>
-            <h1 style={{ fontSize: "24px", fontWeight: 700, color: "var(--text)", margin: 0 }}>Classroom</h1>
-            <p style={{ fontSize: "14px", color: "var(--text-muted)", marginTop: "4px" }}>
-              Manage your classes and course materials
-            </p>
+            <p className="cr-eyebrow">Classroom</p>
+            <h1 className="db-h1">My Classes</h1>
+            <p className="db-sub">Manage your classes and course materials</p>
           </div>
-          <button
-            onClick={() => setModal("getstarted")}
-            style={{ ...btnPrimary, width: "auto" }}
-          >
-            + Join or Create
-          </button>
+          <div className="cr-join">
+            <input className="cr-field" value={joinCode} placeholder="Invite code" aria-label="Invite code"
+              onChange={e => setJoinCode(e.target.value.toUpperCase())} onKeyDown={e => e.key === "Enter" && handleJoin()} />
+            <button type="button" className="db-btn primary" onClick={handleJoin} disabled={submitting || !joinCode.trim()}>{submitting && !modal ? "Joining..." : "Join"}</button>
+            <button type="button" className="db-btn line" onClick={() => { setModal("create"); setError(""); }}>+ Create</button>
+          </div>
         </div>
+        {error && !modal && <p className="cr-error" role="alert">{error}</p>}
 
-        {/* Class Grid */}
         {loading ? (
-          <div style={{ textAlign: "center", padding: "80px", color: "var(--text-faint)", fontSize: "15px" }}>
-            Loading classes...
-          </div>
-        ) : (() => {
-          const teaching = classes.filter(c => c.my_role === "teacher");
-          const enrolled = classes.filter(c => c.my_role === "student");
-
-          const ClassCard = ({ cls, idx }) => {
-            const color = CARD_COLORS[idx % CARD_COLORS.length];
-            const initial = (cls.teacher_name || "T")[0].toUpperCase();
-            const isTeacher = cls.my_role === "teacher";
-            return (
-              <div
-                onClick={() => navigate(`/classroom/${cls.id}`)}
-                style={classCard}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = color; e.currentTarget.style.boxShadow = `0 4px 20px ${color}22`; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}
-              >
-                {/* Left color accent */}
-                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "4px", background: color, borderRadius: "12px 0 0 12px" }} />
-
-                <div style={{ padding: "18px 18px 18px 22px" }}>
-                  {/* Top row: name + role badge */}
-                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "10px", marginBottom: "6px" }}>
-                    <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)", lineHeight: 1.3, flex: 1 }}>
-                      {cls.name}
-                    </div>
-                    <span style={{ flexShrink: 0, fontSize: "10px", fontWeight: 700, color: color, background: color + "18", padding: "3px 9px", borderRadius: "20px", marginTop: "2px" }}>
-                      {isTeacher ? "Teacher" : "Student"}
-                    </span>
-                  </div>
-
-                  {/* Subject */}
-                  <div style={{ fontSize: "12px", color: "var(--text-faint)", marginBottom: "16px" }}>
-                    {cls.subject || "General"}
-                  </div>
-
-                  {/* Divider */}
-                  <div style={{ borderTop: "1px solid var(--border)", marginBottom: "14px" }} />
-
-                  {/* Bottom row */}
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    {/* Teacher info */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: color + "22", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700, color }}>
-                        {initial}
-                      </div>
-                      <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>{cls.teacher_name || "Teacher"}</span>
-                    </div>
-
-                    {/* Right: student count or class code */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                      {isTeacher && cls.code && (
-                        <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-muted)", letterSpacing: "1.5px", fontFamily: "monospace" }}>{cls.code}</span>
-                      )}
-                      <span style={{ fontSize: "12px", color: "var(--text-faint)" }}>
-                        {cls.student_count || 0} student{(cls.student_count || 0) !== 1 ? "s" : ""}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          };
-
-          return (
-            <div>
-              {/* Teaching section */}
-              {teaching.length > 0 && (
-                <div style={{ marginBottom: "32px" }}>
-                  <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span>Teaching</span>
-                    <span style={{ background: "var(--surface-alt)", color: "var(--text-muted)", borderRadius: "20px", padding: "1px 8px", fontSize: "11px", fontWeight: 600, letterSpacing: 0, textTransform: "none" }}>{teaching.length}</span>
-                  </div>
-                  <div style={gridStyle}>
-                    {teaching.map((cls, idx) => <ClassCard key={cls.id} cls={cls} idx={idx} />)}
-                  </div>
-                </div>
-              )}
-
-              {/* Enrolled section */}
-              {enrolled.length > 0 && (
-                <div style={{ marginBottom: "32px" }}>
-                  <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span>Enrolled</span>
-                    <span style={{ background: "var(--surface-alt)", color: "var(--text-muted)", borderRadius: "20px", padding: "1px 8px", fontSize: "11px", fontWeight: 600, letterSpacing: 0, textTransform: "none" }}>{enrolled.length}</span>
-                  </div>
-                  <div style={gridStyle}>
-                    {enrolled.map((cls, idx) => <ClassCard key={cls.id} cls={cls} idx={idx + teaching.length} />)}
-                  </div>
-                </div>
-              )}
-
-              {/* Add class card */}
-              <div style={gridStyle}>
-                <div
-                  onClick={() => setModal("getstarted")}
-                  style={addCard}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.background = "var(--primary-tint)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.background = "transparent"; }}
-                >
-                  <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "var(--surface-alt)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px", color: "var(--text-faint)" }}>+</div>
-                  <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-muted)" }}>Join or Create Class</div>
-                </div>
-              </div>
+          <p className="db-empty" style={{ textAlign: "center", padding: "80px 0" }}>Loading classes...</p>
+        ) : (
+          <>
+            {teaching.length > 0 && (
+              <section className="cr-sec">
+                <h2 className="cr-label">Teaching <span>{teaching.length}</span></h2>
+                <div className="db-classes cr-grid">{teaching.map((cls, i) => card(cls, i))}</div>
+              </section>
+            )}
+            {enrolled.length > 0 && (
+              <section className="cr-sec">
+                <h2 className="cr-label">Enrolled <span>{enrolled.length}</span></h2>
+                <div className="db-classes cr-grid">{enrolled.map((cls, i) => card(cls, i + teaching.length))}</div>
+              </section>
+            )}
+            <div className="db-classes cr-grid">
+              <button type="button" className="db-card db-class db-join" onClick={() => setModal("getstarted")}>
+                <span aria-hidden="true">＋</span>Join or Create Class
+              </button>
             </div>
-          );
-        })()}
-
-        {classes.length === 0 && !loading && (
-          <div style={{ textAlign: "center", paddingTop: "12px" }}>
-            <p style={{ fontSize: "14px", color: "var(--text-faint)" }}>
-              No classes yet. Click "+ Join or Create" to get started!
-            </p>
-          </div>
+            {classes.length === 0 && <p className="db-empty" style={{ textAlign: "center", marginTop: "12px" }}>No classes yet. Enter an invite code above, or create a class.</p>}
+          </>
         )}
       </main>
 
@@ -234,7 +159,7 @@ export default function Classroom() {
             {modal === "join" && (
               <div>
                 <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                  <div style={{ fontSize: "52px", marginBottom: "10px" }}>🎓</div>
+                  <div style={{ fontSize: "52px", marginBottom: "10px" }}><Icon name="graduation-cap" size="1em" /></div>
                   <h2 style={{ fontSize: "20px", fontWeight: 700, color: "var(--text)", margin: "0 0 6px" }}>
                     Join a Class
                   </h2>
@@ -271,7 +196,7 @@ export default function Classroom() {
             {modal === "create" && (
               <div>
                 <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                  <div style={{ fontSize: "52px", marginBottom: "10px" }}>📚</div>
+                  <div style={{ fontSize: "52px", marginBottom: "10px" }}><Icon name="library" size="1em" /></div>
                   <h2 style={{ fontSize: "20px", fontWeight: 700, color: "var(--text)", margin: "0 0 6px" }}>
                     Create a Class
                   </h2>
@@ -331,37 +256,7 @@ export default function Classroom() {
   );
 }
 
-// Styles
-const gridStyle = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-  gap: "20px",
-};
-
-const classCard = {
-  borderRadius: "12px",
-  overflow: "hidden",
-  cursor: "pointer",
-  background: "var(--surface)",
-  border: "1px solid var(--border)",
-  transition: "border-color 0.2s, box-shadow 0.2s",
-  position: "relative",
-};
-
-const addCard = {
-  borderRadius: "12px",
-  border: "1.5px dashed var(--border)",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "8px",
-  cursor: "pointer",
-  minHeight: "100px",
-  background: "transparent",
-  transition: "border-color 0.15s, background 0.15s",
-};
-
+// Styles (modals)
 const overlay = {
   position: "fixed", inset: 0,
   background: "rgba(0,0,0,0.5)",
@@ -378,7 +273,7 @@ const modalBox = {
 };
 
 const btnPrimary = {
-  background: "var(--primary)", color: "#fff",
+  background: "var(--primary)", color: "var(--primary-ink)",
   padding: "11px 20px", borderRadius: "10px",
   fontSize: "14px", fontWeight: 600, border: "none",
   cursor: "pointer", width: "100%",

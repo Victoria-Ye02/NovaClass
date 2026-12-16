@@ -32,7 +32,7 @@ export default function QuizPassage({ question, answered }) {
   return (
     <div style={q.listen} data-testid="quiz-listening">
       <div style={q.bar}>
-        <button type="button" style={q.btn} onClick={listen} aria-pressed={playing}>{playing ? "⏹ Stop" : "🔊 Listen"}</button>
+        <button type="button" style={q.btn} onClick={listen} aria-pressed={playing}>{playing ? "Stop" : "Listen"}</button>
         {progress && <span style={q.status} data-testid="quiz-audio-progress">Playing {progress.at} / {progress.total}…</span>}
         {!answered && <button type="button" style={q.btn} onClick={() => setShowScript(s => !s)} aria-expanded={showScript}>{showScript ? "Hide script" : "Show script"}</button>}
       </div>

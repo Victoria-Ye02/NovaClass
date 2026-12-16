@@ -5,6 +5,8 @@ import { useLang } from "../../LanguageContext";
 import { useTheme } from "../../ThemeContext";
 import API from "../../services/api";
 import TeacherVoiceCard from "./TeacherVoiceCard";
+import "./settings.css";
+import Icon from "../../components/Icon";
 
 // The API reports failures as { error: "..." }; anything without a response
 // never reached the server (a plain "failed" message would blame the wrong thing).
@@ -13,12 +15,34 @@ function apiErrorText(err, fallback) {
   return err.response.data?.error || fallback;
 }
 
+const TARGET_KEY = "nova_topik_target";
+const LANGS = [
+  { code: "en", label: "English" },
+  { code: "my", label: "မြန်မာ" },
+  { code: "ko", label: "한국어" },
+  { code: "vi", label: "Tiếng Việt" },
+];
+const SECTIONS = [
+  { id: "st-profile", key: "profile", icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></> },
+  { id: "st-prefs", key: "appLanguage", icon: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></> },
+  { id: "st-look", key: "appearance", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 3v18M12 3a9 9 0 010 18" /></> },
+  { id: "st-voice", key: "voiceTitle", icon: <><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v3" /></> },
+  { id: "st-goal", label: "TOPIK Target", icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></> },
+  { id: "st-account", key: "account", icon: <><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 018 0v3" /></> },
+];
+
+function readTarget() {
+  try { return Number(localStorage.getItem(TARGET_KEY)) || 4; } catch { return 4; }
+}
+
 export default function Settings() {
   const [name, setName] = useState(localStorage.getItem("nova_name") || "Student");
   const [notif, setNotif]   = useState(true);
   const [saved, setSaved]   = useState(false);
   const [error, setError]   = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [section, setSection] = useState(SECTIONS[0].id);
+  const [target, setTarget] = useState(readTarget);
   const { lang, changeLang, t } = useLang();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -54,184 +78,127 @@ export default function Settings() {
     }
   }
 
+  function jump(e, id) {
+    e.preventDefault();
+    setSection(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function pickTarget(level) {
+    setTarget(level);
+    try { localStorage.setItem(TARGET_KEY, String(level)); } catch { /* not remembered */ }
+  }
+
   return (
-    <div style={s.layout}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg)" }}>
       <Sidebar />
-      <main style={s.main}>
-        <div style={s.topbar}>
-          <div>
-            <h2 style={s.title}>⚙️ {t("settingsTitle")}</h2>
-            <p style={s.sub}>{t("manageAccountPrefs")}</p>
-          </div>
-        </div>
+      <main className="st-page" style={{ marginLeft: "var(--sidebar-w)", flex: 1, minWidth: 0 }}>
+        <p className="st-eyebrow">{t("account")}</p>
+        <h1 className="st-h1">{t("settingsTitle")}</h1>
+        <p className="st-lead">{t("manageAccountPrefs")}</p>
 
-        <div style={s.grid}>
-          {/* Profile */}
-          <div style={s.card}>
-            <h3 style={s.cardTitle}>👤 {t("profile")}</h3>
-            <div style={s.avatarRow}>
-              <div style={s.bigAvatar}>{name[0]?.toUpperCase()}</div>
-              <div>
-                <div style={s.profileName}>{name}</div>
-                <div style={s.profileRole}>{t("student")} · TOPIK II</div>
+        <div className="st-layout">
+          <nav className="st-nav" aria-label="Settings sections">
+            {SECTIONS.map(sec => (
+              <a key={sec.id} href={`#${sec.id}`} className={section === sec.id ? "on" : ""} aria-current={section === sec.id || undefined} onClick={e => jump(e, sec.id)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">{sec.icon}</svg>{sec.label || t(sec.key)}
+              </a>
+            ))}
+          </nav>
+
+          <div className="st-main">
+            <div className="st-card st-hero" id="st-profile">
+              <span className="st-av" aria-hidden="true">{name[0]?.toUpperCase()}</span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <b className="st-name">{name}</b>
+                <div className="st-muted">{t("student")} · TOPIK II · Goal Level {target}</div>
               </div>
             </div>
-            <div style={s.field}>
-              <label style={s.label}>{t("displayName")}</label>
-              <input style={s.inp} value={name} onChange={e => setName(e.target.value)} />
-            </div>
-            <div style={s.field}>
-              <label style={s.label}>Email</label>
-              <input style={s.inp} placeholder="your@email.com" type="email" />
-            </div>
-          </div>
-
-          {/* Language */}
-          <div style={s.card}>
-            <h3 style={s.cardTitle}>🌐 {t("appLanguage")}</h3>
-            <p style={{ fontSize: "13px", color: "var(--text-muted)", marginBottom: "16px" }}>{t("languageDesc")}</p>
-
-            <div style={s.langRow}>
-              {[
-                { code: "en", flag: "🇬🇧", label: "English" },
-                { code: "my", flag: "🇲🇲", label: "မြန်မာ" },
-                { code: "ko", flag: "🇰🇷", label: "한국어" },
-                { code: "vi", flag: "🇻🇳", label: "Tiếng Việt" },
-              ].map(l => (
-                <div key={l.code}
-                  onClick={() => changeLang(l.code)}
-                  style={{
-                    ...s.langCard,
-                    border: lang === l.code ? "2.5px solid var(--primary)" : "2px solid var(--border)",
-                    background: lang === l.code ? "var(--primary-tint)" : "var(--surface-alt)",
-                  }}>
-                  <div style={{ fontSize: "30px" }}>{l.flag}</div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: lang === l.code ? "var(--primary)" : "var(--text-muted)", marginTop: "8px" }}>{l.label}</div>
-                  {lang === l.code && <div style={s.langCheck}>✓</div>}
-                </div>
-              ))}
-            </div>
-
-            <div style={{ ...s.toggleRow, marginTop: "20px" }}>
-              <div>
-                <div style={s.toggleLabel}>{t("notifications")}</div>
-                <div style={s.toggleSub}>{t("notificationsDesc")}</div>
+            <div className="st-card st-group">
+              <div className="st-row">
+                <div><b>{t("displayName")}</b><p>Shown to classmates and teachers</p></div>
+                <input className="st-field" value={name} onChange={e => setName(e.target.value)} aria-label={t("displayName")} />
               </div>
-              <div style={{ ...s.toggle, background: notif ? "var(--primary)" : "var(--border)" }}
-                onClick={() => setNotif(!notif)}>
-                <div style={{ ...s.toggleThumb, transform: notif ? "translateX(20px)" : "translateX(0)" }} />
+              <div className="st-row">
+                <div><b>Email</b><p>Used to sign in and for exam alerts</p></div>
+                <input className="st-field" placeholder="your@email.com" type="email" aria-label="Email" />
               </div>
             </div>
-          </div>
 
-          {/* Appearance */}
-          <div style={s.card}>
-            <h3 style={s.cardTitle}>🎨 {t("appearance")}</h3>
-            <p style={{ fontSize: "13px", color: "var(--text-muted)", marginBottom: "16px" }}>
-              {t("appearanceDesc")}
-            </p>
-            <div style={s.langRow}>
-              {[
-                { code: "light", icon: "☀️", label: t("light") },
-                { code: "dark", icon: "🌙", label: t("dark") },
-              ].map(o => (
-                <div key={o.code}
-                  onClick={() => { if (theme !== o.code) toggleTheme(); }}
-                  style={{
-                    ...s.langCard,
-                    border: theme === o.code ? "2.5px solid var(--primary)" : "2px solid var(--border)",
-                    background: theme === o.code ? "var(--primary-tint)" : "var(--surface-alt)",
-                  }}>
-                  <div style={{ fontSize: "30px" }}>{o.icon}</div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: theme === o.code ? "var(--primary)" : "var(--text-muted)", marginTop: "8px" }}>{o.label}</div>
-                  {theme === o.code && <div style={s.langCheck}>✓</div>}
+            <h2 className="st-sec" id="st-prefs">{t("appLanguage")}</h2>
+            <div className="st-card st-group">
+              <div className="st-row">
+                <div><b>{t("appLanguage")}</b><p>{t("languageDesc")}</p></div>
+                <div className="st-seg" role="radiogroup" aria-label={t("appLanguage")}>
+                  {LANGS.map(l => (
+                    <button key={l.code} type="button" role="radio" aria-checked={lang === l.code} className={lang === l.code ? "on" : ""} onClick={() => changeLang(l.code)}>{l.label}</button>
+                  ))}
                 </div>
-              ))}
+              </div>
+              <div className="st-row">
+                <div><b>{t("notifications")}</b><p>{t("notificationsDesc")}</p></div>
+                <button type="button" role="switch" aria-checked={notif} aria-label={t("notifications")} className={`st-switch${notif ? " on" : ""}`} onClick={() => setNotif(!notif)}><i /></button>
+              </div>
             </div>
-          </div>
 
-          {/* The teacher's own voice for the lessons */}
-          <TeacherVoiceCard cardStyle={s.card} titleStyle={s.cardTitle} />
-
-          {/* TOPIK Level */}
-          <div style={s.card}>
-            <h3 style={s.cardTitle}>🎯 TOPIK Target</h3>
-            <div style={s.levelGrid}>
-              {["Level 3","Level 4","Level 5","Level 6"].map((l, i) => (
-                <div key={i} style={{ ...s.levelCard, ...(i === 1 ? s.levelActive : {}) }}>
-                  <div style={s.levelNum}>{i+3}</div>
-                  <div style={s.levelName}>{l}</div>
-                  {i === 1 && <div style={s.levelBadge}>Current Goal</div>}
+            <h2 className="st-sec" id="st-look">{t("appearance")}</h2>
+            <div className="st-card st-group">
+              <div className="st-row st-col">
+                <div><b>{t("appearance")}</b><p>{t("appearanceDesc")}</p></div>
+                <div className="st-themes" role="radiogroup" aria-label={t("appearance")}>
+                  {[{ code: "light", label: t("light") }, { code: "dark", label: t("dark") }].map(o => (
+                    <button key={o.code} type="button" role="radio" aria-checked={theme === o.code} className={`st-theme${theme === o.code ? " on" : ""}`} onClick={() => { if (theme !== o.code) toggleTheme(); }}>
+                      <span className={`st-mini ${o.code}`} aria-hidden="true"><i><u /><u /><u /></i><em><u /><u /><u /></em></span>
+                      <span className="st-tl"><span className="st-radio" />{o.label}</span>
+                    </button>
+                  ))}
                 </div>
-              ))}
+              </div>
+            </div>
+
+            <h2 className="st-sec" id="st-voice">{t("voiceTitle")}</h2>
+            <TeacherVoiceCard cardStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "16px", padding: "20px 24px", boxShadow: "var(--shadow)" }}
+              titleStyle={{ fontSize: "15.5px", fontWeight: 700, marginBottom: "12px", color: "var(--text)" }} />
+
+            <h2 className="st-sec" id="st-goal">TOPIK Target</h2>
+            <div className="st-card st-group">
+              <div className="st-row">
+                <div><b>Target level</b><p>Smart Drill and mock exams adjust to this level</p></div>
+                <div className="st-seg" role="radiogroup" aria-label="Target level">
+                  {[3, 4, 5, 6].map(level => (
+                    <button key={level} type="button" role="radio" aria-checked={target === level} className={target === level ? "on" : ""} onClick={() => pickTarget(level)}>Level {level}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <h2 className="st-sec" id="st-account">{t("account")}</h2>
+            <div className="st-card st-group">
+              <div className="st-row">
+                <div><b>{t("currentPassword")}</b></div>
+                <input className="st-field" type="password" placeholder="••••••••" aria-label={t("currentPassword")} />
+              </div>
+              <div className="st-row">
+                <div><b>{t("newPassword")}</b><p>At least 8 characters</p></div>
+                <input className="st-field" type="password" placeholder="••••••••" aria-label={t("newPassword")} />
+              </div>
+              <div className="st-row st-end">
+                {error && <span className="st-err" role="alert"><Icon name="alert" size="1em" /> {error}</span>}
+                {saved && <span className="st-ok" role="status"><Icon name="check-circle" size="1em" /> {t("settingsSaved")}</span>}
+                <button type="button" className="st-btn primary" onClick={save}>{t("saveChanges")}</button>
+              </div>
+            </div>
+            <div className="st-card st-group st-danger">
+              <div className="st-row">
+                <div><b>{t("dangerZone")}</b><p>Removes your classes, drills and history. This can't be undone.</p></div>
+                <button type="button" className="st-btn danger" onClick={deleteAccount} disabled={deleting}>
+                  {deleting ? t("deletingAccount") : t("deleteAccountBtn")}
+                </button>
+              </div>
             </div>
           </div>
-
-          {/* Account */}
-          <div style={s.card}>
-            <h3 style={s.cardTitle}>🔐 {t("account")}</h3>
-            <div style={s.field}>
-              <label style={s.label}>{t("currentPassword")}</label>
-              <input style={s.inp} type="password" placeholder="••••••••" />
-            </div>
-            <div style={s.field}>
-              <label style={s.label}>{t("newPassword")}</label>
-              <input style={s.inp} type="password" placeholder="••••••••" />
-            </div>
-            <div style={s.dangerZone}>
-              <div style={s.dangerTitle}>⚠️ {t("dangerZone")}</div>
-              <button style={s.dangerBtn} onClick={deleteAccount} disabled={deleting}>
-                {deleting ? t("deletingAccount") : t("deleteAccountBtn")}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div style={s.saveRow}>
-          {error && <span style={s.errorMsg}>⚠️ {error}</span>}
-          {saved && <span style={s.savedMsg}>✅ {t("settingsSaved")}</span>}
-          <button style={s.saveBtn} onClick={save}>{t("saveChanges")}</button>
         </div>
       </main>
     </div>
   );
 }
-
-const s = {
-  layout: { display: "flex", minHeight: "100vh", background: "var(--bg)" },
-  main: { marginLeft: "240px", flex: 1, padding: "24px 32px" },
-  topbar: { marginBottom: "24px" },
-  title: { fontSize: "22px", fontWeight: 700, color: "var(--text)" },
-  sub: { fontSize: "13px", color: "var(--text-muted)" },
-  grid: { display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "20px", marginBottom: "24px" },
-  card: { background: "var(--surface)", borderRadius: "14px", padding: "24px", border: "1px solid var(--border)" },
-  cardTitle: { fontSize: "16px", fontWeight: 700, marginBottom: "20px", color: "var(--text)" },
-  avatarRow: { display: "flex", alignItems: "center", gap: "16px", marginBottom: "20px" },
-  bigAvatar: { width: "56px", height: "56px", borderRadius: "50%", background: "var(--primary)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", fontWeight: 700 },
-  profileName: { fontSize: "18px", fontWeight: 700, color: "var(--text)" },
-  profileRole: { fontSize: "13px", color: "var(--text-muted)" },
-  field: { marginBottom: "16px" },
-  label: { display: "block", fontSize: "13px", fontWeight: 600, color: "var(--text-muted)", marginBottom: "6px" },
-  inp: { width: "100%", padding: "10px 14px", border: "1.5px solid var(--border)", borderRadius: "10px", fontSize: "14px", color: "var(--text)", background: "var(--surface-alt)", boxSizing: "border-box" },
-  langRow: { display: "flex", gap: "12px" },
-  langCard: { flex: 1, borderRadius: "12px", padding: "20px 16px", textAlign: "center", cursor: "pointer", position: "relative", transition: "all 0.15s" },
-  langCheck: { position: "absolute", top: "8px", right: "10px", color: "var(--primary)", fontWeight: 800, fontSize: "14px" },
-  toggleRow: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 0", borderTop: "1px solid var(--border)" },
-  toggleLabel: { fontSize: "14px", fontWeight: 600, color: "var(--text)" },
-  toggleSub: { fontSize: "12px", color: "var(--text-faint)" },
-  toggle: { width: "44px", height: "24px", borderRadius: "12px", cursor: "pointer", position: "relative", transition: "background 0.2s", flexShrink: 0 },
-  toggleThumb: { position: "absolute", top: "3px", left: "3px", width: "18px", height: "18px", borderRadius: "50%", background: "#fff", transition: "transform 0.2s" },
-  levelGrid: { display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "12px" },
-  levelCard: { border: "2px solid var(--border)", borderRadius: "10px", padding: "16px", textAlign: "center", cursor: "pointer" },
-  levelActive: { border: "2px solid var(--primary)", background: "var(--primary-tint)" },
-  levelNum: { fontSize: "28px", fontWeight: 800, color: "var(--primary)" },
-  levelName: { fontSize: "13px", color: "var(--text-muted)", marginTop: "4px" },
-  levelBadge: { background: "var(--primary)", color: "#fff", borderRadius: "4px", padding: "2px 8px", fontSize: "10px", fontWeight: 700, marginTop: "6px", display: "inline-block" },
-  dangerZone: { marginTop: "20px", padding: "16px", background: "rgba(239,68,68,0.08)", borderRadius: "10px", border: "1px solid rgba(239,68,68,0.35)" },
-  dangerTitle: { fontSize: "13px", fontWeight: 700, color: "#dc2626", marginBottom: "8px" },
-  dangerBtn: { padding: "8px 16px", background: "#ef4444", color: "#fff", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer" },
-  saveRow: { display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "16px" },
-  savedMsg: { fontSize: "14px", color: "#10b981", fontWeight: 600 },
-  errorMsg: { fontSize: "14px", color: "#dc2626", fontWeight: 600 },
-  saveBtn: { background: "var(--primary)", color: "#fff", padding: "12px 28px", borderRadius: "10px", fontSize: "15px", fontWeight: 700, border: "none", cursor: "pointer" },
-};

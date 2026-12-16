@@ -1,56 +1,55 @@
-/* TOPIK Hub › Smart Drill. Built on the app's own tokens (index.css), like the Dashboard and Classroom pages,
-   so it follows the light / dark theme and looks like the rest of NovaClass. (It used to be the only page in
-   Tailwind's indigo palette.) */
+/* TOPIK Hub › Smart Drill. Only the app's own tokens (index.css :root / [data-theme]), so light and dark follow the rest of NovaClass. */
 .sd-page h1, .sd-page h2, .sd-page h3, .sd-page p, .sd-page ul, .sd-page ol, .sd-page dl, .sd-page dd { margin: 0; padding: 0; }
 .sd-page ul, .sd-page ol { list-style: none; }
-.sd-page { max-width: 1320px; }
-.sd-head { margin-bottom: 24px; }
-.sd-h1 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--text); text-wrap: balance; }
-.sd-sub { margin-top: 4px; color: var(--text-muted); font-size: 15px; max-width: 70ch; }
+.sd-page { max-width: 880px; margin: 0 auto; }
 
-.sd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
-.sd-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+/* page shell: the sidebar offset lives here, not in inline styles */
+.sd-layout { display: flex; min-height: 100vh; background: var(--bg); }
+.sd-main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; padding: 36px 40px 64px; box-sizing: border-box; }
+.sd-head { margin-bottom: 20px; }
+.sd-h1 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--text); }
+.sd-sub { margin-top: 4px; font-size: 14.5px; color: var(--text-muted); }
 
-.sd-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
-.sd-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-.sd-h2 { font-size: 17px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
-.sd-h2 svg { color: var(--primary-text); }
-.sd-note { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-.sd-count { flex: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--danger-soft); color: var(--danger); }
-.sd-count.zero { background: var(--surface-alt); color: var(--text-muted); }
+.sd-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
 
-/* settings */
-.sd-form { display: flex; flex-direction: column; gap: 22px; }
-.sd-field-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; color: var(--text); }
-.sd-field-label small { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+/* setup: one card, four short steps */
+.sd-setup { display: flex; flex-direction: column; gap: 22px; }
+.sd-setup-row { display: flex; gap: 28px; flex-wrap: wrap; }
+.sd-field-label { margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--text); }
+.sd-field-label small { margin-left: 6px; font-weight: 500; color: var(--text-muted); }
+.sd-field-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sd-field-head .sd-field-label { margin-bottom: 0; }
 
-.sd-seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); gap: 2px; }
-.sd-seg button { padding: 8px 16px; border-radius: 9px; background: none; font-size: 14px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
-.sd-seg button small { margin-left: 6px; font-size: 12px; font-weight: 500; opacity: .8; }
-.sd-seg button:hover { color: var(--text); }
-.sd-seg button[aria-pressed="true"] { background: var(--surface); color: var(--primary-text); box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
-
-.sd-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.sd-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-align: left; color: var(--text); transition: border-color .15s ease, background-color .15s ease; }
-.sd-option svg { flex: none; color: var(--text-muted); }
-.sd-option b { display: block; font-size: 14px; font-weight: 600; }
-.sd-option small { display: block; font-size: 12px; color: var(--text-muted); }
-.sd-option:hover { border-color: var(--primary); }
-.sd-option[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-tint); }
-.sd-option[aria-pressed="true"] svg, .sd-option[aria-pressed="true"] b { color: var(--primary-text); }
-
-.sd-range { display: flex; align-items: flex-end; gap: 10px; }
-.sd-range label { flex: 1; }
-.sd-range label span { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 5px; }
-.sd-range .sd-tilde { padding-bottom: 11px; color: var(--text-faint); }
-.sd-input { width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; outline: none; transition: border-color .15s ease, background-color .15s ease; }
+.sd-range { display: flex; align-items: center; gap: 8px; }
+.sd-range-box { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.sd-tilde { color: var(--text-faint); }
+.sd-input { width: 68px; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; outline: none; transition: border-color .15s ease, background-color .15s ease; }
 .sd-input:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px var(--primary-tint); }
 .sd-input[aria-invalid="true"] { border-color: var(--danger); }
-.sd-help { margin-top: 7px; font-size: 12.5px; color: var(--text-muted); }
-.sd-help.bad { color: var(--danger); }
+.sd-help { margin-top: 8px; font-size: 13px; color: var(--danger); }
 
-.sd-summary { font-size: 13.5px; color: var(--text-muted); padding-top: 18px; border-top: 1px solid var(--border); }
+/* the numbers: one tap each, the chosen range filled */
+.sd-numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.sd-numgrid button { height: 38px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); font: inherit; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.sd-numgrid button:hover { border-color: var(--primary); color: var(--text); }
+.sd-numgrid button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+
+.sd-notice { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--warn-ink); font-size: 13px; line-height: 1.55; }
+.sd-link { margin-left: 6px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+.sd-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); gap: 2px; }
+.sd-seg button { padding: 7px 14px; border-radius: 9px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+.sd-seg button:hover:not(:disabled) { color: var(--text); }
+.sd-seg button[aria-pressed="true"] { background: var(--surface); color: var(--primary-text); box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.sd-seg button:disabled { cursor: not-allowed; opacity: .55; }
+.sd-seg button[aria-pressed="true"]:disabled { opacity: 1; }
+
+/* footer: the plain-language summary, then the one action */
+.sd-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--border); }
+.sd-summary { font-size: 14px; color: var(--text-muted); }
 .sd-summary b { color: var(--text); font-weight: 600; }
+.sd-sets { margin-top: 4px; font-size: 13px; }
+.sd-set-cap { color: var(--text-faint); }
 
 .sd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease, color .15s ease, filter .15s ease; }
 .sd-btn.primary { background: var(--primary); color: var(--primary-ink); }
@@ -58,34 +57,10 @@
 .sd-btn.line { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .sd-btn.line:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-text); }
 .sd-btn.small { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
-.sd-btn.block { width: 100%; padding: 13px 18px; font-size: 15px; }
 .sd-btn:disabled { opacity: .5; cursor: not-allowed; }
+.sd-footer .sd-btn.primary { min-width: 200px; }
 
-/* lists on the right */
-.sd-list { display: flex; flex-direction: column; }
-.sd-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
-.sd-row:first-child { border-top: 0; padding-top: 0; }
-.sd-row-main { flex: 1; min-width: 0; }
-.sd-row-main b { display: block; font-size: 14px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sd-row-main small { display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
-.sd-num { flex: none; min-width: 40px; height: 32px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; background: var(--surface-alt); color: var(--text); font-size: 12.5px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
-.sd-act { flex: none; display: flex; align-items: center; gap: 6px; }
-.sd-select { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; }
-.sd-empty { padding: 14px; border-radius: 12px; background: var(--surface-alt); color: var(--text-muted); font-size: 13.5px; }
-.sd-card-foot { margin-top: 16px; }
-
-/* level tip: plain text, no decoration */
-.sd-tip-goal { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
-.sd-tip dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; font-size: 13.5px; line-height: 1.5; }
-.sd-tip dt { font-weight: 700; color: var(--text); }
-.sd-tip dd { color: var(--text-muted); }
-
-.sd-meter { height: 8px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
-.sd-meter i { display: block; height: 100%; width: 100%; border-radius: inherit; transform-origin: left; background: var(--primary); }
-.sd-meter-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 14px; color: var(--text); }
-.sd-meter-row b { font-variant-numeric: tabular-nums; }
-
-/* the drill itself (DrillFlow) */
+/* the drill (DrillFlow): steps, the question, the answer */
 .sd-flow-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
 .sd-steps { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-muted); }
 .sd-steps li { display: flex; align-items: center; gap: 8px; }
@@ -96,14 +71,19 @@
 .sd-steps li[data-state="완료"] .sd-step-n { background: var(--success-soft); border-color: transparent; color: var(--success); }
 .sd-steps li[data-state="건너뜀"] { text-decoration: line-through; }
 
+.sd-flow-meta { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sd-flow-meta span + span::before { content: "·"; margin-right: 10px; color: var(--text-faint); }
+.sd-flow-meta .sd-chip + span::before { content: none; }
+.sd-chip { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--primary-tint); color: var(--primary-text); }
+
 .sd-flow-h2 { font-size: 20px; font-weight: 800; color: var(--text); outline: none; }
 .sd-focus { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-muted); }
-.sd-chip { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--primary-tint); color: var(--primary-text); }
 .sd-status { margin-top: 16px; font-size: 14px; color: var(--text-muted); }
 .sd-small { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
 .sd-alert { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); font-size: 14px; flex-wrap: wrap; }
 
 .sd-questions { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.sd-questions .sd-card { padding: 20px 22px; }
 .sd-q-meta { font-size: 12.5px; font-weight: 700; color: var(--primary-text); }
 .sd-q-text { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--text); white-space: pre-wrap; line-height: 1.6; }
 .sd-q-body { margin-top: 10px; }
@@ -134,50 +114,15 @@
 .sd-dl div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14px; }
 .sd-dl dt { color: var(--text-muted); }
 .sd-dl dd { font-weight: 600; color: var(--text); }
-
-.sd-page button:focus-visible, .sd-page select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-
-/* 1. target level bar: one row above both columns, locked while a drill runs */
-.sd-levelbar { display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
-.sd-levelbar-pick { display: flex; align-items: center; gap: 12px; }
-.sd-levelbar-text { flex: 1; min-width: 260px; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); max-width: 78ch; }
-.sd-levelbar-text b { color: var(--text); font-weight: 600; }
-.sd-seg button:disabled { cursor: not-allowed; opacity: .55; }
-.sd-seg button[aria-pressed="true"]:disabled { opacity: 1; }
-
-/* level advice under the range, and the set plan under the summary */
-.sd-notice { margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
-.sd-notice svg { flex: none; margin-top: 2px; }
-.sd-notice.warn { background: var(--warn-soft); color: var(--warn-ink); }
-.sd-link { margin-left: 6px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-.sd-summary p + p { margin-top: 6px; }
-.sd-sets { font-size: 13px; line-height: 1.55; }
-
-/* 2. 약한 부분: one card, a small group per kind of weak spot */
-.sd-group + .sd-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-.sd-group-h { margin-bottom: 8px; font-size: 13.5px; font-weight: 700; color: var(--text); }
-.sd-group-h small { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
-.sd-src { flex: none; min-width: 40px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); }
-.sd-src.exam { background: var(--primary-tint); color: var(--primary-text); }
-
-/* 3. focus ranges in the level guide */
-.sd-focus-ranges { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-.sd-label { margin-bottom: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
-.sd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.sd-chip-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
-.sd-chip-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-text); }
-.sd-chip-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-/* drill header: level · range · set */
-.sd-flow-meta { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.sd-flow-meta span + span::before { content: "·"; margin-right: 10px; color: var(--text-faint); }
-.sd-flow-meta .sd-chip + span::before { content: none; }
 .sd-next-set { margin-top: 14px; font-size: 14px; color: var(--text); }
 
-@media (max-width: 1100px) { .sd-grid { grid-template-columns: 1fr; } }
+.sd-page button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
 @media (max-width: 640px) {
-  .sd-options, .sd-choices { grid-template-columns: 1fr; }
+  .sd-main { padding: 20px 16px 48px; }
   .sd-card { padding: 18px; }
+  .sd-choices { grid-template-columns: 1fr; }
+  .sd-footer .sd-btn.primary { width: 100%; min-width: 0; }
   .sd-seg { display: flex; }
   .sd-seg button { flex: 1; }
 }

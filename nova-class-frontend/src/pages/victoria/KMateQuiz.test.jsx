@@ -386,7 +386,7 @@ describe("Smart Drill exam section and passages", () => {
   it("a listening question hides the script behind Listen / Show script, and shows it after answering", async () => {
     API.post.mockImplementation(async url => url === "/kmate/quiz/generate" ? { data: { questions: [pass, QUESTIONS[1]] } } : { data: new Blob(["mp3"]) });
     await start();
-    expect(screen.getByRole("button", { name: "🔊 Listen" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Listen" })).toBeTruthy();
     expect(screen.queryByTestId("quiz-script")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Show script" }));
     expect(screen.getByTestId("quiz-script").textContent).toContain("여자: 도서관에 가요.");
@@ -403,7 +403,7 @@ describe("Smart Drill exam section and passages", () => {
     vi.stubGlobal("URL", { createObjectURL: () => `blob:${played.length}` });
     vi.stubGlobal("Audio", function (src) { this.src = src; this.play = async () => { setTimeout(() => this.onended?.(), 0); }; this.pause = () => {}; });
     await start();
-    fireEvent.click(screen.getByRole("button", { name: "🔊 Listen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
     await waitFor(() => expect(played).toEqual(["어디 가세요?", "도서관에 가요."]));
     vi.unstubAllGlobals();
   });
@@ -449,9 +449,9 @@ describe("Listening audio feedback", () => {
     vi.stubGlobal("URL", { createObjectURL: () => "blob:x" });
     vi.stubGlobal("Audio", function () { this.play = async () => { setTimeout(() => this.onended?.(), 0); }; this.pause = () => {}; });
     await start();
-    fireEvent.click(screen.getByRole("button", { name: "🔊 Listen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
     await waitFor(() => expect(screen.getByTestId("quiz-audio-progress").textContent).toBe("Playing 2 / 2…"));
-    expect(screen.getByRole("button", { name: "⏹ Stop" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Stop" })).toBeTruthy();
     await waitFor(() => expect(typeof finish).toBe("function"));                                     // the second line is being fetched
     finish();
     await waitFor(() => expect(screen.queryByTestId("quiz-audio-progress")).toBeNull());
@@ -462,9 +462,9 @@ describe("Listening audio feedback", () => {
   it("tells the student when the ElevenLabs voice failed and nothing could be played", async () => {
     API.post.mockImplementation(async url => { if (url === "/kmate/quiz/generate") return { data: { questions: [lq("남자: 지금 몇 시예요?\n여자: 세 시예요."), QUESTIONS[1]] } }; throw new Error("503"); });
     await start();
-    fireEvent.click(screen.getByRole("button", { name: "🔊 Listen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
     expect((await screen.findByTestId("quiz-audio-note")).textContent).toContain("could not be played");
-    expect(screen.getByRole("button", { name: "🔊 Listen" })).toBeTruthy();                           // back to Listen, not stuck on Stop
+    expect(screen.getByRole("button", { name: "Listen" })).toBeTruthy();                           // back to Listen, not stuck on Stop
     vi.unstubAllGlobals();
   });
 
@@ -473,7 +473,7 @@ describe("Listening audio feedback", () => {
     vi.stubGlobal("speechSynthesis", { speak: vi.fn(), cancel: vi.fn(), getVoices: () => [] });
     vi.stubGlobal("SpeechSynthesisUtterance", function (text) { this.text = text; });
     await start();
-    fireEvent.click(screen.getByRole("button", { name: "🔊 Listen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
     expect((await screen.findByTestId("quiz-audio-note", {}, { timeout: 9000 })).textContent).toContain("browser voice was used");     // the browser voice gives no end signal, so each line is waited for
     vi.unstubAllGlobals();
   }, 15000);

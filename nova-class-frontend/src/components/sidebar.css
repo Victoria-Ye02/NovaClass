@@ -1,0 +1,100 @@
+/* App sidebar (design: novaclass-prototype.html). Wide = 260px, folded = 76px (icons only, with tooltips).
+   The width is published as --sidebar-w on <html>, and every page offsets its content by it. */
+.nsb { position: fixed; top: 0; left: 0; z-index: 30; width: var(--sidebar-w); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px 16px 14px; background: var(--surface); border-right: 1px solid var(--border); color: var(--text); }
+.nsb svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.nsb-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 20px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.nsb-brand-text { flex: 1; min-width: 0; white-space: nowrap; }
+.nsb-brand-text b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.01em; color: var(--primary-text); }
+.nsb-brand-text small { font-size: 13px; color: var(--text-muted); }
+.nsb-mark { display: none; width: 40px; height: 40px; border-radius: 12px; place-items: center; flex: none; background: var(--primary); color: var(--primary-ink); font-weight: 800; font-size: 20px; }
+.nsb-fold { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; align-self: flex-start; background: none; color: var(--text-muted); }
+.nsb-fold:hover { background: var(--surface-alt); color: var(--primary-text); }
+.nsb-fold svg { width: 19px; height: 19px; transition: transform .28s; }
+
+.nsb-menu { display: flex; flex-direction: column; gap: 4px; }
+.nsb-item { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: 10px; background: none; font-size: 15.5px; font-weight: 500; text-align: left; color: var(--text); white-space: nowrap; }
+.nsb-item svg { width: 20px; height: 20px; }
+.nsb-item:hover { background: var(--surface-alt); }
+.nsb-item.active { background: var(--primary-tint); color: var(--primary-text); font-weight: 600; }
+.nsb-item.hub-on { color: var(--primary-text); }
+.nsb-chev { margin-left: auto; width: 14px !important; height: 14px !important; transition: transform .25s; }
+.nsb-item[aria-expanded="true"] .nsb-chev { transform: rotate(90deg); }
+.nsb-hub { position: relative; }
+.nsb-sub { display: flex; flex-direction: column; gap: 2px; margin-left: 26px; padding-left: 10px; border-left: 1px solid var(--border); }
+.nsb-sub .nsb-item { font-size: 14px; padding: 8px 12px; color: var(--text-muted); }
+.nsb-sub .nsb-item.active { color: var(--primary-text); }
+.nsb-sub-title { display: none; }
+
+/* K_MATE: the menu turns into the chat history, the pages move to icons at the bottom */
+.nsb-chats { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; }
+.nsb-new { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--primary); background: var(--primary-tint); color: var(--primary-text); font-weight: 700; font-size: 14.5px; }
+.nsb-new:hover { background: var(--primary); color: var(--primary-ink); }
+.nsb-label { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px 6px; }
+.nsb-hist { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; }
+.nsb-row { display: flex; align-items: center; border-radius: 9px; transition: background-color .15s ease; }
+.nsb-row:hover { background: var(--surface-alt); }
+.nsb-row.on { background: var(--primary-tint); }
+.nsb-pick { flex: 1; min-width: 0; text-align: left; padding: 9px 12px; background: none; font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nsb-row.on .nsb-pick { color: var(--primary-text); font-weight: 600; }
+.nsb-del { flex: none; width: 30px; height: 30px; margin-right: 4px; border-radius: 7px; display: grid; place-items: center; background: none; color: var(--text-muted); opacity: 0; transition: opacity .15s ease, color .15s ease; }
+.nsb-row:hover .nsb-del, .nsb-del:focus-visible { opacity: 1; }
+.nsb-del:hover { color: var(--danger); background: var(--danger-soft); }
+@media (hover: none) { .nsb-del { opacity: 1; } }
+.nsb-empty { padding: 4px 12px; font-size: 13px; color: var(--text-faint); }
+.nsb-icons { margin-top: auto; display: flex; justify-content: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
+.nsb-icons a { position: relative; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); display: grid; place-items: center; }
+.nsb-icons a:hover { border-color: var(--primary); color: var(--primary-text); }
+.nsb-icons svg { width: 20px; height: 20px; }
+
+/* Footer: profile row (opens a menu with Settings and Logout), Theme and QR buttons */
+.nsb-foot { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.nsb.chats .nsb-foot { margin-top: 0; border-top: 0; }
+.nsb-me { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border-radius: 12px; background: none; text-align: left; color: var(--text); }
+.nsb-me:hover, .nsb-me[aria-expanded="true"] { background: var(--surface-alt); }
+.nsb-avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: 14px; }
+.nsb-me-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.nsb-me-t b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nsb-me-t small { font-size: 12px; font-weight: 500; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nsb-me-chev { width: 16px; height: 16px; color: var(--text-muted); transition: transform .2s; }
+.nsb-me[aria-expanded="true"] .nsb-me-chev { transform: rotate(180deg); }
+.nsb-pop { position: absolute; left: 0; right: 0; bottom: calc(100% - 4px); z-index: 40; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--menu-shadow); }
+.nsb-pop button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; background: none; font-size: 14px; font-weight: 600; text-align: left; color: var(--text); }
+.nsb-pop button:hover, .nsb-pop button:focus-visible { background: var(--surface-alt); outline: none; }
+.nsb-pop svg { width: 17px; height: 17px; }
+.nsb-pop .nsb-logout { color: var(--danger); }
+.nsb-pop .nsb-logout:hover, .nsb-pop .nsb-logout:focus-visible { background: var(--danger-soft); }
+.nsb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nsb-btns button { position: relative; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.nsb-btns button:hover { border-color: var(--primary); color: var(--primary-text); }
+.nsb-btns svg { width: 16px; height: 16px; }
+
+/* Folded */
+.nsb.folded { padding: 22px 12px 14px; }
+.nsb.folded .nsb-brand { flex-direction: column; padding: 0 0 14px; }
+.nsb.folded .nsb-brand-text, .nsb.folded .nsb-me-t, .nsb.folded .nsb-me-chev, .nsb.folded .nsb-btns span,
+.nsb.folded .nsb-label, .nsb.folded .nsb-hist, .nsb.folded .nsb-empty, .nsb.folded .nsb-new-t, .nsb.folded .nsb-text, .nsb.folded .nsb-chev { display: none; }
+.nsb.folded .nsb-mark { display: grid; }
+.nsb.folded .nsb-fold { align-self: center; }
+.nsb.folded .nsb-fold svg { transform: scaleX(-1); }
+.nsb.folded .nsb-menu > .nsb-item, .nsb.folded .nsb-hub > .nsb-item { justify-content: center; padding: 11px 0; gap: 0; }
+.nsb.folded .nsb-hub > .nsb-item.hub-on { background: var(--primary-tint); }
+.nsb.folded .nsb-me { justify-content: center; padding: 4px 0; }
+.nsb.folded .nsb-btns { grid-template-columns: 1fr; }
+.nsb.folded .nsb-new { position: relative; padding: 10px 0; }
+.nsb.folded .nsb-icons { flex-direction: column; align-items: center; }
+.nsb.folded .nsb-pop { left: calc(100% + 10px); right: auto; bottom: 0; min-width: 210px; }
+/* folded TOPIK Hub: its pages open as a flyout */
+.nsb.folded .nsb-sub { display: none; position: absolute; left: calc(100% + 10px); top: 0; z-index: 30; margin: 0; padding: 8px; min-width: 210px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--menu-shadow); }
+.nsb.folded .nsb-sub-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-faint); padding: 4px 12px 6px; }
+.nsb.folded .nsb-hub:hover .nsb-sub, .nsb.folded .nsb-hub:focus-within .nsb-sub { display: flex; }
+/* folded tooltips */
+.nsb.folded [data-tip]:hover::after, .nsb.folded [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; z-index: 30; pointer-events: none; }
+.nsb.folded .nsb-hub:hover > .nsb-item::after, .nsb.folded .nsb-hub:focus-within > .nsb-item::after { display: none; }
+
+.nsb button:focus-visible, .nsb a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  .nsb { width: 260px; }
+  .nsb-fold { display: none; }
+}

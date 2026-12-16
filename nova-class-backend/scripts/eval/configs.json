@@ -51,6 +51,39 @@
       "pricePer1M": { "input": 0, "output": 0, "source": "free tier: $0 (no paid usage)" }
     },
     {
+      "id": "openrouter-gpt",
+      "label": "OpenRouter · GPT (openai/gpt-4o-mini)",
+      "provider": "openai-compatible",
+      "model": "openai/gpt-4o-mini",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "tier": "fast",
+      "requires": ["OPENROUTER_API_KEY"],
+      "pricePer1M": { "input": null, "output": null, "source": "fill in from openrouter.ai/models (not verified)" }
+    },
+    {
+      "id": "openrouter-gemini",
+      "label": "OpenRouter · Gemini (google/gemini-2.5-flash)",
+      "provider": "openai-compatible",
+      "model": "google/gemini-2.5-flash",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "tier": "fast",
+      "requires": ["OPENROUTER_API_KEY"],
+      "pricePer1M": { "input": null, "output": null, "source": "fill in from openrouter.ai/models (not verified)" }
+    },
+    {
+      "id": "openrouter-claude",
+      "label": "OpenRouter · Claude (anthropic/claude-sonnet-4.5)",
+      "provider": "openai-compatible",
+      "model": "anthropic/claude-sonnet-4.5",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "tier": "reasoning",
+      "requires": ["OPENROUTER_API_KEY"],
+      "pricePer1M": { "input": null, "output": null, "source": "fill in from openrouter.ai/models (not verified)" }
+    },
+    {
       "id": "local",
       "label": "Local · OpenAI-compatible server (e.g. Ollama)",
       "provider": "local",
