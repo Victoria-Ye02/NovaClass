@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import API, { uploadUrl } from "../../services/api";
+import API, { uploadUrl, materialFileUrl } from "../../services/api";
 import CommentContent from "../../components/CommentContent";
 import Icon from "../../components/Icon";
 import { btnStyle, matPostCard, dlBtn, sendBtn, fbPostCard, fbPinnedCard, fbAvatar, fbAvatarSm, fbTeacherBadge, fbStudentBadge, fbMaterialBadge, fbMenu, fbMenuItem, fbActionBtn, fbCommentBubble, fbCommentInput } from "./classDetailStyles";
@@ -290,7 +290,7 @@ export function PostCard({ post, myName, myId, isTeacher, onEdit, onDelete, onLi
               </div>
               {post.material_file_url && (
                 <a
-                  href={`http://localhost:5001/api/classroom/materials/${post.material_id}/file?download=1&token=${encodeURIComponent(localStorage.getItem("nova_token"))}`}
+                  href={`${materialFileUrl(post.material_id)}&download=1`}
                   target="_blank" rel="noopener noreferrer" style={dlBtn}
                 >
                   ↓ Download

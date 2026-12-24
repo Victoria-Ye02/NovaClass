@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Icon from "../../components/Icon";
+import { API_ORIGIN } from "../../services/api";
 
-const ADMIN_API = axios.create({ baseURL: "http://localhost:5001/api" });
+const ADMIN_API = axios.create({ baseURL: `${API_ORIGIN}/api` });
 
 function StatCard({ icon, label, value, sub, color }) {
   return (
@@ -170,18 +171,19 @@ export default function AdminDashboard() {
                 {/* Recent users table */}
                 <div style={{ background: "#fff", borderRadius: "12px", border: "1px solid #e5e7eb", overflow: "hidden" }}>
                   <div style={{ padding: "14px 20px", borderBottom: "1px solid #f3f4f6", fontSize: "13px", fontWeight: 700, color: "#374151" }}>
-                    Recent Signups
+                    All users · last active ({stats.allUsers?.length ?? 0})
                   </div>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
                     <thead>
                       <tr style={{ background: "#fafafa" }}>
                         <th style={{ padding: "10px 20px", textAlign: "left", fontWeight: 600, color: "#6b7280", fontSize: "11px", textTransform: "uppercase" }}>Name</th>
                         <th style={{ padding: "10px 12px", textAlign: "left", fontWeight: 600, color: "#6b7280", fontSize: "11px", textTransform: "uppercase" }}>Role</th>
+                        <th style={{ padding: "10px 12px", textAlign: "left", fontWeight: 600, color: "#6b7280", fontSize: "11px", textTransform: "uppercase" }}>Last active</th>
                         <th style={{ padding: "10px 20px 10px 12px", textAlign: "right", fontWeight: 600, color: "#6b7280", fontSize: "11px", textTransform: "uppercase" }}>Joined</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {stats.recentUsers.map((u, i) => (
+                      {(stats.allUsers || []).map((u, i) => (
                         <tr key={u.id} style={{ borderTop: i === 0 ? "none" : "1px solid #f3f4f6" }}>
                           <td style={{ padding: "10px 20px" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -200,6 +202,9 @@ export default function AdminDashboard() {
                               color={u.role === "teacher" ? "var(--primary)" : "#0369a1"}
                               bg={u.role === "teacher" ? "var(--primary-tint)" : "#e0f2fe"}
                             />
+                          </td>
+                          <td style={{ padding: "10px 12px", fontSize: "12px", color: u.minutes_ago != null && u.minutes_ago < 5 ? "#137333" : "#6b7280", fontWeight: u.minutes_ago != null && u.minutes_ago < 5 ? 700 : 400 }}>
+                            {u.last_seen_at == null ? "never" : u.minutes_ago < 1 ? "just now" : u.minutes_ago < 5 ? `● ${u.minutes_ago} min ago` : u.minutes_ago < 60 ? `${u.minutes_ago} min ago` : new Date(u.last_seen_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                           </td>
                           <td style={{ padding: "10px 20px 10px 12px", textAlign: "right", color: "#6b7280", fontSize: "12px" }}>
                             {new Date(u.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}

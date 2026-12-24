@@ -28,6 +28,10 @@ async function setup() {
   await conn.query(`ALTER TABLE users ADD COLUMN username VARCHAR(50) UNIQUE`).catch(err => {
     if (err.code !== "ER_DUP_FIELDNAME") throw err;
   });
+  // When the user was last active (auth.middleware.js writes it, the admin page lists it).
+  await conn.query(`ALTER TABLE users ADD COLUMN last_seen_at DATETIME NULL`).catch(err => {
+    if (err.code !== "ER_DUP_FIELDNAME") throw err;
+  });
 
   await conn.query(`
     CREATE TABLE IF NOT EXISTS classes (

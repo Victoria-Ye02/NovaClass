@@ -13,7 +13,7 @@ import useNarrationPlayer from "./lecture/useNarrationPlayer";
 import useQuickCheck from "./lecture/useQuickCheck";
 import usePushToTalk, { isPushToTalkSupported } from "./lecture/usePushToTalk";
 
-const API_ORIGIN = "http://localhost:5001";
+import { API_ORIGIN } from "../../services/api";
 
 const FILE_TYPE_LABEL = {
   pdf: "PDF", docx: "Word", pptx: "PowerPoint",

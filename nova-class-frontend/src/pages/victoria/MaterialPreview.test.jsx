@@ -21,6 +21,7 @@ vi.mock("../../LanguageContext", () => ({
 }));
 
 vi.mock("../../services/api", () => ({
+  API_ORIGIN: "http://localhost:5001",
   default: { get: vi.fn(), post: vi.fn() },
 }));
 

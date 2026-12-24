@@ -44,6 +44,12 @@ exports.getStats = async (req, res) => {
       ORDER BY student_count DESC
     `);
 
+    const [allUsers] = await pool.query(`
+      SELECT id, name, email, role, created_at, last_seen_at,
+        TIMESTAMPDIFF(MINUTE, last_seen_at, NOW()) AS minutes_ago
+      FROM users ORDER BY last_seen_at IS NULL, last_seen_at DESC, created_at DESC
+    `);
+
     const [[aiStats]] = await pool.query(`
       SELECT
         (SELECT COUNT(*) FROM chat_logs)                    AS ai_chats,
@@ -56,6 +62,7 @@ exports.getStats = async (req, res) => {
     res.json({
       users: userRoles,
       recentUsers,
+      allUsers,
       content: contentStats,
       classes: classesList,
       ai: aiStats,

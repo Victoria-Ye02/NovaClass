@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { handleExpiredSession, uploadUrl, materialFileUrl } from "./api";
+import { API_ORIGIN, handleExpiredSession, uploadUrl, materialFileUrl } from "./api";
 
 function memoryStorage(initial) {
   const data = new Map(Object.entries(initial));
@@ -11,15 +11,15 @@ describe("links to uploaded files", () => {
   const storage = memoryStorage({ nova_token: "abc+/=" });
 
   it("adds the encoded login token to a stored file name", () => {
-    expect(uploadUrl("17-1.pdf", { storage })).toBe("http://localhost:5001/uploads/17-1.pdf?token=abc%2B%2F%3D");
+    expect(uploadUrl("17-1.pdf", { storage })).toBe(`${API_ORIGIN}/uploads/17-1.pdf?token=abc%2B%2F%3D`);
   });
 
   it("accepts the /uploads/ form the API returns and encodes spaces", () => {
-    expect(uploadUrl("/uploads/a b.png", { storage })).toBe("http://localhost:5001/uploads/a%20b.png?token=abc%2B%2F%3D");
+    expect(uploadUrl("/uploads/a b.png", { storage })).toBe(`${API_ORIGIN}/uploads/a%20b.png?token=abc%2B%2F%3D`);
   });
 
   it("links a material's main file to its protected route", () => {
-    expect(materialFileUrl(7, { storage })).toBe("http://localhost:5001/api/classroom/materials/7/file?token=abc%2B%2F%3D");
+    expect(materialFileUrl(7, { storage })).toBe(`${API_ORIGIN}/api/classroom/materials/7/file?token=abc%2B%2F%3D`);
   });
 });
 
