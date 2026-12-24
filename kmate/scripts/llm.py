@@ -29,7 +29,8 @@ def _get_client():
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
             raise RuntimeError("OPENAI_API_KEY is not set. Add it to kmate/.env to enable the K.Mate tutor.")
-        _client = OpenAI(api_key=api_key)
+        base_url = os.getenv("OPENAI_BASE_URL")  # OpenAI-compatible gateway; unset = api.openai.com
+        _client = OpenAI(api_key=api_key, **({"base_url": base_url} if base_url else {}))
     return _client
 
 

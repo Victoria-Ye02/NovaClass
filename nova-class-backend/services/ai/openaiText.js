@@ -19,7 +19,10 @@ function createClient() {
     if (!process.env.OPENROUTER_API_KEY) throw new Error("LLM_PROVIDER=openrouter needs OPENROUTER_API_KEY to be set");
     return new OpenAI({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: OPENROUTER_BASE_URL, defaultHeaders: { "X-Title": "NovaClass" } });
   }
-  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  // OPENAI_BASE_URL points the default route at any OpenAI-compatible gateway (e.g. https://api.baze.co/v1).
+  // Unset = OpenAI's own API, exactly as before.
+  const baseURL = (process.env.OPENAI_BASE_URL || "").trim();
+  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY, ...(baseURL ? { baseURL } : {}) });
 }
 let client = createClient();
 
