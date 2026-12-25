@@ -1,5 +1,4 @@
 const crypto = require("node:crypto");
-const fs = require("node:fs");
 const path = require("node:path");
 
 const pool = require("../../config/db");
@@ -7,6 +6,7 @@ const ocr = require("../../services/ai/googleVisionOcr");
 const { normalizeCandidates } = require("../../services/highlights/candidates");
 const analyzer = require("../../services/highlights/analyze");
 const { getAccessibleMaterial } = require("../../services/access/materialAccess");
+const { fileVersion } = require("../../services/files/fileStore");
 
 const ANALYSIS_VERSION = 1;
 const MAX_PAGES = 2000;
@@ -24,11 +24,10 @@ async function sourceFingerprint(material) {
     throw error;
   }
 
-  const filePath = path.join(__dirname, "../../uploads", storedFilename);
-  const stat = await fs.promises.stat(filePath);
+  const { size, mtimeMs } = await fileVersion(storedFilename);
   return crypto
     .createHash("sha256")
-    .update(JSON.stringify([storedFilename, stat.size, stat.mtimeMs]))
+    .update(JSON.stringify([storedFilename, size, mtimeMs]))
     .digest("hex");
 }
 

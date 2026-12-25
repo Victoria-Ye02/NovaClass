@@ -21,6 +21,7 @@ const openingGreeting = (lang, name) => {
 };
 const pdfParse = require("pdf-parse");
 const { PAGE_MARKER_RE, pdfPageMarker, splitPagesFromMarkedText, replacePageText } = require("../../services/materials/pdfPages");
+const { saveUploads, removeFiles, localPath } = require("../../services/files/fileStore");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -892,6 +893,7 @@ exports.uploadMaterial = async (req, res) => {
       extraFiles.forEach(f => fs.unlink(f.path, () => {}));
       return res.status(access.status).json({ error: access.error });
     }
+    await saveUploads([primaryFile, ...extraFiles]);
 
     const title = req.body.title;
     const instructions = req.body.instructions || null;
@@ -1139,8 +1141,7 @@ Exception: if the student explicitly asks you to switch languages ("can we talk 
       // real image. Read the rendered page with Vision instead, and cache the
       // result back into text_content so no other student re-pays this cost.
       if (currentPage && pages.length > 0 && !currentPageHasText && mat.file_path?.toLowerCase().endsWith(".pdf")) {
-        const pdfPath = path.join(__dirname, "../../uploads", path.basename(mat.file_path));
-        const ocrText = await ocrPdfPageText(pdfPath, Number(currentPage));
+        const ocrText = await ocrPdfPageText(await localPath(mat.file_path), Number(currentPage));
         if (ocrText) {
           currentPageEntry = { page: Number(currentPage), text: ocrText };
           currentPageHasText = true;
@@ -1630,7 +1631,7 @@ exports.getMaterialFile = async (req, res) => {
     // file_path is always a bare filename written by multer — basename() guards
     // against path traversal even if that assumption ever changes upstream.
     const safeName = path.basename(m.file_path);
-    const filePath = path.join(__dirname, "../../uploads", safeName);
+    const filePath = await localPath(safeName);
     if (!fs.existsSync(filePath)) return res.status(404).json({ error: "File not found on disk" });
 
     const ext = (safeName.split(".").pop() || "").toLowerCase();
@@ -1824,6 +1825,7 @@ exports.updateMaterial = async (req, res) => {
 
     const primaryFile = req.files?.file?.[0] || null;
     const extraFiles = req.files?.files || [];
+    await saveUploads([primaryFile, ...extraFiles]);
 
     if (primaryFile) {
       if (m.file_path) {
@@ -1857,6 +1859,7 @@ exports.updateMaterial = async (req, res) => {
       "UPDATE materials SET title=?, instructions=?, week=?, file_path=?, text_content=?, ai_resources=? WHERE id=?",
       [title, instructions, week, filePath, textContent, aiResourcesJson, m.id]
     );
+    if (primaryFile) await removeFiles([m.file_path]);
 
     if (deleteFileIds.length) {
       await pool.query("DELETE FROM material_files WHERE id IN (?) AND material_id = ?", [deleteFileIds, m.id]);
@@ -2162,6 +2165,7 @@ exports.deleteMaterial = async (req, res) => {
     await pool.query("DELETE FROM pdf_highlights WHERE material_id=?", [m.id]).catch(() => {});
     await pool.query("DELETE FROM bookmarks WHERE material_id=?", [m.id]).catch(() => {});
     await pool.query("DELETE FROM materials WHERE id=?", [m.id]);
+    await removeFiles([m.file_path, ...extras.map(f => f.file_path)]);
 
     res.json({ success: true });
   } catch (err) { res.status(500).json({ error: err.message }); }

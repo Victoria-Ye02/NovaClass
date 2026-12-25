@@ -1,4 +1,5 @@
 const pool = require("../../config/db");
+const { saveUploads } = require("../../services/files/fileStore");
 
 async function checkAccess(classId, userId) {
   const [classes] = await pool.query("SELECT * FROM classes WHERE id = ?", [classId]);
@@ -78,6 +79,7 @@ exports.createPost = async (req, res) => {
 
     const postType = access.role === "teacher" ? "announcement" : "post";
     const image_path = req.file ? req.file.filename : null;
+    await saveUploads(req.file);
 
     const [result] = await pool.query(
       "INSERT INTO class_posts (class_id, author_id, content, type, image_path) VALUES (?, ?, ?, ?, ?)",

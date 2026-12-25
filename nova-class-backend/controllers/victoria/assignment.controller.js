@@ -2,6 +2,7 @@ const pool = require("../../config/db");
 const fs = require("fs");
 const { completeText } = require("../../services/ai/groqText");
 const { notifyUsers, notifyUser } = require("../../services/notifications");
+const { saveUploads } = require("../../services/files/fileStore");
 
 async function checkAccess(classId, userId) {
   const [classes] = await pool.query("SELECT * FROM classes WHERE id = ?", [classId]);
@@ -73,6 +74,7 @@ exports.createAssignment = async (req, res) => {
     if (!title?.trim()) return res.status(400).json({ error: "Title is required" });
     const draft = is_draft ? 1 : 0;
     const matId = material_id ? parseInt(material_id) : null;
+    await saveUploads(req.files);
 
     const [result] = await pool.query(
       "INSERT INTO assignments (class_id, title, instructions, due_date, points, is_draft, created_by, material_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -200,6 +202,7 @@ exports.submitAssignment = async (req, res) => {
     `);
 
     const uploadedFiles = req.files || [];
+    await saveUploads(uploadedFiles);
     const content = req.body.content || null;
     const now = new Date();
     const isLate = assignment.due_date && now > new Date(assignment.due_date);
@@ -488,6 +491,7 @@ exports.updateAssignment = async (req, res) => {
     const { title, instructions, due_date, points, is_draft } = req.body;
     let delete_file_ids = [];
     try { delete_file_ids = req.body.delete_file_ids ? JSON.parse(req.body.delete_file_ids) : []; } catch {}
+    await saveUploads(req.files);
 
     await pool.query(
       "UPDATE assignments SET title=?, instructions=?, due_date=?, points=?, is_draft=? WHERE id=?",

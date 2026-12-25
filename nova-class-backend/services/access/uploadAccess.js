@@ -43,10 +43,18 @@ async function findRecords(sql, fileName) {
   }
 }
 
+async function findAllRecords(fileName) {
+  return (await Promise.all(FILE_LOOKUPS.map(sql => findRecords(sql, fileName)))).flat();
+}
+
+// Several lessons can share one file, so it may only be deleted for good when this is false.
+async function isUploadInUse(fileName) {
+  return (await findAllRecords(fileName)).length > 0;
+}
+
 // Returns "allowed", "forbidden" or "unknown" (no table has this file).
 async function checkUploadAccess(fileName, userId) {
-  const results = await Promise.all(FILE_LOOKUPS.map(sql => findRecords(sql, fileName)));
-  const records = results.flat();
+  const records = await findAllRecords(fileName);
   if (records.length === 0) return "unknown";
 
   for (const { class_id: classId, owner_id: ownerId } of records) {
@@ -57,4 +65,4 @@ async function checkUploadAccess(fileName, userId) {
   return "forbidden";
 }
 
-module.exports = { checkUploadAccess };
+module.exports = { checkUploadAccess, isUploadInUse };

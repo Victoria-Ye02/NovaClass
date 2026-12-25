@@ -1,4 +1,5 @@
 const pool = require("../../config/db");
+const { saveUploads } = require("../../services/files/fileStore");
 
 async function checkAccess(classId, userId) {
   const [[cls]] = await pool.query("SELECT * FROM classes WHERE id=?", [classId]);
@@ -189,6 +190,7 @@ exports.createLeaveRequest = async (req, res) => {
     const { from_date, to_date, reason_type, details } = req.body;
     if (!from_date || !to_date) return res.status(400).json({ error: "from_date and to_date required" });
     const attachment_path = req.file ? req.file.filename : null;
+    await saveUploads(req.file);
     const [result] = await pool.query(
       "INSERT INTO leave_requests (class_id, student_id, from_date, to_date, reason_type, details, attachment_path) VALUES (?,?,?,?,?,?,?)",
       [req.params.id, userId, from_date, to_date, reason_type || "other", details || "", attachment_path]

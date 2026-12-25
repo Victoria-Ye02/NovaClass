@@ -411,6 +411,9 @@ async function setup() {
   for (const ddl of require("../services/topik/quizStore").TABLES) await conn.query(ddl);
   for (const ddl of require("../services/topik/guides").TABLES) await conn.query(ddl);   // cached strategy guides and grammar explanations
 
+  // Copies of uploaded files (also created on first use by fileStore)
+  for (const ddl of require("../services/files/fileStore").TABLES) await conn.query(ddl);
+
   console.log("✅ All tables created successfully");
   await conn.end();
 }

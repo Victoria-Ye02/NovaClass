@@ -1,8 +1,8 @@
 const crypto = require("crypto");
-const path = require("path");
 const pool = require("../../config/db");
 const { completeText, TEXT_MODEL } = require("../../services/ai/openaiText");
 const { ocrPdfPageText } = require("../../services/ai/pdfVision");
+const { localPath } = require("../../services/files/fileStore");
 const { splitPagesFromMarkedText, replacePageText } = require("../../services/materials/pdfPages");
 const { getLessonOutline } = require("../../services/lecture/outline");
 const { toSpokenBurmese } = require("../../services/ai/burmeseTerms");
@@ -99,8 +99,7 @@ async function loadPageText(materialId, page) {
   // page looks fine but nothing extracts. Read the rendered page instead and
   // cache that text so nobody pays for it twice.
   if (pageText.length < MIN_PAGE_TEXT && pages.length > 0 && mat.file_path?.toLowerCase().endsWith(".pdf")) {
-    const pdfPath = path.join(__dirname, "../../uploads", path.basename(mat.file_path));
-    const ocrText = await ocrPdfPageText(pdfPath, page);
+    const ocrText = await ocrPdfPageText(await localPath(mat.file_path), page);
     if (ocrText) {
       pageText = ocrText;
       pool.query("UPDATE materials SET text_content = ? WHERE id = ?", [replacePageText(mat.text_content, page, ocrText), materialId])

@@ -10,6 +10,8 @@ const jwt = require("jsonwebtoken");
 
 const pool = require("../config/db");
 const createUploadsRouter = require("../routes/victoria/uploads.routes");
+const { saveUploads } = require("../services/files/fileStore");
+const { memoryDatabase } = require("./helpers/memoryDatabase");
 
 const CLASS_ID = 1;
 const TEACHER = 10;
@@ -87,6 +89,24 @@ test.describe("GET /uploads/:file", () => {
       assert.equal((await get(file, OUTSIDER)).status, 403);
     });
   }
+
+  test("a file the disk has lost comes from its stored copy, but only for someone allowed to read it", async t => {
+    const storage = memoryDatabase();
+    pool.query = async (sql, params) => (/stored_file/.test(sql) ? storage.query(sql, params) : fakeQuery(sql, params));
+    const originalExecute = pool.execute;
+    pool.execute = storage.execute;
+    t.after(() => { pool.execute = originalExecute; });
+    const onDisk = path.join(root, "uploads", "submissions.txt");
+    await saveUploads({ filename: "submissions.txt", path: onDisk });
+    fs.rmSync(onDisk);
+
+    assert.equal((await get("submissions.txt", OTHER_STUDENT)).status, 403);
+    assert.equal(fs.existsSync(onDisk), false);
+
+    const asOwner = await get("submissions.txt", STUDENT);
+    assert.equal(asOwner.status, 200);
+    assert.equal(await asOwner.text(), "contents of submissions");
+  });
 
   for (const table of PRIVATE_TABLES) {
     const file = `${table}.txt`;

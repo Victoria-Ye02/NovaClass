@@ -12,6 +12,7 @@ const pdfVisionPath = require.resolve("../services/ai/pdfVision");
 const elevenLabsPath = require.resolve("../services/ai/elevenLabs");
 const burmeseTtsPath = require.resolve("../services/ai/burmeseTts");
 const teacherVoicesPath = require.resolve("../services/ai/teacherVoices");
+const fileStorePath = require.resolve("../services/files/fileStore");
 
 function loadController(t, { completeText, ocrPdfPageText, elevenLabsTextToSpeech, burmeseTextToSpeech, createVoice, deleteVoice } = {}) {
   const originalOpenaiText = require.cache[openaiTextPath];
@@ -60,6 +61,19 @@ function loadController(t, { completeText, ocrPdfPageText, elevenLabsTextToSpeec
     },
   };
 
+  // The uploads in these tests are names without a real file; keeping their contents is tested in storedUploads.test.js.
+  const originalFileStore = require.cache[fileStorePath];
+  require.cache[fileStorePath] = {
+    id: fileStorePath,
+    filename: fileStorePath,
+    loaded: true,
+    exports: {
+      saveUploads: async () => {},
+      removeFiles: async () => {},
+      localPath: async name => path.join("uploads", name),
+    },
+  };
+
   delete require.cache[controllerPath];
   delete require.cache[teacherVoicesPath];                               // a fresh "table is ready" state per test
 
@@ -75,6 +89,8 @@ function loadController(t, { completeText, ocrPdfPageText, elevenLabsTextToSpeec
     else delete require.cache[elevenLabsPath];
     if (originalBurmeseTts) require.cache[burmeseTtsPath] = originalBurmeseTts;
     else delete require.cache[burmeseTtsPath];
+    if (originalFileStore) require.cache[fileStorePath] = originalFileStore;
+    else delete require.cache[fileStorePath];
   });
   return controller;
 }

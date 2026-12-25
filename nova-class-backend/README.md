@@ -46,6 +46,7 @@ PORT=5001
 | `GOOGLE_APPLICATION_CREDENTIALS` | Absolute path to a Google Cloud service account JSON key file, used by `@google-cloud/vision` (see `services/ai/googleVision.js`) to OCR scanned/image-based PDF pages for highlight extraction. |
 | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection settings used by `mysql2` and `scripts/setup_db.js`. |
 | `PORT` | Port the Express server listens on (defaults to `5001` if unset). |
+| `UPLOAD_STORAGE_LIMIT_MB` | Optional. The most space the copies of uploaded files may take in the database (default `2048`). |
 
 ### Enabling Google Cloud Vision (for OCR on scanned PDFs)
 
@@ -90,6 +91,23 @@ node scripts/setup_db.js
 
 This creates (if they don't already exist) the `users`, `classes`,
 `class_members`, `materials`, and related tables the API depends on.
+
+### Uploaded files
+
+Uploads are written to `uploads/` and also copied into the database (tables
+`stored_files` and `stored_file_chunks`), because hosts such as Render's free
+plan wipe the disk on every restart. When a file is missing from `uploads/`,
+the server fetches it from the database the first time someone opens it. New
+uploads are refused once the copies reach `UPLOAD_STORAGE_LIMIT_MB`.
+
+Files that were uploaded before the database kept copies exist only on the
+computer that received them. Copy them once, into the database that `.env`
+points to:
+
+```bash
+node scripts/backfill_stored_files.js          # only lists what would be copied
+node scripts/backfill_stored_files.js --apply  # copies it
+```
 
 ## 4. Run the backend
 

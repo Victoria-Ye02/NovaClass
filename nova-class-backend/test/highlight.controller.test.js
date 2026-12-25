@@ -59,6 +59,7 @@ function materialAccessQuery({ teacherId = 2, member = true } = {}) {
       assert.deepEqual(params, [4, 2]);
       return [member ? [{ allowed: 1 }] : []];
     }
+    if (sql.includes("FROM stored_files")) return [[]];                   // uploaded before the database kept copies
     return null;
   };
 }
@@ -87,6 +88,26 @@ test("getHighlights denies a user who cannot access the material's class", async
 
   assert.equal(res.statusCode, 403);
   assert.deepEqual(res.body, { error: "Not a member of this class" });
+});
+
+test("finished highlights are still found after a restart gave the file a new time on disk", async () => {
+  fs.promises.stat = async () => ({ size: FILE_STAT.size, mtimeMs: FILE_STAT.mtimeMs + 86_400_000 });
+  const accessQuery = materialAccessQuery();
+  let lookedFor;
+  pool.query = async (sql, params) => {
+    if (sql.includes("FROM stored_files")) return [[{ size: FILE_STAT.size, modified_ms: FILE_STAT.mtimeMs }]];
+    if (sql.includes("FROM material_highlight_analyses")) {
+      lookedFor = params;
+      return [[]];
+    }
+    return accessQuery(sql, params);
+  };
+
+  const { req, res } = httpDouble({ params: { materialId: "9" } });
+  await controller.getHighlights(req, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(lookedFor, [9, FINGERPRINT, 1]);
 });
 
 test("two starts reuse the same material fingerprint and analysis ID", async () => {

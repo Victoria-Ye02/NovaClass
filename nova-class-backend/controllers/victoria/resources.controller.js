@@ -1,5 +1,6 @@
 const pool = require("../../config/db");
 const fs = require("fs");
+const { saveUploads, removeFiles } = require("../../services/files/fileStore");
 
 async function checkAccess(classId, userId) {
   const [classes] = await pool.query("SELECT * FROM classes WHERE id = ?", [classId]);
@@ -48,6 +49,7 @@ exports.addResource = async (req, res) => {
     const filePath = req.file ? req.file.filename : null;
     const type = filePath ? "file" : "link";
     if (type === "link" && !url?.trim()) return res.status(400).json({ error: "URL is required for link" });
+    await saveUploads(req.file);
 
     const [result] = await pool.query(
       "INSERT INTO resources (class_id, title, url, file_path, type, added_by) VALUES (?, ?, ?, ?, ?, ?)",
@@ -77,6 +79,7 @@ exports.deleteResource = async (req, res) => {
 
     if (resource.file_path) fs.unlink(`uploads/${resource.file_path}`, () => {});
     await pool.query("DELETE FROM resources WHERE id = ?", [req.params.id]);
+    await removeFiles([resource.file_path]);
     res.json({ message: "Deleted" });
   } catch (err) {
     res.status(500).json({ error: err.message });
