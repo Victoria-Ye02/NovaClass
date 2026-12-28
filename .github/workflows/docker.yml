@@ -26,9 +26,9 @@ jobs:
           test/javaRunner.test.js test/javaTracer.test.js test/nativeCode.test.js
           test/pythonTracer.test.js test/sqlRunner.test.js test/jsTracer.test.js
 
-      - name: The whole container, with 0.1 processor and 512 MB
+      - name: The whole container, with 0.1 processor, 512 MB and as few rights as possible
         run: |
-          docker run -d --name small --cpus 0.1 --memory 512m --memory-swap 512m $SETTINGS -p 10000:10000 api
+          docker run -d --name small --cpus 0.1 --memory 512m --memory-swap 512m --security-opt no-new-privileges --cap-drop ALL --cap-add SETUID --cap-add SETGID $SETTINGS -p 10000:10000 api
           timeout 180 sh -c 'until curl -sf localhost:10000; do sleep 1; done'
           docker exec -u node small node scripts/check_container.js
 
