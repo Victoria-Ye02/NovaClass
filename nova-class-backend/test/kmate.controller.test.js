@@ -290,6 +290,24 @@ test("codeCoach trace returns clamped, normalised execution steps", async (t) =>
   assert.equal(res.body.trace.steps[1].line, 2);
 });
 
+test("codeCoach trace falls back to the usual model when the AI provider does not offer gpt-4o", async (t) => {
+  const askedFor = [];
+  const codeCoach = loadCodeCoachController(t, async (request) => {
+    askedFor.push(request.model || "the usual model");
+    if (request.model) throw new Error(`404 Model '${request.model}' not found`);
+    return { choices: [{ message: { content: JSON.stringify({ total_steps: 1, steps: [
+      { current_step: 1, code_line_highlighted: 1, memory_state: { total: 0 }, printed: "", short_explanation: "start" },
+    ] }) } }] };
+  });
+
+  const { req, res } = httpDouble({ body: { code: "total = 0", action: "trace" } });
+  await codeCoach.codeCoach(req, res);
+
+  assert.equal(res.statusCode, 200, res.body.error);
+  assert.deepEqual(res.body.trace.steps.map(s => s.memory), [{ total: "0" }]);
+  assert.deepEqual(askedFor, ["gpt-4o", "the usual model"]);
+});
+
 test("codeCoach start returns the concepts the homework needs, falling back to the main lesson", async (t) => {
   const withConcepts = loadCodeCoachController(t, async () => ({
     choices: [{ message: { content: JSON.stringify({

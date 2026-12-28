@@ -43,4 +43,4 @@ async function ocrPdfPageText(pdfPath, pageNumber) {
   }
 }
 
-module.exports = { ocrPdfPageText };
+module.exports = { ocrPdfPageText, PDFTOPPM_PATH };

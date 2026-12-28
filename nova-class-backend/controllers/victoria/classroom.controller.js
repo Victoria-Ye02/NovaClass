@@ -1,6 +1,6 @@
 const pool = require("../../config/db");
 const { completeText, streamCompletion, describeImage } = require("../../services/ai/openaiText");
-const { ocrPdfPageText } = require("../../services/ai/pdfVision");
+const { ocrPdfPageText, PDFTOPPM_PATH } = require("../../services/ai/pdfVision");
 const { textToSpeech: elevenLabsTextToSpeech, createVoice: createElevenLabsVoice, deleteVoice: deleteElevenLabsVoice, BURMESE_LECTURE_VOICE_ID, BURMESE_LECTURE_MODEL_ID } = require("../../services/ai/elevenLabs");
 const teacherVoices = require("../../services/ai/teacherVoices");
 const { textToSpeech: burmeseTextToSpeech } = require("../../services/ai/burmeseTts");
@@ -558,7 +558,7 @@ async function readPdfPagesWithVision(pdfPath, maxPages = 10) {
   const tmpPrefix = `/tmp/ytpdf_${Date.now()}`;
   const pngFiles = [];
   try {
-    await execFileAsync("/opt/homebrew/bin/pdftoppm", [
+    await execFileAsync(PDFTOPPM_PATH, [
       "-r", "72", "-f", "1", "-l", String(maxPages), "-png", pdfPath, tmpPrefix
     ], { timeout: 60000 });
 

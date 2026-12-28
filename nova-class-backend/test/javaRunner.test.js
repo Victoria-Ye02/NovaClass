@@ -24,3 +24,10 @@ test("an infinite loop is stopped by the time limit", async () => {
   const r = await runJava("public class Loop { public static void main(String[] a) { while (true) {} } }");
   assert.equal(r.timedOut, true);
 });
+
+test("Burmese and Korean letters stay readable in the output, in a crash and in a compile error", async () => {
+  const main = body => `public class Hi { public static void main(String[] a) { ${body} } }`;
+  assert.equal((await runJava(main('System.out.println("မင်္ဂလာပါ 안녕");'))).output, "မင်္ဂလာပါ 안녕\n");
+  assert.match((await runJava(main('throw new RuntimeException("မင်္ဂလာပါ 안녕");'))).error, /မင်္ဂလာပါ 안녕/);
+  assert.match((await runJava(main('int x = "မင်္ဂလာပါ 안녕";'))).error, /မင်္ဂလာပါ 안녕/);
+});

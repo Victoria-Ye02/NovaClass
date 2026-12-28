@@ -12,6 +12,13 @@ const RUN_MS = 5000;
 const MAX_OUTPUT = 20000;
 const MAX_CODE = 20000;
 
+// Without this Java writes in the computer's own encoding. In a Docker container that is plain ASCII, and every Burmese
+// or Korean letter came out as "?".
+const UTF8 = ["-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8"];   // the first is for Java 17 and older
+// For javac and jdb the same, plus two options that suit a short job: they halve the processor time javac needs, which
+// a small server notices.
+const TOOL_OPTIONS = [...UTF8, "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC"].map(option => `-J${option}`);
+
 // `public class Name` decides the file name; otherwise the class that has main.
 function mainClassName(code) {
   const pub = code.match(/public\s+(?:final\s+|abstract\s+)*(?:class|record|enum|interface)\s+([A-Za-z_]\w*)/);
@@ -52,11 +59,11 @@ async function runJava(code, stdin = "") {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "nova-java-"));
   try {
     await fs.writeFile(path.join(dir, `${className}.java`), source);
-    const compiled = await runProcess("javac", ["-encoding", "UTF-8", `${className}.java`], { cwd: dir, timeoutMs: COMPILE_MS });
+    const compiled = await runProcess("javac", [...TOOL_OPTIONS, "-encoding", "UTF-8", `${className}.java`], { cwd: dir, timeoutMs: COMPILE_MS });
     if (compiled.timedOut) return { ok: false, output: "", error: "", timedOut: true };
     if (compiled.code !== 0) return { ok: false, output: "", error: (compiled.err || compiled.out).replaceAll(dir + path.sep, "").trim() };
 
-    const ran = await runProcess("java", ["-Xmx128m", "-Xss512k", "-Dfile.encoding=UTF-8", "-cp", dir, className], { cwd: dir, timeoutMs: RUN_MS, stdin: String(stdin).slice(0, 2000) });
+    const ran = await runProcess("java", ["-Xmx128m", "-Xss512k", ...UTF8, "-cp", dir, className], { cwd: dir, timeoutMs: RUN_MS, stdin: String(stdin).slice(0, 2000) });
     if (ran.timedOut) return { ok: false, output: ran.out, error: "", timedOut: true };
     return { ok: ran.code === 0, output: ran.out, error: ran.code === 0 ? "" : ran.err.replaceAll(dir + path.sep, "").trim() };
   } finally {
@@ -64,4 +71,4 @@ async function runJava(code, stdin = "") {
   }
 }
 
-module.exports = { runJava, mainClassName };
+module.exports = { runJava, mainClassName, TOOL_OPTIONS };

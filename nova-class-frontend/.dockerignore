@@ -1,0 +1,12 @@
+# Only the files listed here are used to build the website image. .env is among them because it holds nothing secret:
+# the VITE_ settings in it are part of the page every visitor downloads.
+*
+!.env
+!index.html
+!nginx.conf
+!package.json
+!package-lock.json
+!public
+!src
+!vite.config.js
+**/.DS_Store

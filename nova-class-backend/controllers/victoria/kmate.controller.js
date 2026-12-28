@@ -3,12 +3,7 @@ const { completeText } = require("../../services/ai/kmateText");
 // Homework Coach and the code assistant use OpenAI; only the K-Mate TOPIK parts (tutor via the Python service, practice quiz) use Claude.
 const { getSentenceAudio, AudioRequestError } = require("../../services/topik/sentenceAudio");
 const { completeText: completeCodeText } = require("../../services/ai/openaiText");
-const { runJava } = require("../../services/code/javaRunner");
-const { tracePython } = require("../../services/code/pythonTracer");
-const { traceJs } = require("../../services/code/jsTracer");
-const { traceJava } = require("../../services/code/javaTracer");
-const { runNative, traceNative } = require("../../services/code/nativeCode");
-const { runSql, traceSql } = require("../../services/code/sqlRunner");
+const { runJava, runNative, runSql, traceJava, traceJs, traceNative, tracePython, traceSql } = require("../../services/code");
 
 // Languages whose code is really run (and stepped through) to build the trace.
 const TRACERS = { python: tracePython, javascript: traceJs, java: (code, stdin) => traceJava(code, stdin), c: (code, stdin) => traceNative(code, "c", stdin), cpp: (code, stdin) => traceNative(code, "cpp", stdin), sql: (code, stdin, context) => traceSql(code, context) };
@@ -732,15 +727,17 @@ exports.codeCoach = async (req, res) => {
         const real = await traceByRunning(req.body.codeLanguage, code.slice(0, 4000), String(req.body.stdin || ""), String(req.body.context || ""), languageName, req.body.language).catch(() => null);
         if (real) return res.json({ trace: real });
       }
-      const completion = await completeInLanguage({
+      const request = {
         maxTokens: 3000,
         temperature: 0,
-        model: "gpt-4o",
         messages: [
           { role: "system", content: CODE_TRACE_PROMPT.replaceAll("{{LANGUAGE}}", languageName) },
           { role: "user", content: `Student's code:\n\`\`\`\n${code.slice(0, 4000)}\n\`\`\`` },
         ],
-      }, req.body.language);
+      };
+      // gpt-4o first; not every AI provider offers it, and then the coach's usual model has to do
+      const completion = await completeInLanguage({ ...request, model: "gpt-4o" }, req.body.language)
+        .catch(() => completeInLanguage(request, req.body.language));
       return res.json({ trace: parseTraceJson(completion.choices[0].message.content, code.slice(0, 4000)) });
     } catch (err) {
       return res.status(500).json({ error: err.message });

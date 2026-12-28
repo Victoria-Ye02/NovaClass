@@ -46,3 +46,10 @@ test("a compile error is reported without steps", async () => {
   assert.equal(r.steps.length, 0);
   assert.match(r.error, /error/);
 });
+
+test("Burmese and Korean letters stay readable in the variables, the printed text and a compile error", async () => {
+  const main = body => `public class Main {\n    public static void main(String[] args) {\n${body}\n    }\n}`;
+  const last = (await traceJava(main('        String s = "မင်္ဂလာပါ 안녕";\n        System.out.println(s);'))).steps.at(-1);
+  assert.deepEqual({ s: last.memory.s, printed: last.printed }, { s: '"မင်္ဂလာပါ 안녕"', printed: "မင်္ဂလာပါ 안녕\n" });
+  assert.match((await traceJava(main('        int x = "မင်္ဂလာပါ 안녕";'))).error, /မင်္ဂလာပါ 안녕/);
+});

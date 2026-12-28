@@ -35,7 +35,9 @@ app.use("/api/topik/study",   require("./routes/victoria/study.routes"));
 // --- Thine's routes (add as they land in routes/thine/) ---
 app.use("/api/topik", require("./routes/thine/exam.routes"));
 
-app.get("/", (req, res) => res.json({ status: "✅ Nova Class API running", port: process.env.PORT || 5001 }));
+// codeRunner tells whether students' programs can be run here, and by whom (see services/code/index.js).
+const { mode: codeRunner } = require("./services/code");
+app.get("/", (req, res) => res.json({ status: "✅ Nova Class API running", port: process.env.PORT || 5001, codeRunner }));
 
 // Catches multer/fileFilter errors and any other thrown errors as clean JSON
 // instead of Express's default HTML stack-trace page.

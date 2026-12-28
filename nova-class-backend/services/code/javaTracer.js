@@ -2,7 +2,7 @@ const { spawn } = require("node:child_process");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { mainClassName } = require("./javaRunner");
+const { mainClassName, TOOL_OPTIONS } = require("./javaRunner");
 
 // Traces Java by really running it under jdb (the JDK's own debugger), one `next` at a time: the line
 // about to run, the local variables, and what System.out has printed. A tiny launcher class sends
@@ -48,7 +48,7 @@ async function traceJava(code, stdin = "") {
     await fs.writeFile(outFile, "");
     await fs.writeFile(inFile, String(stdin).slice(0, 2000));
     const compiled = await new Promise(resolve => {
-      const p = spawn("javac", ["-g", "-encoding", "UTF-8", `${className}.java`, "NovaRunner.java"], { cwd: dir, env: { PATH: process.env.PATH } });
+      const p = spawn("javac", [...TOOL_OPTIONS, "-g", "-encoding", "UTF-8", `${className}.java`, "NovaRunner.java"], { cwd: dir, env: { PATH: process.env.PATH } });
       let err = "";
       p.stderr.on("data", d => { err += d; });
       p.stdout.on("data", d => { err += d; });
@@ -58,7 +58,7 @@ async function traceJava(code, stdin = "") {
     });
     if (compiled.code !== 0) return { steps: [], error: compiled.err.replaceAll(dir + path.sep, "").trim(), truncated: false };
 
-    jdb = spawn("jdb", ["-classpath", dir, "NovaRunner", className, outFile, inFile], { cwd: dir, env: { PATH: process.env.PATH } });
+    jdb = spawn("jdb", [...TOOL_OPTIONS, "-classpath", dir, "NovaRunner", className, outFile, inFile], { cwd: dir, env: { PATH: process.env.PATH } });
     let buf = "";
     let notify = null;
     const onData = d => { buf += d; if (notify) notify(); };

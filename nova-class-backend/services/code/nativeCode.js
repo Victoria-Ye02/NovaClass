@@ -27,6 +27,8 @@ target = dbg.GetSelectedTarget()
 target.BreakpointCreateByName("main")
 err = lldb.SBError()
 info = lldb.SBLaunchInfo([])
+# lldb asks for fixed memory addresses, which a Docker container refuses; the trace does not need them
+info.SetLaunchFlags(info.GetLaunchFlags() & ~lldb.eLaunchFlagDisableASLR)
 info.AddOpenFileAction(0, os.environ["NOVA_IN"], True, False)
 info.AddOpenFileAction(1, out_path, False, True)
 info.AddOpenFileAction(2, out_path, False, True)

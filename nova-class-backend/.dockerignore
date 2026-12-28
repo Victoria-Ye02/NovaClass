@@ -1,0 +1,16 @@
+# Only the files listed here go into the Docker image. Everything else stays out, so a password file (.env, .env.save),
+# a key or an uploaded file can never end up in it by accident. A new top-level folder the server needs must be added here.
+*
+!package.json
+!package-lock.json
+!server.js
+!docker-entrypoint.sh
+!config
+!controllers
+!data
+!middleware
+!routes
+!scripts
+!services
+**/.DS_Store
+**/.env*
