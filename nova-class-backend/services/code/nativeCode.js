@@ -13,8 +13,17 @@ const MAX_OUTPUT = 20000;
 const MAX_CODE = 8000;
 const MAX_STEPS = 300;
 
-// Makes stdout unbuffered, so the text printed so far can be read at every step.
-const UNBUFFER = '#include <stdio.h>\n__attribute__((constructor)) static void nova_unbuffer(void) { setvbuf(stdout, NULL, _IONBF, 0); }\n';
+// Linked into every program and run before its main(). It makes stdout unbuffered, so the text printed so far can be read
+// at every step, and refuses the program more than 256 MB of memory (Linux only): a push_back() in an endless loop would
+// otherwise take down a small server.
+const PREPARE = `#include <stdio.h>
+#include <sys/resource.h>
+__attribute__((constructor)) static void nova_prepare(void) {
+  setvbuf(stdout, NULL, _IONBF, 0);
+  struct rlimit memory = { 256 << 20, 256 << 20 };
+  setrlimit(RLIMIT_DATA, &memory);
+}
+`;
 
 const TRACER = String.raw`
 import lldb, json, os
@@ -142,10 +151,10 @@ async function build(code, language) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "nova-native-"));
   const srcName = isCpp ? "student.cpp" : "student.c";
   await fs.writeFile(path.join(dir, srcName), source);
-  await fs.writeFile(path.join(dir, "unbuffer.c"), UNBUFFER);
+  await fs.writeFile(path.join(dir, "prepare.c"), PREPARE);
   const args = isCpp
-    ? ["-g", "-O0", "-std=c++17", srcName, "unbuffer.c", "-o", "student"]
-    : ["-g", "-O0", srcName, "unbuffer.c", "-o", "student"];
+    ? ["-g", "-O0", "-std=c++17", srcName, "prepare.c", "-o", "student"]
+    : ["-g", "-O0", srcName, "prepare.c", "-o", "student"];
   const compiled = await runProcess(isCpp ? "g++" : "gcc", args, { cwd: dir, timeoutMs: COMPILE_MS });
   if (compiled.timedOut) return { dir, error: "", timedOut: true };
   if (compiled.code !== 0) return { dir, error: (compiled.err || compiled.out).replaceAll(dir + path.sep, "").trim() };

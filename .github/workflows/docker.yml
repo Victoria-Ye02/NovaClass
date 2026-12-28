@@ -1,0 +1,39 @@
+# Builds the API's Docker image, the one the live site runs, and tries it on a container as small as Render's free server.
+name: Docker
+
+on:
+  push:
+    paths: ["nova-class-backend/**", ".github/workflows/docker.yml"]
+  pull_request:
+    paths: ["nova-class-backend/**", ".github/workflows/docker.yml"]
+
+env:
+  # Placeholders: the server does not start without them, and nothing here calls a real AI or database.
+  SETTINGS: -e RENDER=true -e PORT=10000 -e DB_HOST=127.0.0.1 -e DB_PORT=1 -e JWT_SECRET=ci -e OPENAI_API_KEY=ci -e GROQ_API_KEY=ci
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t api nova-class-backend
+
+      - name: Run and step-by-step in every language, as the user that runs students' programs
+        run: >
+          docker run --rm --init --network none --user student --entrypoint node
+          -v "$PWD/nova-class-backend/test:/app/test:ro" api --test
+          test/javaRunner.test.js test/javaTracer.test.js test/nativeCode.test.js
+          test/pythonTracer.test.js test/sqlRunner.test.js test/jsTracer.test.js
+
+      - name: The whole container, with 0.1 processor and 512 MB
+        run: |
+          docker run -d --name small --cpus 0.1 --memory 512m --memory-swap 512m $SETTINGS -p 10000:10000 api
+          timeout 180 sh -c 'until curl -sf localhost:10000; do sleep 1; done'
+          docker exec -u node small node scripts/check_container.js
+
+      - name: No program is run where it could read a secret file
+        run: |
+          echo made-up > open.txt
+          docker run -d --name open $SETTINGS -v "$PWD/open.txt:/etc/secrets/open.txt:ro" -p 10001:10000 api
+          timeout 60 sh -c 'until curl -sf localhost:10001; do sleep 1; done' | grep '"codeRunner":"off"'

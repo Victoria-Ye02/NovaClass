@@ -70,6 +70,30 @@ test("an error thrown by a runner reaches the caller", async (t) => {
   await assert.rejects(loadCode(socketPath).tracePython(""), /No code to trace/);
 });
 
+test("the worker runs one program at a time, also after one that failed", async (t) => {
+  const { socketPath } = await startWorker(t);
+  const code = loadCode(socketPath);
+  const program = "import time\nprint(time.time())\ntime.sleep(0.3)\nprint(time.time())";
+  const [, ...runs] = await Promise.all([assert.rejects(code.tracePython("")), ...[1, 2, 3].map(() => code.tracePython(program))]);
+  const times = runs.map(r => r.steps.at(-1).printed.trim().split("\n").map(Number)).sort((a, b) => a[0] - b[0]);
+  assert.equal(times.length, 3);
+  for (let i = 1; i < times.length; i++) assert.ok(times[i][0] >= times[i - 1][1], "two programs ran at the same time");
+});
+
+test("a program is not started any more when the one who asked has stopped waiting", async (t) => {
+  const { socketPath } = await startWorker(t);
+  const code = loadCode(socketPath);
+  const proof = `${socketPath}.ran`;
+  const first = code.tracePython("import time\ntime.sleep(0.5)");
+  const req = http.request({ socketPath, method: "POST" }).on("error", () => {});
+  req.end(JSON.stringify({ name: "tracePython", args: [`open(${JSON.stringify(proof)}, "w")`] }));
+  await new Promise(resolve => setTimeout(resolve, 200));
+  req.destroy();
+  await first;
+  await code.tracePython("print(1)");   // its turn comes after the abandoned one
+  assert.equal(fs.existsSync(proof), false);
+});
+
 test("when the worker is gone the call fails; the program is never run by the server instead", async (t) => {
   const { worker, socketPath } = await startWorker(t);
   worker.kill("SIGKILL");

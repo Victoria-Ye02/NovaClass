@@ -41,6 +41,17 @@ test("a crash is reported instead of hanging, and an endless loop is stopped", a
   assert.equal(loop.timedOut, true);
 });
 
+test("a program that keeps asking for memory is refused before a small server runs out", { skip: process.platform !== "linux" && "only Linux enforces this limit" }, async () => {
+  const eat = `int mb = 0;
+    while (mb < 1024) { char *p = (char *) malloc(1 << 20); if (!p) break; memset(p, 1, 1 << 20); mb++; }
+    printf("%d", mb);
+    return 0;`;
+  const r = await runNative(`#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main() {\n${eat}\n}`, "c");
+  assert.ok(Number(r.output) > 100 && Number(r.output) <= 256, `got ${r.output} MB`);
+  const cpp = await runNative("#include <vector>\nint main() { std::vector<long> v; while (true) v.push_back(1); }", "cpp");
+  assert.match(cpp.error, /bad_alloc/);
+});
+
 test("tracing gives every iteration, steps into the student's function, and shows vectors", async () => {
   const r = await traceNative(CPP, "cpp");
   assert.equal(r.error, null);

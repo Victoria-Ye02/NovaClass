@@ -14,7 +14,7 @@ const mode = socketPath ? "worker" : isPublicSite ? "off" : "local";
 
 const NOT_AVAILABLE = "Running code is not available right now. Please try again in a moment.";
 const SWITCHED_OFF = "Running code is switched off on this website for now.";
-const WAIT_MS = 60000;   // longer than the slowest runner's own time limits together
+const WAIT_MS = 60000;   // for its turn (the worker runs one program at a time) and for the run itself
 
 function callWorker(name, args) {
   return new Promise((resolve, reject) => {
