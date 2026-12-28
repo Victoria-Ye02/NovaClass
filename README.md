@@ -150,13 +150,15 @@ docker compose down            # 종료
 
 ### 배포 (Render)
 
-루트의 [`render.yaml`](render.yaml)이 백엔드(Node 웹 서비스)와 프론트엔드(정적 사이트) 두 서비스를 정의합니다.
+루트의 [`render.yaml`](render.yaml)이 백엔드(Docker 웹 서비스)와 프론트엔드(정적 사이트) 두 서비스를 정의합니다.
 
 1. GitHub에 push → Render 대시보드에서 **New → Blueprint**로 저장소 연결
 2. `sync: false`로 표시된 변수(DB 접속 정보, `JWT_SECRET`, API 키, `VITE_GOOGLE_CLIENT_ID`, `VITE_API_ORIGIN` 등)를 Render 대시보드에서 입력
 3. `VITE_API_ORIGIN`에는 배포된 백엔드 주소를 넣고, 프론트엔드를 다시 빌드
 
-> 배포 사이트는 아직 Docker를 쓰지 않아서 학생 코드(C/C++, Java, SQL)의 Run이 꺼져 있고, 단계별 보기는 AI가 설명합니다. 백엔드를 위의 Docker 이미지로 바꾸면 자동으로 켜집니다. 현재 상태는 백엔드 주소(`/`)의 `codeRunner` 값(`off`, `worker`, `local`)으로 확인합니다.
+> 배포된 백엔드도 위의 Docker 이미지로 실행됩니다. 학생 코드는 한 번에 하나씩 실행되므로, 여러 명이 동시에 Run을 누르면 차례를 기다립니다. 무료 서버(0.1 CPU)에서는 한 번 실행에 C++은 3~5초, Java는 6~9초쯤 걸립니다.
+>
+> 현재 상태는 백엔드 주소(`/`)의 `codeRunner` 값으로 확인합니다. `worker`는 켜짐, `off`는 꺼짐입니다. 학생 코드가 서버의 비밀번호를 읽을 수 있는 환경이면 자동으로 꺼집니다.
 
 ### QR 바로가기 로컬 테스트 (휴대폰)
 

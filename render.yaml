@@ -3,18 +3,16 @@
 # in the Render dashboard (Environment tab) after the blueprint is created.
 
 services:
-  # Backend: Express API (nova-class-backend). Needs an external MySQL database.
+  # Backend: Express API (nova-class-backend), built from nova-class-backend/Dockerfile. Students' programs only run in
+  # that image; with the plain Node runtime the site switches running code off. Needs an external MySQL database.
   - type: web
     name: nova-class-backend
-    runtime: node
+    runtime: docker
     plan: free
     rootDir: nova-class-backend
-    buildCommand: npm install
-    startCommand: node server.js
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
-      - key: NODE_VERSION
-        value: 20
       - key: NODE_ENV
         value: production
       - key: DB_HOST
@@ -38,7 +36,7 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_TEXT_MODEL
-        value: gpt-4o-mini
+        sync: false   # depends on the AI provider; the server uses gpt-4o-mini when it is not set
       - key: GROQ_API_KEY
         sync: false
       - key: ELEVENLABS_API_KEY
