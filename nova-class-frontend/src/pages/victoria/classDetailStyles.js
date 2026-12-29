@@ -222,21 +222,10 @@ export const newMatBtn = {
   fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
 };
 
-export const weekLabel = {
-  fontSize: "12px", fontWeight: 700, color: "var(--text-faint)",
-  textTransform: "uppercase", letterSpacing: "1px", padding: "14px 0 6px",
-};
-
 export const matRow = {
   display: "flex", justifyContent: "space-between", alignItems: "center",
   padding: "14px 18px", background: "var(--surface)", border: "1px solid var(--border)",
   borderRadius: "10px", marginBottom: "3px", cursor: "pointer",
-};
-
-export const matIcon = {
-  width: "36px", height: "36px", borderRadius: "8px",
-  background: "var(--primary-tint)", display: "flex", alignItems: "center",
-  justifyContent: "center", fontSize: "16px", flexShrink: 0,
 };
 
 export const fileChip = {

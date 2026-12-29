@@ -1,0 +1,7 @@
+/* Tailwind for the Classwork cards. Only the classes written in ClassworkShelf.jsx are made (source(none) + @source), and
+   Tailwind's own page reset is left out, so no other page changes. Colours for the dark theme come from index.css. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./ClassworkShelf.jsx";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

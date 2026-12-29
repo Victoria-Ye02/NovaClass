@@ -49,6 +49,12 @@ export const translations = {
     assignments: "Assignments",
     lessons: "Lessons",
 
+    // Classwork cards
+    cwAll: "All", cwAssignment: "Assignment", cwLesson: "Lesson", cwWeek: "Week {n}", cwNew: "NEW", cwRead: "Read", cwDone: "Finished",
+    cwPending: "Pending", cwPoints: "{n} pts", cwDue: "Due {date}", cwTurnedIn: "{n} turned in", cwImage: "Image", cwFile: "File",
+    cwView: "View {file}", cwVideos: "Related Videos", cwMore: "Show file and videos", cwLessonMenu: "Lesson options", cwSetTopic: "Set topic",
+    cwStats: "Submission stats", cwEmpty: "No classwork posted yet.",
+
     // Assignment
     createAssignment: "Create Assignment",
     newMaterial: "+ New Material",
@@ -326,6 +332,12 @@ export const translations = {
     assignments: "အိမ်စာ",
     lessons: "သင်ခန်းစာ",
 
+    // Classwork cards
+    cwAll: "အားလုံး", cwAssignment: "အိမ်စာ", cwLesson: "သင်ခန်းစာ", cwWeek: "အပတ် {n}", cwNew: "အသစ်", cwRead: "ဖတ်ပြီး", cwDone: "ပြီးပါပြီ",
+    cwPending: "မတင်ရသေး", cwPoints: "အမှတ် {n}", cwDue: "နောက်ဆုံးရက် {date}", cwTurnedIn: "{n} ယောက် တင်ပြီး", cwImage: "ပုံ", cwFile: "ဖိုင်",
+    cwView: "{file} ကြည့်မည်", cwVideos: "ဆက်စပ် ဗီဒီယိုများ", cwMore: "ဖိုင်နဲ့ ဗီဒီယို ပြပါ", cwLessonMenu: "သင်ခန်းစာ မီနူး",
+    cwSetTopic: "ခေါင်းစဉ်ခွဲ သတ်မှတ်မည်", cwStats: "တင်သွင်းမှု အခြေအနေ", cwEmpty: "အိမ်စာနဲ့ သင်ခန်းစာ မတင်ရသေးပါ။",
+
     // Assignment
     createAssignment: "အိမ်စာ ဖန်တီးမည်",
     newMaterial: "+ သင်ခန်းစာ ထည့်မည်",
@@ -601,7 +613,12 @@ export const translations = {
 
     // Classwork sub-tabs
     assignments: "과제",
-    lessons: "수업 자료",
+    lessons: "강의",
+
+    // Classwork cards
+    cwAll: "전체", cwAssignment: "과제", cwLesson: "강의", cwWeek: "{n}주차", cwNew: "NEW", cwRead: "읽음", cwDone: "완료", cwPending: "미제출", cwPoints: "{n}점",
+    cwDue: "{date} 마감", cwTurnedIn: "{n}명 제출", cwImage: "이미지", cwFile: "파일", cwView: "{file} 보기", cwVideos: "관련 영상", cwMore: "파일과 영상 보기",
+    cwLessonMenu: "강의 메뉴", cwSetTopic: "주제 설정", cwStats: "제출 현황", cwEmpty: "아직 등록된 과제나 강의가 없습니다.",
 
     // Assignment
     createAssignment: "과제 만들기",
@@ -879,6 +896,12 @@ export const translations = {
     // Classwork sub-tabs
     assignments: "Bài tập",
     lessons: "Bài học",
+
+    // Classwork cards
+    cwAll: "Tất cả", cwAssignment: "Bài tập", cwLesson: "Bài học", cwWeek: "Tuần {n}", cwNew: "MỚI", cwRead: "Đã đọc", cwDone: "Hoàn thành",
+    cwPending: "Chưa nộp", cwPoints: "{n} điểm", cwDue: "Hạn {date}", cwTurnedIn: "{n} đã nộp", cwImage: "Hình ảnh", cwFile: "Tệp",
+    cwView: "Xem {file}", cwVideos: "Video liên quan", cwMore: "Xem tệp và video", cwLessonMenu: "Tùy chọn bài học", cwSetTopic: "Đặt chủ đề",
+    cwStats: "Thống kê nộp bài", cwEmpty: "Chưa có bài tập hay bài học nào.",
 
     // Assignment
     createAssignment: "Tạo bài tập",

@@ -68,4 +68,12 @@
     padding-right: 16px !important;
     padding-top: 64px !important;
   }
+
+  /* A class page is as wide as its row of tabs, so its right side was cut off on phones. While it shows the Classwork
+     cards it shrinks to the screen. (Its other pages have two columns side by side, which would become too narrow.) */
+  .cd-shelf { min-width: 0; }
+  .cd-shelf .cd-head { flex-wrap: wrap; gap: 8px; padding: 10px 12px !important; }
+  .cd-shelf .cd-tabs { flex-wrap: wrap; }
+  .cd-shelf .cd-tabs button { padding: 8px 10px !important; font-size: 13px !important; }
+  .cd-shelf .cd-body { padding: 20px 4px !important; }
 }

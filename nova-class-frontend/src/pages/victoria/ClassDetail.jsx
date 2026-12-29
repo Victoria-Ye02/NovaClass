@@ -7,9 +7,10 @@ import CommentContent from "../../components/CommentContent";
 import PrivateCommentsPanel from "../../components/PrivateCommentsPanel";
 import Icon from "../../components/Icon";
 import { SubmissionComments, MaterialAssignmentForm, FileCard, PostCard, QuizView } from "./ClassDetailHelpers";
+import ClassworkShelf from "./ClassworkShelf";
 import {
   extLabel, formatDate, layout, topHeader, backBtn, tabBtn, postBtn, sideCard,
-  banner, weekLabel, matIcon, fab, memberRow, memberAvatar, overlayStyle, modalStyle,
+  banner, fab, memberRow, memberAvatar, overlayStyle, modalStyle,
   btnPrimary, btnOutline, lbl, inp, aiMentorPanel, aiAvatarStyle, aiFeatureCard,
   fbComposerCard, fbComposerInput, fbAvatar,
 } from "./classDetailStyles";
@@ -54,7 +55,7 @@ export default function ClassDetail() {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [linkedAssign, setLinkedAssign] = useState(null); // null | { title, due_date, points }
-  const [expandedMats, setExpandedMats] = useState(new Set());
+  const [classworkFilter, setClassworkFilter] = useState("all"); // "all" | "assignments" | "lessons"
   const [generatingInstructions, setGeneratingInstructions] = useState(false);
   const [suggestedVideos, setSuggestedVideos] = useState([]);
   const [suggestingVideos, setSuggestingVideos] = useState(false);
@@ -160,6 +161,7 @@ export default function ClassDetail() {
 
   // Assignment state
   const [assignments, setAssignments] = useState([]);
+  const [assignmentsReady, setAssignmentsReady] = useState(false); // they load after the page itself
   const [assignModal, setAssignModal] = useState(false);
   const [assignForm, setAssignForm] = useState({ title: "", instructions: "", due_date: "", points: 100 });
   const [assignCreating, setAssignCreating] = useState(false);
@@ -335,7 +337,7 @@ export default function ClassDetail() {
           const target = list.find(a => String(a.id) === String(_initAssign));
           if (target) openAssignment(target);
         }
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => setAssignmentsReady(true));
       API.get(`/classroom/classes/${id}/resources`).then(r => setResources(r.data || [])).catch(() => {});
       API.get(`/classroom/classes/${id}/stream-stats`).then(r => setStreamStats(r.data)).catch(() => {});
       API.get(`/classroom/classes/${id}/ai-tutor`).then(r => {
@@ -886,6 +888,30 @@ export default function ClassDetail() {
     setMaterialEditId(mat.id);
   }
 
+  async function openLesson(mat) {
+    setSelectedMat(mat);
+    markMatSeen(mat.id);
+    setMatAssignments([]);
+    loadMatAssignments(mat.id);
+    setAiResult(null); setChatHistory([]);
+    if (aiHint) {
+      const action = aiHint;
+      setAiHint(false);
+      setAiModal(action);
+      if (action !== "chat") {
+        setAiLoading(true);
+        try {
+          const { data } = await API.post(`/classroom/materials/${mat.id}/ai`, { action, lang });
+          setAiResult(data.data);
+        } catch {
+          setAiResult({ error: "AI unavailable. Check GROQ_API_KEY in backend .env" });
+        } finally {
+          setAiLoading(false);
+        }
+      }
+    }
+  }
+
   async function loadMatAssignments(materialId) {
     try {
       const { data } = await API.get(`/classroom/materials/${materialId}/assignments`);
@@ -1143,13 +1169,6 @@ export default function ClassDetail() {
     }
   }
 
-  const weekGroups = materials.reduce((acc, mat) => {
-    const w = mat.week || 1;
-    if (!acc[w]) acc[w] = [];
-    acc[w].push(mat);
-    return acc;
-  }, {});
-
   const teacher = members.find(m => m.role === "teacher");
   const students = members.filter(m => m.role === "student");
 
@@ -1172,13 +1191,15 @@ export default function ClassDetail() {
     </div>
   );
 
+  const showsShelf = activeTab === "classwork" && !selectedMat && !assignPage; // fits a phone, see mobile-nav.css
+
   return (
     <div style={layout}>
       <Sidebar />
-      <div style={{ marginLeft: "var(--sidebar-w)", flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <div className={showsShelf ? "cd-shelf" : undefined} style={{ marginLeft: "var(--sidebar-w)", flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
 
         {/* Header */}
-        <div style={topHeader}>
+        <div className="cd-head" style={topHeader}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <button onClick={() => navigate("/classroom")} style={backBtn}>←</button>
             <div>
@@ -1186,7 +1207,7 @@ export default function ClassDetail() {
               {classInfo.subject && <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>{classInfo.subject}</p>}
             </div>
           </div>
-          <div style={{ display: "flex", gap: "4px" }}>
+          <div className="cd-tabs" style={{ display: "flex", gap: "4px" }}>
             {[
               { key: "stream", label: "Stream" },
               { key: "classwork", label: "Classwork" },
@@ -1205,7 +1226,7 @@ export default function ClassDetail() {
           </div>
         </div>
 
-        <div style={{ flex: 1, padding: "28px 32px", background: "var(--bg)" }}>
+        <div className="cd-body" style={{ flex: 1, padding: "28px 32px", background: "var(--bg)" }}>
 
           {/* ── STUDENT NOTICE BOXES (teacher notes) ── */}
           {!isTeacher && classNotices.length > 0 && (
@@ -1399,7 +1420,7 @@ export default function ClassDetail() {
 
                 {/* Teacher action buttons — hidden when viewing a material */}
                 {isTeacher && !selectedMat && (
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
                     {/* AI Tutor status chip */}
                     <button onClick={() => setTutorSetupOpen(true)} style={{ display: "flex", alignItems: "center", gap: "8px", background: tutorConfig?.enabled ? "rgba(34,197,94,0.12)" : "var(--surface-alt)", border: `1.5px solid ${tutorConfig?.enabled ? "rgba(34,197,94,0.4)" : "var(--border)"}`, borderRadius: "20px", padding: "6px 14px", fontSize: "12px", fontWeight: 700, color: tutorConfig?.enabled ? "#22c55e" : "var(--text-muted)", cursor: "pointer" }}>
                       <Icon name="bot" size="1em" /> AI Tutor {tutorConfig?.enabled ? "● Active" : "Setup"}
@@ -1678,93 +1699,7 @@ export default function ClassDetail() {
                   </div>
                 ) : null}
 
-                {/* ── Assignments list (unified classwork) ── */}
-                {!assignPage && !selectedMat && (
-                <div style={{ marginBottom: "28px" }}>
-                  {assignments.length === 0 ? (
-                    <div style={{ background: "var(--surface)", border: "1px dashed var(--border)", borderRadius: "10px", padding: "24px", textAlign: "center", color: "var(--text-faint)", fontSize: "13px" }}>
-                      {isTeacher ? 'Click "+ Assignment" to add one.' : "No assignments yet."}
-                    </div>
-                  ) : (
-                    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", overflow: "hidden" }}>
-                      {/* Table header */}
-                      <div style={{ display: "grid", gridTemplateColumns: "32px 1fr 100px 80px 80px 130px", gap: "0", background: "var(--bg)", borderBottom: "1px solid var(--border)", padding: "10px 16px", fontSize: "11px", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                        <div>No</div>
-                        <div>Title</div>
-                        <div style={{ textAlign: "center" }}>Status</div>
-                        <div style={{ textAlign: "center" }}>Submit</div>
-                        <div style={{ textAlign: "center" }}>Points</div>
-                        <div style={{ textAlign: "right" }}>Due Date</div>
-                      </div>
-                      {(() => {
-                        const visible = assignments.filter(a => isTeacher || !a.is_draft);
-                        // Group by topic
-                        const topics = [...new Set(visible.map(a => a.topic || ""))];
-                        return topics.map(topic => (
-                          <div key={topic || "__none__"}>
-                            {topic && (
-                              <div style={{ background: "var(--primary-tint)", padding: "6px 16px", fontSize: "12px", fontWeight: 700, color: "var(--primary)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", gap: "6px" }}>
-                                <Icon name="opened-folder" size={14} alt="" /> {topic}
-                              </div>
-                            )}
-                            {visible.filter(a => (a.topic || "") === topic).map((a, idx) => {
-                              const sub = a.my_submission;
-                              const pastDue = a.due_date && new Date() > new Date(a.due_date);
-                              const inProgress = !pastDue;
-                              const submitted = !!sub;
-                              const isUnread = !seenAssignIds.has(a.id);
-                              return (
-                                <div key={a.id} onClick={() => openAssignment(a)}
-                                  style={{ display: "grid", gridTemplateColumns: "32px 1fr 100px 80px 80px 150px", gap: "0", padding: "12px 16px", borderBottom: "1px solid var(--border)", cursor: "pointer", alignItems: "center", transition: "background 0.1s", background: isUnread ? "var(--primary-tint)" : "transparent" }}
-                                  onMouseEnter={e => e.currentTarget.style.background = "var(--bg)"}
-                                  onMouseLeave={e => e.currentTarget.style.background = isUnread ? "var(--primary-tint)" : "transparent"}
-                                >
-                                  <div style={{ position: "relative" }}>
-                                    <div style={{ fontSize: "12px", color: "var(--text-faint)" }}>{idx + 1}</div>
-                                    {isUnread && <span style={{ position: "absolute", top: "-2px", right: "-2px", width: "7px", height: "7px", borderRadius: "50%", background: "#ef4444", display: "block" }} />}
-                                  </div>
-                                  <div>
-                                    <div style={{ fontSize: "13px", fontWeight: isUnread ? 700 : 600, color: "var(--text)", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                                      {a.title}
-                                      {isUnread && !a.is_draft && <span style={{ fontSize: "10px", fontWeight: 800, color: "#ef4444", background: "rgba(239,68,68,0.12)", padding: "1px 6px", borderRadius: "10px" }}>NEW</span>}
-                                      {a.is_draft && <span style={{ fontSize: "10px", fontWeight: 700, color: "#f59e0b", background: "rgba(245,158,11,0.12)", padding: "1px 6px", borderRadius: "10px" }}>DRAFT</span>}
-                                    </div>
-                                    {isTeacher && <div style={{ fontSize: "11px", color: "var(--text-faint)" }}>{a.turned_in_count || 0} turned in</div>}
-                                  </div>
-                                  <div style={{ textAlign: "center" }}>
-                                    <span style={{ fontSize: "11px", fontWeight: 700, color: inProgress ? "#22c55e" : "var(--text-faint)", background: inProgress ? "rgba(34,197,94,0.12)" : "var(--surface-alt)", padding: "3px 8px", borderRadius: "20px" }}>
-                                      {inProgress ? "In Progress" : "Finished"}
-                                    </span>
-                                  </div>
-                                  <div style={{ textAlign: "center", fontSize: "18px" }}>
-                                    {isTeacher
-                                      ? <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>{a.turned_in_count || 0}</span>
-                                      : submitted ? <Icon name="checkmark" size={14} alt="Submitted" />
-                                      : <span style={{ color: "var(--border)" }}>—</span>}
-                                  </div>
-                                  <div style={{ textAlign: "center", fontSize: "12px", color: "var(--text-muted)" }}>{a.points}</div>
-                                  <div style={{ textAlign: "right", fontSize: "12px", color: pastDue ? "var(--text-faint)" : "var(--text-muted)", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "4px", flexWrap: "wrap" }}>
-                                    <span>{a.due_date ? formatDate(a.due_date) : "—"}</span>
-                                    {isTeacher && (
-                                      <div style={{ display: "flex", gap: "3px" }}>
-                                        <button onClick={e => { e.stopPropagation(); setTopicModal({ type: "assignment", id: a.id, current: a.topic || "" }); setTopicInput(a.topic || ""); }} style={{ display: "flex", padding: "2px 6px", background: "var(--surface-alt)", border: "none", borderRadius: "6px", cursor: "pointer" }} title="Set topic"><Icon name="opened-folder" size={12} alt="" /></button>
-                                        <button onClick={e => { e.stopPropagation(); openSubmissionStats(a.id); }} style={{ display: "flex", padding: "2px 6px", background: "var(--primary-tint)", border: "none", borderRadius: "6px", cursor: "pointer" }} title="Submission stats"><Icon name="bar-chart" size={12} alt="" /></button>
-                                        {a.is_draft && <button onClick={e => { e.stopPropagation(); publishDraft(a.id); }} style={{ fontSize: "10px", fontWeight: 700, color: "var(--primary-ink)", background: "var(--primary)", border: "none", padding: "2px 8px", borderRadius: "10px", cursor: "pointer" }}>Publish</button>}
-                                      </div>
-                                    )}
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        ));
-                      })()}
-                    </div>
-                  )}
-                </div>
-                )}
-
-                {/* ── Materials section (unified classwork) ── */}
+                {/* ── Lesson page, or the shelf of all homework and lessons ── */}
                 {!assignPage && (
                 <div>
                 {selectedMat ? (
@@ -2096,7 +2031,7 @@ export default function ClassDetail() {
 
                   </div>
                 ) : (
-                  /* ── Material list ── */
+                  /* ── Card shelf ── */
                   <>
                     {/* Hint: select a material to use AI */}
                     {aiHint && (
@@ -2110,125 +2045,12 @@ export default function ClassDetail() {
                       </div>
                     )}
 
-                    {materials.length === 0 ? (
-                      <div style={{ textAlign: "center", padding: "64px 0", color: "var(--text-faint)" }}>
-                        {isTeacher ? 'Click "+ Material" to add your first material.' : "No materials posted yet."}
-                      </div>
-                    ) : (
-                      Object.entries(weekGroups).sort((a, b) => Number(a[0]) - Number(b[0])).map(([week, mats]) => (
-                        <div key={week}>
-                          <div style={{ ...weekLabel, display: "flex", alignItems: "center", gap: "6px" }}><Icon name="book" size={14} alt="" /> Week {week}</div>
-                          {mats.map(mat => (
-                            <div key={mat.id} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", marginBottom: "10px", overflow: "hidden", position: "relative" }}>
-                              {/* Material row — click to open detail */}
-                              <div
-                                onContextMenu={isTeacher ? e => { e.preventDefault(); setMatMenu({ id: mat.id, x: Math.min(e.clientX, window.innerWidth - 184), y: e.clientY }); } : undefined}
-                                onClick={async () => {
-                                  setSelectedMat(mat);
-                                  markMatSeen(mat.id);
-                                  setMatAssignments([]);
-                                  loadMatAssignments(mat.id);
-                                  setAiResult(null); setChatHistory([]);
-                                  if (aiHint) {
-                                    const action = aiHint;
-                                    setAiHint(false);
-                                    setAiModal(action);
-                                    if (action !== "chat") {
-                                      setAiLoading(true);
-                                      try {
-                                        const { data } = await API.post(`/classroom/materials/${mat.id}/ai`, { action, lang });
-                                        setAiResult(data.data);
-                                      } catch {
-                                        setAiResult({ error: "AI unavailable. Check GROQ_API_KEY in backend .env" });
-                                      } finally {
-                                        setAiLoading(false);
-                                      }
-                                    }
-                                  }
-                                }}
-                                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", cursor: "pointer", background: !seenMatIds.has(mat.id) ? "var(--primary-tint)" : "transparent" }}
-                                onMouseEnter={e => e.currentTarget.style.background = "var(--bg)"}
-                                onMouseLeave={e => e.currentTarget.style.background = !seenMatIds.has(mat.id) ? "var(--primary-tint)" : "transparent"}
-                              >
-                                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                                  <div style={{ position: "relative" }}>
-                                    <div style={matIcon}><Icon name="file" size={18} alt="" /></div>
-                                    {!seenMatIds.has(mat.id) && <span style={{ position: "absolute", top: "-3px", right: "-3px", width: "8px", height: "8px", borderRadius: "50%", background: "#ef4444", border: "2px solid var(--surface)", display: "block" }} />}
-                                  </div>
-                                  <div>
-                                    <div style={{ fontSize: "14px", fontWeight: !seenMatIds.has(mat.id) ? 700 : 600, color: "var(--text)", display: "flex", alignItems: "center", gap: "6px" }}>
-                                      {mat.title}
-                                      {!seenMatIds.has(mat.id) && <span style={{ fontSize: "10px", fontWeight: 800, color: "#ef4444", background: "rgba(239,68,68,0.10)", padding: "1px 6px", borderRadius: "10px" }}>NEW</span>}
-                                    </div>
-                                    <div style={{ fontSize: "12px", color: "var(--text-faint)" }}>Posted {formatDate(mat.created_at)}</div>
-                                  </div>
-                                </div>
-                                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                  {mat.topic && <span style={{ fontSize: "11px", background: "var(--primary-tint)", color: "var(--primary)", padding: "2px 8px", borderRadius: "10px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px" }}><Icon name="opened-folder" size={11} alt="" /> {mat.topic}</span>}
-                                  {isTeacher && (
-                                    <button onClick={e => { e.stopPropagation(); setTopicModal({ type: "material", id: mat.id, current: mat.topic || "" }); setTopicInput(mat.topic || ""); }}
-                                      style={{ fontSize: "11px", padding: "2px 7px", background: "var(--surface-alt)", color: "var(--text-muted)", border: "none", borderRadius: "6px", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                      <Icon name="opened-folder" size={11} alt="" /> Topic
-                                    </button>
-                                  )}
-                                  {isTeacher && (
-                                    <button
-                                      onClick={e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); setMatMenu({ id: mat.id, x: r.right - 180, y: r.bottom + 4 }); }}
-                                      style={{ width: "26px", height: "26px", border: "none", background: "var(--surface-alt)", borderRadius: "6px", cursor: "pointer", fontSize: "14px", color: "var(--text-muted)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
-                                    >⋮</button>
-                                  )}
-                                  <button
-                                    onClick={e => { e.stopPropagation(); setExpandedMats(prev => { const n = new Set(prev); n.has(mat.id) ? n.delete(mat.id) : n.add(mat.id); return n; }); }}
-                                    style={{ width: "26px", height: "26px", border: "none", background: "none", cursor: "pointer", color: "var(--text-faint)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", transition: "transform 0.2s", transform: expandedMats.has(mat.id) ? "rotate(90deg)" : "rotate(0deg)" }}
-                                  >›</button>
-                                </div>
-                              </div>
-                              {/* Expanded panel — always shown when expanded */}
-                              {expandedMats.has(mat.id) && (
-                                <div style={{ borderTop: "1px solid var(--border)", padding: "10px 16px", background: "var(--surface-alt)" }}>
-                                  {/* PDF link */}
-                                  {mat.file_path && (
-                                    <a href={uploadUrl(mat.file_path)} target="_blank" rel="noopener noreferrer"
-                                      onClick={e => e.stopPropagation()}
-                                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "var(--primary)", fontWeight: 600, marginBottom: mat.ai_resources?.length > 0 ? "10px" : "0", textDecoration: "none" }}>
-                                      <Icon name="attach" size={12} alt="" /> View PDF
-                                    </a>
-                                  )}
-                                  {/* YouTube videos */}
-                                  {mat.ai_resources?.length > 0 ? (
-                                    <>
-                                      <div style={{ fontSize: "11px", color: "var(--text-faint)", fontWeight: 700, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}><Icon name="video" size={12} alt="" /> Related Videos</div>
-                                      <div style={{ display: "flex", gap: "8px", overflowX: "auto" }}>
-                                        {mat.ai_resources.map((r, i) => (
-                                          <a key={i} href={r.url} target="_blank" rel="noopener noreferrer"
-                                            onClick={e => e.stopPropagation()}
-                                            style={{ display: "flex", flexDirection: "column", flexShrink: 0, width: "140px", textDecoration: "none", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--border)" }}>
-                                            {r.thumbnail ? (
-                                              <img src={r.thumbnail} alt={r.title} style={{ width: "140px", height: "79px", objectFit: "cover" }} />
-                                            ) : (
-                                              <div style={{ width: "140px", height: "79px", background: "#ff0000", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                                <span style={{ fontSize: "20px", color: "#fff" }}>▶</span>
-                                              </div>
-                                            )}
-                                            <div style={{ padding: "4px 6px", background: "var(--surface)" }}>
-                                              <div style={{ fontSize: "10px", fontWeight: 600, color: "var(--text)", lineHeight: "1.3", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{r.title}</div>
-                                            </div>
-                                          </a>
-                                        ))}
-                                      </div>
-                                    </>
-                                  ) : (
-                                    !mat.file_path && (
-                                      <div style={{ fontSize: "12px", color: "var(--text-faint)" }}>No related videos.</div>
-                                    )
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      ))
-                    )}
+                    <ClassworkShelf assignments={assignments} lessons={materials} ready={assignmentsReady} isTeacher={isTeacher}
+                      seenAssignIds={seenAssignIds} seenLessonIds={seenMatIds} filter={classworkFilter} onFilter={setClassworkFilter}
+                      onOpenAssignment={openAssignment} onOpenLesson={openLesson}
+                      onLessonMenu={(matId, x, y) => setMatMenu({ id: matId, x, y })}
+                      onSetTopic={(type, item) => { setTopicModal({ type, id: item.id, current: item.topic || "" }); setTopicInput(item.topic || ""); }}
+                      onStats={openSubmissionStats} onPublish={publishDraft} />
                     {isTeacher && (
                       <button onClick={() => setUploadModal(true)} style={fab}>+</button>
                     )}
