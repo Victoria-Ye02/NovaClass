@@ -1,0 +1,3962 @@
+[
+  {
+    "cat": "idiom",
+    "n": 1,
+    "expr": "가닥을 잡다",
+    "meaning": {
+      "ko": "문제 해결 방법을 찾아내다.",
+      "my": "ပြဿနာဖြေရှင်းနည်း လမ်းစ ရှာတွေ့သည်",
+      "en": "To find a way to solve a problem; to get a handle on it.",
+      "vi": "Tìm ra hướng giải quyết vấn đề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 2,
+    "expr": "실마리를 찾다/잡다",
+    "meaning": {
+      "ko": "문제 해결 방법을 찾아내다.",
+      "my": "ဖြေရှင်းရန် လမ်းစ (အစ) ရသည်",
+      "en": "To find a clue or lead toward solving a problem.",
+      "vi": "Tìm ra manh mối để giải quyết vấn đề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 3,
+    "expr": "갈피를 못 잡다",
+    "meaning": {
+      "ko": "문제 해결 방법을 찾지 못하다.",
+      "my": "ဘာလုပ်ရမှန်း မသိ၊ လမ်းစမရ",
+      "en": "To be unable to find a way forward; not know where to start.",
+      "vi": "Không tìm ra hướng giải quyết, không biết bắt đầu từ đâu."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 4,
+    "expr": "가슴에 새기다",
+    "meaning": {
+      "ko": "잊지 않으려고 반드시 기억하다.",
+      "my": "ရင်ထဲ စွဲမှတ်ထားသည်",
+      "en": "To engrave in one's heart; to remember firmly so as never to forget.",
+      "vi": "Khắc cốt ghi tâm, ghi nhớ kỹ để không quên."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 5,
+    "expr": "가슴을 쓸어내리다",
+    "meaning": {
+      "ko": "안심하다.",
+      "my": "စိတ်အေးသွားသည်၊ သက်ပြင်းချသည်",
+      "en": "To feel relieved; to breathe a sigh of relief.",
+      "vi": "Cảm thấy nhẹ nhõm, thở phào yên tâm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 6,
+    "expr": "가슴을 울리다",
+    "meaning": {
+      "ko": "감동을 받다.",
+      "my": "စိတ်ထိခိုက်လှုပ်ရှားစေသည်",
+      "en": "To touch someone's heart; to be deeply moved.",
+      "vi": "Làm lay động trái tim, khiến người ta xúc động."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 7,
+    "expr": "가슴을 치다",
+    "meaning": {
+      "ko": "후회하면서 아쉬워하다.",
+      "my": "နောင်တရ နှမြောသည်",
+      "en": "To beat one's breast; to regret something with deep sorrow.",
+      "vi": "Đấm ngực hối tiếc, tiếc nuối vô cùng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 8,
+    "expr": "가슴이 뜨끔하다",
+    "meaning": {
+      "ko": "잘못한 일에 대해 놀라거나 걱정하다.",
+      "my": "အပြစ်ရှိသလို ရင်ထဲ ဆတ်ခနဲဖြစ်သည်",
+      "en": "To feel a pang of guilt; to be startled or worried over a wrongdoing.",
+      "vi": "Giật mình lo lắng, cảm thấy day dứt vì việc làm sai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 9,
+    "expr": "가슴이 벅차다",
+    "meaning": {
+      "ko": "감동적이다.",
+      "my": "ဝမ်းသာပီတိ ရင်ပြည့်သည်",
+      "en": "To be overwhelmed with emotion; one's heart swells with joy.",
+      "vi": "Trái tim tràn đầy xúc động, vui sướng dâng trào."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 10,
+    "expr": "가슴이 찢어지다",
+    "meaning": {
+      "ko": "고통스럽다.",
+      "my": "ရင်ကွဲမတတ် နာကျင်သည်",
+      "en": "One's heart is torn apart; to be in terrible pain.",
+      "vi": "Đau lòng như xé ruột, vô cùng đau đớn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 11,
+    "expr": "각광을 받다",
+    "meaning": {
+      "ko": "많은 사람들로부터 관심을 받다.",
+      "my": "လူအများ၏ စိတ်ဝင်စားမှု ခံရသည်",
+      "en": "To be in the spotlight; to attract much public attention.",
+      "vi": "Được chú ý, trở thành tâm điểm của đông đảo mọi người."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 12,
+    "expr": "강 건너 불 보듯 하다",
+    "meaning": {
+      "ko": "자기와 관계없는 일이라고 해서 무관심한 태도를 보이다.",
+      "my": "ကိုယ်နဲ့မဆိုင်သလို လျစ်လျူရှုသည်",
+      "en": "To watch with indifference, as if it's none of one's business.",
+      "vi": "Thờ ơ như người ngoài cuộc, coi như chuyện không liên quan đến mình."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 13,
+    "expr": "뒷짐 지다",
+    "meaning": {
+      "ko": "어떤 일에 자신은 전혀 상관없는 것처럼 구경만 하다.",
+      "my": "လက်ပိုက်ကြည့်နေသည်",
+      "en": "To stand by with hands behind one's back; to just watch without helping.",
+      "vi": "Khoanh tay đứng nhìn, làm như không liên quan."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 14,
+    "expr": "게 눈 감추듯이",
+    "meaning": {
+      "ko": "음식을 매우 빨리 먹는 모습",
+      "my": "အစာကို အလျင်အမြန် စားပစ်သည်",
+      "en": "Devouring food in no time; wolfing down a meal.",
+      "vi": "Ăn rất nhanh, ngốn sạch đồ ăn trong chớp mắt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 15,
+    "expr": "고개가 수그러지다",
+    "meaning": {
+      "ko": "존경하는 마음이 생기다.",
+      "my": "လေးစားစိတ် ဖြစ်ပေါ်သည်",
+      "en": "To bow one's head in respect; to feel admiration for someone.",
+      "vi": "Cúi đầu kính trọng, nảy sinh lòng khâm phục."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 16,
+    "expr": "고개를 갸웃거리다",
+    "meaning": {
+      "ko": "고개를 좌우로 조금씩 기울이는 모습 / 의문을 가지다.",
+      "my": "ခေါင်းစောင်းပြီး သံသယဖြစ်သည်",
+      "en": "To tilt one's head in doubt; to feel puzzled or skeptical.",
+      "vi": "Nghiêng đầu tỏ vẻ nghi ngờ, thắc mắc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 17,
+    "expr": "고개를 끄덕이다",
+    "meaning": {
+      "ko": "고개를 위아래로 움직이는 모습 / 동의하다.",
+      "my": "ခေါင်းညိတ် သဘောတူသည်",
+      "en": "To nod one's head in agreement; to agree.",
+      "vi": "Gật đầu tỏ ý đồng ý, tán thành."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 18,
+    "expr": "고개를 숙이다",
+    "meaning": {
+      "ko": "① 잘못이나 패배를 인정하다. ② 부끄럽다.",
+      "my": "အမှား/အရှုံးကို ဝန်ခံသည်၊ ရှက်သည်",
+      "en": "To admit a mistake or defeat, or to feel ashamed — hang one's head.",
+      "vi": "Cúi đầu nhận lỗi hoặc thất bại, hoặc cảm thấy xấu hổ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 19,
+    "expr": "고개를 흔들다",
+    "meaning": {
+      "ko": "① 부정하다. ② 거절하다.",
+      "my": "ခေါင်းခါ ငြင်းသည်",
+      "en": "To shake one's head; to deny or refuse something.",
+      "vi": "Lắc đầu để phủ nhận hoặc từ chối."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 20,
+    "expr": "머리를 흔들다",
+    "meaning": {
+      "ko": "거부하다.",
+      "my": "ငြင်းပယ်သည်",
+      "en": "To shake one's head in refusal; to reject something.",
+      "vi": "Lắc đầu từ chối, bác bỏ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 21,
+    "expr": "고배를 마시다/들다",
+    "meaning": {
+      "ko": "실패하다.",
+      "my": "ရှုံးနိမ့်သည်",
+      "en": "To drink a bitter cup; to fail or suffer defeat.",
+      "vi": "Nếm trái đắng; thất bại, thua cuộc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 22,
+    "expr": "골머리를 썩이다",
+    "meaning": {
+      "ko": "해결 방법을 몰라서 머리가 아플 정도로 고민하다.",
+      "my": "ခေါင်းကိုက်လောက်အောင် စဉ်းစားပူပင်သည်",
+      "en": "To rack one's brain over a problem with no solution in sight.",
+      "vi": "Đau đầu suy nghĩ vì không biết cách giải quyết."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 23,
+    "expr": "골치(가) 아프다",
+    "meaning": {
+      "ko": "해결 방법을 몰라서 머리가 아플 정도로 고민하다.",
+      "my": "ခေါင်းစားသည်၊ စိတ်ညစ်သည်",
+      "en": "To have a headache over a problem; to be troubled — a real headache.",
+      "vi": "Đau đầu vì không tìm ra cách giải quyết vấn đề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 24,
+    "expr": "골탕을 먹다",
+    "meaning": {
+      "ko": "한꺼번에 손해를 보거나 크게 실패하다.",
+      "my": "ဒုက္ခကြီးတွေ့သည်၊ အရှုံးကြီးခံရသည်",
+      "en": "To suffer a big loss all at once or fail badly; to get burned.",
+      "vi": "Chịu thiệt hại lớn một lúc hoặc thất bại nặng nề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 25,
+    "expr": "귀가 솔깃하다",
+    "meaning": {
+      "ko": "그럴듯해 보여 관심이 생기다.",
+      "my": "နားထောင်ချင်စိတ် ပေါ်လာသည်",
+      "en": "To prick up one's ears; to become interested because it sounds plausible.",
+      "vi": "Chú ý lắng nghe vì thấy nghe có vẻ hợp lý, hấp dẫn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 26,
+    "expr": "귀가 아프다",
+    "meaning": {
+      "ko": "너무 여러 번 들어서 듣기가 싫다.",
+      "my": "ကြားဖန်များ၍ နားငြီးသည်",
+      "en": "To be sick of hearing something because it was said too many times.",
+      "vi": "Nghe nhiều lần đến phát chán, nhức tai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 27,
+    "expr": "귀가 얇다",
+    "meaning": {
+      "ko": "남의 말을 쉽게 받아들이다.",
+      "my": "သူများစကား အလွယ်တကူ ယုံသည်",
+      "en": "To be easily swayed by what others say; gullible.",
+      "vi": "Dễ tin, dễ bị lung lay bởi lời người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 28,
+    "expr": "귀를 기울이다",
+    "meaning": {
+      "ko": "남의 말을 적극적으로 듣다. 경청하다.",
+      "my": "အာရုံစိုက် နားထောင်သည်",
+      "en": "To listen attentively to what others say — lend an ear.",
+      "vi": "Chăm chú lắng nghe lời người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 29,
+    "expr": "귀를 열다",
+    "meaning": {
+      "ko": "들을 준비를 하다.",
+      "my": "နားထောင်ရန် အသင့်ဖြစ်သည်",
+      "en": "To open one's ears; to get ready to listen.",
+      "vi": "Mở lòng, sẵn sàng lắng nghe."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 30,
+    "expr": "귀를 의심하다",
+    "meaning": {
+      "ko": "믿기 어려운 이야기를 들어 잘못 들었다고 생각하다.",
+      "my": "ကိုယ့်နားကိုယ် မယုံနိုင်",
+      "en": "To doubt one's ears; to think one misheard something hard to believe.",
+      "vi": "Không tin vào tai mình khi nghe điều khó tin."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 31,
+    "expr": "귀에 못이 박히다",
+    "meaning": {
+      "ko": "같은 말을 여러 번 듣다.",
+      "my": "နားထဲ စွဲနေအောင် ထပ်ခါထပ်ခါ ကြားရသည်",
+      "en": "To hear the same thing so many times that you are sick of it — to have heard it a thousand times.",
+      "vi": "Nghe đi nghe lại cùng một điều nhiều lần đến mức phát chán."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 32,
+    "expr": "귓등으로 듣다",
+    "meaning": {
+      "ko": "들은 척 만 척하다.",
+      "my": "ဂရုမစိုက်ဘဲ နားထောင်ယောင်ဆောင်သည်",
+      "en": "To pretend to listen while paying no real attention — to turn a deaf ear.",
+      "vi": "Nghe cho có, giả vờ nghe mà không để tâm — như nước đổ lá khoai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 33,
+    "expr": "기가 막히다",
+    "meaning": {
+      "ko": "너무 뜻밖의 일에 황당하다.",
+      "my": "အံ့သြလွန်း၍ စကားမပြောနိုင်",
+      "en": "To be left speechless by something shocking or absurd — to be stunned.",
+      "vi": "Quá bất ngờ, sửng sốt đến mức không nói nên lời."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 34,
+    "expr": "기가 차다",
+    "meaning": {
+      "ko": "너무 황당해서 말이 나오지 않는다.",
+      "my": "ရယ်ရမလို ငိုရမလို ဖြစ်သည်",
+      "en": "To be so dumbfounded that no words come out — to be flabbergasted.",
+      "vi": "Quá vô lý đến mức không nói được gì, dở khóc dở cười."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 35,
+    "expr": "기대를 걸다",
+    "meaning": {
+      "ko": "기대하다.",
+      "my": "မျှော်လင့်ချက် ထားသည်",
+      "en": "To place hope or expectations on someone or something.",
+      "vi": "Đặt hy vọng, kỳ vọng vào ai hoặc điều gì."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 36,
+    "expr": "기승을 부리다",
+    "meaning": {
+      "ko": "심하다.",
+      "my": "(ရာသီဥတု/ရောဂါ) ပြင်းထန်သည်",
+      "en": "To run rampant or intensify, as weather, disease, or heat.",
+      "vi": "Hoành hành, trở nên dữ dội (thời tiết, dịch bệnh)."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 37,
+    "expr": "기치를 내걸다",
+    "meaning": {
+      "ko": "목적을 위하여 주장하다.",
+      "my": "ရည်မှန်းချက်အတွက် အလံလွှင့်ထူသည်",
+      "en": "To raise a banner for a cause — to openly advocate a goal.",
+      "vi": "Giương cao ngọn cờ, công khai nêu mục tiêu để theo đuổi."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 38,
+    "expr": "긴말이 필요 없다",
+    "meaning": {
+      "ko": "길게 여러 말로 설명할 필요가 없다.",
+      "my": "စကားရှည်ရန် မလို",
+      "en": "No need to say much — there is no need for a long explanation.",
+      "vi": "Không cần nói dài dòng, không cần giải thích nhiều."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 39,
+    "expr": "(꼬리에) 꼬리를 물다",
+    "meaning": {
+      "ko": "계속 이어지다.",
+      "my": "တစ်ခုပြီးတစ်ခု ဆက်တိုက်ဖြစ်သည်",
+      "en": "To follow one after another without a break — to continue in succession.",
+      "vi": "Nối đuôi nhau, hết cái này đến cái khác liên tiếp."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 40,
+    "expr": "꼬리를 밟히다",
+    "meaning": {
+      "ko": "자신의 위치나 잘못을 남이 알게 되다.",
+      "my": "လျှို့ဝှက်ချက်/အမှား ပေါ်သွားသည်",
+      "en": "To have one's secret or wrongdoing discovered by others — to be caught out.",
+      "vi": "Bị người khác phát hiện tung tích hoặc lỗi lầm — bị lộ đuôi."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 41,
+    "expr": "난다 긴다 하다",
+    "meaning": {
+      "ko": "능력이 남보다 뛰어나다.",
+      "my": "ထူးချွန်သည်၊ တော်လှသည်",
+      "en": "To be outstanding and far more capable than others — to be a real star.",
+      "vi": "Giỏi giang, xuất chúng hơn hẳn người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 42,
+    "expr": "날개 돋친 듯이 (팔리다)",
+    "meaning": {
+      "ko": "상품이 빠르게 팔리다.",
+      "my": "ရောင်းအားကောင်း၍ ချက်ချင်းပြတ်သည်",
+      "en": "To sell like hotcakes — products selling very fast.",
+      "vi": "Bán chạy như tôm tươi, hàng bán rất nhanh."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 43,
+    "expr": "낯이 뜨겁다",
+    "meaning": {
+      "ko": "부끄러워서 얼굴이 빨개지다.",
+      "my": "ရှက်၍ မျက်နှာပူသည်",
+      "en": "To feel one's face burn with embarrassment — to be ashamed.",
+      "vi": "Xấu hổ đến đỏ mặt, nóng cả mặt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 44,
+    "expr": "너 나 할 것 없이",
+    "meaning": {
+      "ko": "모두",
+      "my": "အားလုံး ခြွင်းချက်မရှိ",
+      "en": "Without exception — everyone, you and I alike.",
+      "vi": "Không trừ ai, tất cả mọi người đều như nhau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 45,
+    "expr": "넋이 빠지다",
+    "meaning": {
+      "ko": "아무 생각이 없거나 정신을 잃다.",
+      "my": "အသိစိတ် လွင့်သွားသည်",
+      "en": "To be in a daze or lose one's presence of mind — to be spaced out.",
+      "vi": "Mất hồn, thẫn thờ, không còn tỉnh táo."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 46,
+    "expr": "눈 깜짝할 사이에",
+    "meaning": {
+      "ko": "순식간에, 매우 짧은 순간에",
+      "my": "မျက်စိတစ်မှိတ်အတွင်း",
+      "en": "In the blink of an eye; in a very short moment.",
+      "vi": "Trong chớp mắt; trong khoảnh khắc rất ngắn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 47,
+    "expr": "눈 밖에 나다",
+    "meaning": {
+      "ko": "믿음을 잃고 미움을 받게 되다.",
+      "my": "ယုံကြည်မှုပျောက်၍ မုန်းခံရသည်",
+      "en": "To lose someone's trust and fall out of favor with them.",
+      "vi": "Mất lòng tin và bị người khác ghét bỏ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 48,
+    "expr": "눈길을 주다",
+    "meaning": {
+      "ko": "주의나 관심을 주다.",
+      "my": "အာရုံစိုက်ကြည့်သည်",
+      "en": "To give attention or interest to something; to cast a glance at it.",
+      "vi": "Dành sự chú ý hoặc quan tâm, đưa mắt nhìn tới."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 49,
+    "expr": "눈길을 끌다",
+    "meaning": {
+      "ko": "관심을 받다.",
+      "my": "အာရုံဆွဲဆောင်သည်",
+      "en": "To catch the eye; to attract attention.",
+      "vi": "Thu hút sự chú ý của mọi người."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 50,
+    "expr": "눈독을 들이다",
+    "meaning": {
+      "ko": "욕심을 가지고 주의 깊게 잘 살펴보다.",
+      "my": "လိုချင်စိတ်ဖြင့် မျက်စိကျသည်",
+      "en": "To have one's eye on something greedily and watch it closely.",
+      "vi": "Để mắt thèm muốn và dõi theo một thứ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 51,
+    "expr": "눈살을 찌푸리다",
+    "meaning": {
+      "ko": "마음에 안 들어서 인상을 쓰다.",
+      "my": "မနှစ်သက်၍ မျက်မှောင်ကြုတ်သည်",
+      "en": "To frown in displeasure at something one dislikes.",
+      "vi": "Cau mày vì không hài lòng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 52,
+    "expr": "눈에 넣어도 아프지 않다",
+    "meaning": {
+      "ko": "매우 귀엽다.",
+      "my": "အလွန်ချစ်စရာကောင်းသည်",
+      "en": "To be extremely adorable and precious, like the apple of one's eye.",
+      "vi": "Cực kỳ đáng yêu, quý như con ngươi của mắt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 53,
+    "expr": "눈에 불을 켜다",
+    "meaning": {
+      "ko": "매우 욕심을 내거나 관심을 기울이다.",
+      "my": "အလွန်လိုချင်တပ်မက်သည်",
+      "en": "To be intensely greedy or eager about something.",
+      "vi": "Cực kỳ tham muốn hoặc dồn hết sự quan tâm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 54,
+    "expr": "눈을 감다 / 눈을 감아 주다",
+    "meaning": {
+      "ko": "잘못을 용서해 주다.",
+      "my": "အမှားကို မမြင်ယောင်ဆောင် ခွင့်လွှတ်သည်",
+      "en": "To turn a blind eye and forgive someone's mistake.",
+      "vi": "Nhắm mắt làm ngơ và bỏ qua lỗi lầm cho người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 55,
+    "expr": "눈을 붙이다",
+    "meaning": {
+      "ko": "잠을 자다.",
+      "my": "ခဏ အိပ်သည်",
+      "en": "To get some sleep; to catch a nap.",
+      "vi": "Chợp mắt; ngủ một lát."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 56,
+    "expr": "눈을 피하다",
+    "meaning": {
+      "ko": "남이 보는 것을 피하다.",
+      "my": "မျက်လုံးချင်း မဆုံအောင် ရှောင်သည်",
+      "en": "To avoid being seen by others.",
+      "vi": "Tránh để người khác nhìn thấy."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 57,
+    "expr": "눈이 낮다",
+    "meaning": {
+      "ko": "보는 수준이 낮다.",
+      "my": "အမြင်/စံနှုန်း နိမ့်သည်",
+      "en": "To have low standards in judging or choosing things.",
+      "vi": "Tiêu chuẩn thưởng thức, đánh giá thấp."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 58,
+    "expr": "눈이 멀다",
+    "meaning": {
+      "ko": "어떤 일에 마음을 빼앗겨 판단력을 잃다.",
+      "my": "(ငွေ၊ အချစ်) ကြောင့် မျက်စိကန်းသည်",
+      "en": "To be blinded by something, such as money or love, and lose judgment.",
+      "vi": "Bị mờ mắt vì điều gì đó và mất khả năng phán đoán."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 59,
+    "expr": "눈이 빠지다",
+    "meaning": {
+      "ko": "매우 오랫동안 기다리다.",
+      "my": "မျှော်လွန်း၍ မျက်စိကျွတ်မတတ်",
+      "en": "To wait so long that one's eyes feel ready to fall out.",
+      "vi": "Chờ đợi rất lâu đến mỏi mắt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 60,
+    "expr": "눈치가 빠르다",
+    "meaning": {
+      "ko": "남의 마음을 빨리 알다.",
+      "my": "သူတစ်ပါးစိတ်ကို မြန်မြန်ရိပ်မိသည်",
+      "en": "To be quick at sensing what others think or feel.",
+      "vi": "Nhanh nhạy nhận ra suy nghĩ, tâm trạng của người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 61,
+    "expr": "눈치를 보다",
+    "meaning": {
+      "ko": "남의 마음과 태도를 살펴보다.",
+      "my": "သူများမျက်နှာ အကဲခတ်သည်",
+      "en": "To read others' moods and reactions and act carefully (to watch someone's face).",
+      "vi": "Quan sát sắc mặt, thái độ của người khác để hành động cho khéo."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 62,
+    "expr": "눈코 뜰 사이도 없다",
+    "meaning": {
+      "ko": "정신없이 바쁘다.",
+      "my": "အသက်ရှူချိန်မရ အလုပ်များသည်",
+      "en": "To be so busy one has no time to breathe (to be swamped).",
+      "vi": "Bận tối mắt tối mũi, không có thời gian nghỉ ngơi."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 63,
+    "expr": "다리를 놓다",
+    "meaning": {
+      "ko": "중간에서 두 대상을 연결해 주다.",
+      "my": "ကြားကနေ ဆက်သွယ်ပေးသည်",
+      "en": "To act as a go-between connecting two parties (to build a bridge).",
+      "vi": "Làm cầu nối, đứng giữa kết nối hai bên."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 64,
+    "expr": "담을 쌓다",
+    "meaning": {
+      "ko": "다른 것에 대한 관심을 끊다.",
+      "my": "လုံးဝ အဆက်အသွယ်ဖြတ်သည်",
+      "en": "To cut off interest or contact with something (to build a wall).",
+      "vi": "Cắt đứt quan tâm hoặc quan hệ, dựng bức tường ngăn cách."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 65,
+    "expr": "더할 나위 없다",
+    "meaning": {
+      "ko": "아주 좋거나 완전하여 그 이상 더 말할 것이 없다.",
+      "my": "ဒီထက်ကောင်းစရာ မရှိ",
+      "en": "So good or perfect that nothing more could be added.",
+      "vi": "Hoàn hảo, tốt đến mức không còn gì để nói thêm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 66,
+    "expr": "된서리를 맞다",
+    "meaning": {
+      "ko": "큰 어려움을 당하다.",
+      "my": "ပြင်းထန်သော ထိုးနှက်ချက် ခံရသည်",
+      "en": "To suffer a severe blow or great hardship (to be hit by a hard frost).",
+      "vi": "Gặp phải khó khăn, đòn giáng nặng nề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 67,
+    "expr": "등을 돌리다",
+    "meaning": {
+      "ko": "뜻을 같이하던 사람이나 단체와 관계를 끊고 돌아서다.",
+      "my": "ကျောခိုင်းသည်",
+      "en": "To break ties and turn against a former ally (to turn one's back).",
+      "vi": "Quay lưng, cắt đứt quan hệ với người hoặc tổ chức từng cùng chí hướng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 68,
+    "expr": "등을 떠밀다",
+    "meaning": {
+      "ko": "일을 억지로 시키다.",
+      "my": "အတင်းအကျပ် လုပ်ခိုင်းသည်",
+      "en": "To force someone to do something (to push someone's back).",
+      "vi": "Ép buộc ai đó làm việc gì."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 69,
+    "expr": "마음(을) 잡다",
+    "meaning": {
+      "ko": "새롭게 결심하다.",
+      "my": "စိတ်ကို ပြန်တည်ငြိမ်၍ ဆုံးဖြတ်သည်",
+      "en": "To make a fresh resolution and settle one's mind.",
+      "vi": "Quyết tâm làm lại, ổn định tinh thần."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 70,
+    "expr": "말꼬리를 잡다",
+    "meaning": {
+      "ko": "남의 말 중에서 약점을 잡다.",
+      "my": "စကားအပြစ်ရှာသည်",
+      "en": "To pick on a weak point in someone's words (to nitpick).",
+      "vi": "Bắt bẻ, vin vào điểm yếu trong lời nói của người khác."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 71,
+    "expr": "말꼬리를 흐리다",
+    "meaning": {
+      "ko": "말끝을 불분명하게 말하다. 자신감 없이 말하다.",
+      "my": "စကားအဆုံး မရှင်းမလင်း ပြောသည်",
+      "en": "To trail off vaguely when speaking, without confidence.",
+      "vi": "Nói lấp lửng, không rõ ràng ở cuối câu, thiếu tự tin."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 72,
+    "expr": "말만 앞세우다",
+    "meaning": {
+      "ko": "말만 먼저 하고 실천은 하지 않다.",
+      "my": "ပြောသာပြော၍ မလုပ်",
+      "en": "To be all talk and no action.",
+      "vi": "Chỉ nói trước mà không thực hiện."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 73,
+    "expr": "맥을 놓다",
+    "meaning": {
+      "ko": "긴장이 풀려서 멍하게 되다.",
+      "my": "အားလျော့၍ ငေးနေသည်",
+      "en": "To lose tension and become spaced out or blank.",
+      "vi": "Thả lỏng căng thẳng rồi ngẩn ngơ, đờ đẫn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 74,
+    "expr": "맥이 빠지다",
+    "meaning": {
+      "ko": "기운이나 힘이 다 없어지다.",
+      "my": "အားကုန်သွားသည်",
+      "en": "To lose all energy or strength (to feel deflated).",
+      "vi": "Mất hết sức lực, nản chí."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 75,
+    "expr": "머리를 내밀다",
+    "meaning": {
+      "ko": "어떤 자리에 나타나다.",
+      "my": "မျက်နှာပြသည်၊ ပေါ်လာသည်",
+      "en": "To show up or make an appearance somewhere (to stick one's head out).",
+      "vi": "Xuất hiện, lộ diện ở một nơi nào đó."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 76,
+    "expr": "머리를 맞대다",
+    "meaning": {
+      "ko": "함께 의논하다.",
+      "my": "ခေါင်းချင်းဆိုင် တိုင်ပင်သည်",
+      "en": "To put heads together and discuss something jointly.",
+      "vi": "Cùng nhau bàn bạc, chụm đầu lại thảo luận."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 77,
+    "expr": "머리를 숙이다",
+    "meaning": {
+      "ko": "존경하는 마음으로 뜻을 보이다.",
+      "my": "လေးစားစွာ ဦးညွှတ်သည်",
+      "en": "To bow one's head, showing respect or submission.",
+      "vi": "Cúi đầu thể hiện sự kính trọng hoặc khuất phục."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 78,
+    "expr": "머리를 식히다",
+    "meaning": {
+      "ko": "흥분되거나 긴장된 마음을 가라앉히다.",
+      "my": "စိတ်အေးအောင် နားသည်",
+      "en": "To cool one's head, calming down or relaxing a tense mind.",
+      "vi": "Làm dịu đầu óc, thư giãn sau khi căng thẳng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 79,
+    "expr": "머리를 쓰다",
+    "meaning": {
+      "ko": "아이디어를 찾다.",
+      "my": "ဦးနှောက်သုံးသည်",
+      "en": "To use one's head, thinking up ideas or clever solutions.",
+      "vi": "Dùng đầu óc suy nghĩ để tìm ra ý tưởng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 80,
+    "expr": "머리를 쥐어짜다",
+    "meaning": {
+      "ko": "매우 노력하면서 생각하다.",
+      "my": "ခေါင်းကိုညှစ်၍ စဉ်းစားသည်",
+      "en": "To rack one's brain, thinking very hard.",
+      "vi": "Vắt óc suy nghĩ, cố gắng hết sức để nghĩ ra."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 81,
+    "expr": "목을 축이다",
+    "meaning": {
+      "ko": "물을 마시다.",
+      "my": "ရေသောက်၍ လည်ချောင်းစွတ်သည်",
+      "en": "To wet one's throat, having a drink of water.",
+      "vi": "Làm dịu cổ họng, uống chút nước."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 82,
+    "expr": "몸 둘 바를 모르다",
+    "meaning": {
+      "ko": "어떻게 행동해야 할지 모르다.",
+      "my": "(ချီးကျူးခံရ၍) ဘယ်လိုနေရမှန်း မသိ",
+      "en": "To not know where to put oneself, feeling embarrassed or unsure how to act.",
+      "vi": "Không biết để mình vào đâu, bối rối không biết cư xử sao."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 83,
+    "expr": "못을 박다",
+    "meaning": {
+      "ko": "어떤 일에 대하여 태도를 분명하게 하다.",
+      "my": "ပြတ်ပြတ်သားသား သတ်မှတ်ပြောသည်",
+      "en": "To drive a nail in, making one's stance on something firm and clear.",
+      "vi": "Đóng đinh, khẳng định rõ ràng và dứt khoát thái độ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 84,
+    "expr": "물불을 가리지 않다",
+    "meaning": {
+      "ko": "위험이나 곤란을 고려하지 않고 행동하다.",
+      "my": "ရေမီးမရှောင် လုပ်သည်",
+      "en": "To go through fire and water, acting regardless of danger or difficulty.",
+      "vi": "Bất chấp nước lửa, làm bất kể nguy hiểm hay khó khăn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 85,
+    "expr": "물 샐 틈 없이",
+    "meaning": {
+      "ko": "조금도 빈틈이 없이, 철저하게",
+      "my": "ရေတစ်စက်မှ မယိုအောင် တင်းကျပ်စွာ",
+      "en": "With no gap for water to leak, perfectly thorough and tight.",
+      "vi": "Kín như bưng, không một kẽ hở, hết sức chặt chẽ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 86,
+    "expr": "미역국을 먹다",
+    "meaning": {
+      "ko": "시험에서 떨어지다.",
+      "my": "စာမေးပွဲကျသည်",
+      "en": "To eat seaweed soup, meaning to fail an exam.",
+      "vi": "Ăn canh rong biển, nghĩa là thi trượt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 87,
+    "expr": "바가지를 긁다",
+    "meaning": {
+      "ko": "아내가 남편에게 불평하거나 잔소리를 하다.",
+      "my": "ဇနီးက ခင်ပွန်းကို ပူညံ ပြောသည်",
+      "en": "To scrape the gourd, a wife nagging or complaining to her husband.",
+      "vi": "Vợ cằn nhằn, phàn nàn với chồng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 88,
+    "expr": "바가지를 씌우다",
+    "meaning": {
+      "ko": "원래의 가격보다 비싸게 팔다.",
+      "my": "ဈေးတင်ရောင်း၍ လိမ်သည်",
+      "en": "To put a gourd on someone, overcharging them — rip off.",
+      "vi": "Bán giá cắt cổ, chặt chém khách hàng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 89,
+    "expr": "바람을 일으키다",
+    "meaning": {
+      "ko": "사회적으로 많은 영향을 미치다.",
+      "my": "လူ့အဖွဲ့အစည်းတွင် လှိုင်းထစေသည်",
+      "en": "To stir up a wind, creating a big stir or influence in society.",
+      "vi": "Tạo nên làn sóng, gây ảnh hưởng lớn trong xã hội."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 90,
+    "expr": "발 벗고 나서다",
+    "meaning": {
+      "ko": "적극적으로 행동하다.",
+      "my": "တက်ကြွစွာ ဝင်ကူသည်",
+      "en": "To take off one's shoes and step up, acting eagerly — roll up one's sleeves.",
+      "vi": "Xắn tay áo vào làm, tích cực đứng ra hành động."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 91,
+    "expr": "몸을 사리다",
+    "meaning": {
+      "ko": "적극적으로 나서지 않고 피하다.",
+      "my": "ကိုယ်ကိုကိုယ် ကာကွယ်၍ ရှောင်သည်",
+      "en": "To hold back and avoid getting involved, to play it safe.",
+      "vi": "Giữ mình, tránh né không chịu nhúng tay vào việc gì."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 92,
+    "expr": "발걸음을 맞추다",
+    "meaning": {
+      "ko": "행동이나 마음을 같은 방향으로 일치시키다.",
+      "my": "ခြေလှမ်းညီသည်",
+      "en": "To act in step with others, to align actions and intentions - 'be on the same page'.",
+      "vi": "Đồng bộ hành động và ý chí với người khác, cùng chung một hướng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 93,
+    "expr": "발을 맞추다",
+    "meaning": {
+      "ko": "행동이나 마음을 같은 방향으로 일치시키다.",
+      "my": "တစ်သားတည်း လုပ်ဆောင်သည်",
+      "en": "To act in unison with others, to coordinate - 'fall into step'.",
+      "vi": "Phối hợp ăn ý, thống nhất hành động và suy nghĩ với nhau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 94,
+    "expr": "발길을 돌리다",
+    "meaning": {
+      "ko": "외면하다.",
+      "my": "လှည့်ပြန်သည်၊ မျက်နှာလွှဲသည်",
+      "en": "To turn away and leave, to turn one's back on someone or something.",
+      "vi": "Quay lưng bỏ đi, ngoảnh mặt làm ngơ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 95,
+    "expr": "발등에 불이 떨어지다",
+    "meaning": {
+      "ko": "당장 해결해야 할 일이 생기다.",
+      "my": "ချက်ချင်းဖြေရှင်းရမည့် အရေးပေါ်ကိစ္စ ပေါ်လာသည်",
+      "en": "An urgent problem suddenly demands immediate action - 'the heat is on'.",
+      "vi": "Việc cấp bách ập đến, phải giải quyết ngay - lửa đã cháy đến chân."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 96,
+    "expr": "발등을 찍히다",
+    "meaning": {
+      "ko": "남에게 배신을 당하다.",
+      "my": "ယုံသူက သစ္စာဖောက်ခံရသည်",
+      "en": "To be betrayed by someone you trusted - 'be stabbed in the back'.",
+      "vi": "Bị người mình tin tưởng phản bội - bị đâm sau lưng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 97,
+    "expr": "발목을 잡다",
+    "meaning": {
+      "ko": "① 방해하다. ② 남의 약점을 잡다.",
+      "my": "တားဆီးသည်၊ အားနည်းချက်ကိုင်သည်",
+      "en": "To hinder someone, or to hold someone's weakness against them.",
+      "vi": "Cản trở người khác, hoặc nắm điểm yếu của người khác để kìm chân."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 98,
+    "expr": "발뺌을 하다",
+    "meaning": {
+      "ko": "자기가 관계된 일에 책임을 지지 않고 변명을 하다.",
+      "my": "တာဝန်ရှောင် ဆင်ခြေပေးသည်",
+      "en": "To make excuses to dodge responsibility for something one is involved in.",
+      "vi": "Chối bỏ trách nhiệm và viện cớ cho việc mình có liên quan."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 99,
+    "expr": "발을 빼다",
+    "meaning": {
+      "ko": "어떤 일에서 관계를 완전히 끊다.",
+      "my": "လုံးဝ နုတ်ထွက်သည်",
+      "en": "To completely cut ties with something and withdraw - 'wash one's hands of it'.",
+      "vi": "Rút chân, cắt đứt hoàn toàn mọi liên quan đến một việc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 100,
+    "expr": "발이 넓다",
+    "meaning": {
+      "ko": "아는 사람이 많아서 활동하는 범위가 넓다.",
+      "my": "အသိမိတ်ဆွေများသည်",
+      "en": "To know many people and have a wide range of connections.",
+      "vi": "Quen biết rộng, có nhiều mối quan hệ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 101,
+    "expr": "변덕이 죽 끓듯 하다",
+    "meaning": {
+      "ko": "말이나 행동이 너무 이랬다저랬다 하다.",
+      "my": "စိတ်ပြောင်းလဲမြန်သည်",
+      "en": "To be extremely fickle, changing words and actions constantly - 'blow hot and cold'.",
+      "vi": "Thay đổi thất thường, lúc thế này lúc thế kia như nước sôi."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 102,
+    "expr": "불 보듯 훤하다/뻔하다",
+    "meaning": {
+      "ko": "보지 않아도 예상할 수 있다.",
+      "my": "ကြည့်စရာမလိုဘဲ သိသာသည်",
+      "en": "To be obvious without even seeing it - 'plain as day'.",
+      "vi": "Rõ như ban ngày, không cần nhìn cũng đoán được."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 103,
+    "expr": "불난 집에 부채질하기",
+    "meaning": {
+      "ko": "남의 어려움을 점점 더 커지도록 만들다.",
+      "my": "မီးလောင်ရာ လေပင့်",
+      "en": "To make someone's trouble worse - 'add fuel to the fire'.",
+      "vi": "Làm tình cảnh khó khăn của người khác thêm tồi tệ - đổ thêm dầu vào lửa."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 104,
+    "expr": "비행기를 태우다",
+    "meaning": {
+      "ko": "지나치게 칭찬하다.",
+      "my": "လွန်လွန်ကဲကဲ မြှောက်ပင့်သည်",
+      "en": "To praise someone excessively - 'lay it on thick'.",
+      "vi": "Khen ngợi quá mức, tâng bốc ai đó."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 105,
+    "expr": "속을 태우다",
+    "meaning": {
+      "ko": "너무 걱정이 되다.",
+      "my": "စိတ်ပူလွန်း၍ ရင်ပူသည်",
+      "en": "To be extremely worried and anxious - 'eat one's heart out'.",
+      "vi": "Lo lắng đến mức nóng ruột, sốt ruột bồn chồn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 106,
+    "expr": "속이 타다",
+    "meaning": {
+      "ko": "너무 걱정을 하다.",
+      "my": "စိုးရိမ်ပူပန်၍ ရင်ထဲလောင်သည်",
+      "en": "To be extremely worried and anxious inside.",
+      "vi": "Lo lắng đến mức nóng ruột, sốt ruột."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 107,
+    "expr": "손때가 묻다",
+    "meaning": {
+      "ko": "물건을 오래 사용해서 정이 들다.",
+      "my": "ကြာကြာသုံး၍ သံယောဇဉ်ရှိသည်",
+      "en": "To grow attached to something after using it for a long time.",
+      "vi": "Gắn bó, quý mến vật dụng vì dùng lâu ngày."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 108,
+    "expr": "손사래를 치다",
+    "meaning": {
+      "ko": "거절하거나 부정하면서 손을 펴서 마구 휘젓다.",
+      "my": "လက်ခါ ငြင်းသည်",
+      "en": "To wave one's hands to refuse or deny something.",
+      "vi": "Xua tay từ chối hoặc phủ nhận."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 109,
+    "expr": "손발이 맞다",
+    "meaning": {
+      "ko": "마음이나 행동이 서로 잘 맞다.",
+      "my": "လက်ခြေညီ ပူးပေါင်းနိုင်သည်",
+      "en": "To work in perfect harmony — in step with each other.",
+      "vi": "Ăn ý, phối hợp ăn khớp với nhau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 110,
+    "expr": "손에 땀을 쥐다",
+    "meaning": {
+      "ko": "아슬아슬해서 긴장되다.",
+      "my": "ရင်တမမ ဖြစ်သည်",
+      "en": "To be on the edge of one's seat — tense and thrilled. (hold one's breath)",
+      "vi": "Hồi hộp, căng thẳng vì tình huống nguy hiểm, gay cấn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 111,
+    "expr": "손에 익다",
+    "meaning": {
+      "ko": "하는 일이 익숙해지다.",
+      "my": "လက်ယဉ်သွားသည်",
+      "en": "To become familiar with and skilled at a task.",
+      "vi": "Trở nên quen tay, thuần thục với công việc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 112,
+    "expr": "손에 잡히다",
+    "meaning": {
+      "ko": "마음이 평안해서 일이 잘 되다.",
+      "my": "စိတ်ငြိမ်၍ အလုပ်လုပ်နိုင်သည်",
+      "en": "To be able to concentrate and work well because one's mind is at ease.",
+      "vi": "Tâm trí yên ổn nên làm việc suôn sẻ, tập trung được."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 113,
+    "expr": "손에 쥐다",
+    "meaning": {
+      "ko": "목표를 이루어 가지다.",
+      "my": "လက်ထဲ ရရှိသည်",
+      "en": "To get what one aimed for — to have it in hand.",
+      "vi": "Đạt được mục tiêu, nắm được trong tay."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 114,
+    "expr": "손을 놓다",
+    "meaning": {
+      "ko": "하던 일을 그만두거나 잠시 멈추다.",
+      "my": "လုပ်နေတာကို ရပ်သည်",
+      "en": "To stop or pause what one was doing.",
+      "vi": "Dừng lại hoặc tạm ngưng việc đang làm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 115,
+    "expr": "손을 덜다",
+    "meaning": {
+      "ko": "도움을 받아 일이 쉬워지다.",
+      "my": "အကူအညီကြောင့် အလုပ်သက်သာသည်",
+      "en": "To have one's work made easier thanks to help.",
+      "vi": "Công việc nhẹ bớt nhờ được giúp đỡ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 116,
+    "expr": "손을 떼다",
+    "meaning": {
+      "ko": "하던 일을 그만두다.",
+      "my": "လက်လျှော့ ထွက်သည်",
+      "en": "To quit or withdraw from what one was doing. (wash one's hands of)",
+      "vi": "Bỏ, rút tay khỏi việc đang làm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 117,
+    "expr": "손을 벌리다",
+    "meaning": {
+      "ko": "도움을 요청하다.",
+      "my": "အကူအညီ (ငွေ) တောင်းသည်",
+      "en": "To ask for help, especially money.",
+      "vi": "Xin xỏ, nhờ giúp đỡ (nhất là tiền)."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 118,
+    "expr": "손을 씻다",
+    "meaning": {
+      "ko": "나쁜 일을 해 오다가 더 이상 하지 않다.",
+      "my": "မကောင်းမှုမှ လက်ဆေးသည်",
+      "en": "To stop doing bad things one used to do. (wash one's hands of)",
+      "vi": "Chấm dứt, rửa tay gác kiếm khỏi việc xấu từng làm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 119,
+    "expr": "손이 모자라다",
+    "meaning": {
+      "ko": "일하는 사람이 부족하다.",
+      "my": "လူအင်အား မလောက်",
+      "en": "To be short of workers or hands.",
+      "vi": "Thiếu nhân lực, thiếu người làm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 120,
+    "expr": "손이 발이 되도록 (빌다)",
+    "meaning": {
+      "ko": "용서를 구하다.",
+      "my": "ခွင့်လွှတ်ရန် အသနားခံသည်",
+      "en": "To beg for forgiveness desperately, until one's hands wear down.",
+      "vi": "Van xin tha thứ hết lời, lạy lục khẩn thiết."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 121,
+    "expr": "손이 빠르다",
+    "meaning": {
+      "ko": "일을 하는 속도가 빠르다.",
+      "my": "လက်မြန်သည်",
+      "en": "To work quickly and be fast at doing tasks.",
+      "vi": "Làm việc nhanh nhẹn, thao tác nhanh."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 122,
+    "expr": "손이 서투르다",
+    "meaning": {
+      "ko": "일에 익숙하지 않다.",
+      "my": "လက်မကျင့်သေး",
+      "en": "To be unskilled or not yet used to a task.",
+      "vi": "Chưa quen việc, vụng về, tay nghề còn non."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 123,
+    "expr": "손이 작다",
+    "meaning": {
+      "ko": "돈 쓰는 씀씀이가 작다.",
+      "my": "ငွေသုံးရာတွင် လက်တိုသည်",
+      "en": "To be stingy and spend little money — tight-fisted.",
+      "vi": "Chi tiêu dè sẻn, keo kiệt, không phóng tay."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 124,
+    "expr": "숨이 트이다",
+    "meaning": {
+      "ko": "답답하던 문제가 해결되다.",
+      "my": "အသက်ရှူချောင်သွားသည်",
+      "en": "To feel relieved as a stifling problem gets resolved — breathe easy.",
+      "vi": "Cảm thấy nhẹ nhõm khi vấn đề bức bối được giải quyết."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 125,
+    "expr": "시도 때도 없이",
+    "meaning": {
+      "ko": "시간과 상관없이 자주",
+      "my": "အချိန်မရွေး မကြာခဏ",
+      "en": "Frequently, at any time regardless of the hour — all the time.",
+      "vi": "Thường xuyên, bất kể lúc nào, không phân biệt thời gian."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 126,
+    "expr": "시치미를 떼다",
+    "meaning": {
+      "ko": "모르는 척하다.",
+      "my": "မသိယောင်ဆောင်သည်",
+      "en": "To pretend not to know — play dumb.",
+      "vi": "Giả vờ không biết, làm như không hay biết gì."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 127,
+    "expr": "쌍벽을 이루다",
+    "meaning": {
+      "ko": "실력이 비슷하다.",
+      "my": "အစွမ်းအစ တန်းတူသည်",
+      "en": "To be equally matched in ability, rivaling each other.",
+      "vi": "Ngang tài ngang sức, cùng đứng đầu, không ai kém ai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 128,
+    "expr": "씻은 듯이 (낫다)",
+    "meaning": {
+      "ko": "아주 깨끗하게 병이 낫다.",
+      "my": "ရောဂါ လုံးဝ ပျောက်ကင်းသည်",
+      "en": "To recover completely, as if the illness was washed away.",
+      "vi": "Khỏi bệnh hoàn toàn, như được rửa sạch."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 129,
+    "expr": "알다가도 모르다",
+    "meaning": {
+      "ko": "어떤 일에 대해 이해가 가지 않다.",
+      "my": "နားလည်သလိုလို မလည်သလိုလို",
+      "en": "To be hard to understand — puzzling, I can't figure it out.",
+      "vi": "Khó hiểu, tưởng hiểu mà lại không hiểu."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 130,
+    "expr": "앞뒤를 가리지 않다",
+    "meaning": {
+      "ko": "생각이나 계획 없이 무조건 행동하다.",
+      "my": "ရှေ့နောက်မစဉ်းစား လုပ်သည်",
+      "en": "To act recklessly without thought or planning — throw caution to the wind.",
+      "vi": "Hành động liều lĩnh, không suy nghĩ trước sau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 131,
+    "expr": "앞뒤를 재다",
+    "meaning": {
+      "ko": "이익과 손해를 계산해 보다.",
+      "my": "အကျိုးအပြစ် ချိန်ဆသည်",
+      "en": "To weigh the pros and cons, calculating gains and losses.",
+      "vi": "Cân nhắc thiệt hơn, tính toán lợi và hại."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 132,
+    "expr": "어깨가 무겁다",
+    "meaning": {
+      "ko": "책임감이 커서 부담스럽다.",
+      "my": "တာဝန်ကြီး၍ ပခုံးလေးသည်",
+      "en": "To feel burdened by a heavy sense of responsibility — weight on one's shoulders.",
+      "vi": "Cảm thấy nặng gánh vì trách nhiệm lớn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 133,
+    "expr": "어깨를 짓누르다",
+    "meaning": {
+      "ko": "책임감이 커서 부담스럽다.",
+      "my": "တာဝန်ဝန်ထုပ် ဖိစီးသည်",
+      "en": "To weigh heavily on one, as great responsibility becomes a burden.",
+      "vi": "Đè nặng lên vai, trách nhiệm lớn gây áp lực."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 134,
+    "expr": "어깨에 짊어지다",
+    "meaning": {
+      "ko": "책임감이 커서 부담스럽다.",
+      "my": "တာဝန်ကို ထမ်းရသည်",
+      "en": "To shoulder a heavy responsibility that feels burdensome.",
+      "vi": "Gánh vác trên vai trách nhiệm nặng nề."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 135,
+    "expr": "어깨가 처지다/움츠러들다",
+    "meaning": {
+      "ko": "실망하여 기운이 없다.",
+      "my": "စိတ်ပျက်၍ အားလျော့သည်",
+      "en": "To feel dejected and lose energy from disappointment — shoulders slump.",
+      "vi": "Chán nản, mất tinh thần vì thất vọng, rũ vai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 136,
+    "expr": "어깨를 으쓱거리다",
+    "meaning": {
+      "ko": "자랑스러운 기분이 되다.",
+      "my": "ဂုဏ်ယူ၍ ပခုံးကော့သည်",
+      "en": "To feel proud and swagger, shrugging one's shoulders with pride.",
+      "vi": "Cảm thấy tự hào, vênh vang đắc ý."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 137,
+    "expr": "얼굴을 붉히다",
+    "meaning": {
+      "ko": "부끄럽다.",
+      "my": "ရှက်၍ မျက်နှာနီသည်",
+      "en": "To blush out of embarrassment or shame.",
+      "vi": "Đỏ mặt vì xấu hổ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 138,
+    "expr": "얼굴이 두껍다",
+    "meaning": {
+      "ko": "부끄러움을 모르다.",
+      "my": "မျက်နှာပြောင်သည်",
+      "en": "To be shameless — thick-skinned, with no sense of shame.",
+      "vi": "Mặt dày, không biết xấu hổ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 139,
+    "expr": "엉덩이가 무겁다",
+    "meaning": {
+      "ko": "한번 자리에 앉으면 좀처럼 일어나지 않는다.",
+      "my": "ထိုင်ပြီးရင် မထချင်",
+      "en": "To be slow to leave once seated; to sit for a long time.",
+      "vi": "Ngồi rồi thì khó chịu đứng dậy, ngồi lì một chỗ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 140,
+    "expr": "여러 말 할 것 없다",
+    "meaning": {
+      "ko": "여러 가지 설명이 필요 없다.",
+      "my": "ရှည်ရှည်ဝေးဝေး ပြောစရာမလို",
+      "en": "No need for lengthy explanation; there is nothing more to say.",
+      "vi": "Không cần nói nhiều, chẳng cần giải thích dài dòng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 141,
+    "expr": "열을 올리다",
+    "meaning": {
+      "ko": "열중하다.",
+      "my": "စိတ်အားထက်သန်စွာ လုပ်သည်",
+      "en": "To become passionately absorbed in something; to get fired up.",
+      "vi": "Hăng hái, say sưa dốc sức vào việc gì."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 142,
+    "expr": "으름장을 놓다",
+    "meaning": {
+      "ko": "말과 행동으로 위협하다.",
+      "my": "ခြိမ်းခြောက်သည်",
+      "en": "To threaten someone with words and actions.",
+      "vi": "Đe dọa bằng lời nói và hành động."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 143,
+    "expr": "이를 갈다",
+    "meaning": {
+      "ko": "매우 화가 나서 복수를 하기로 결심하다.",
+      "my": "သွားကြိတ်၍ လက်စားချေရန် ဆုံးဖြတ်သည်",
+      "en": "To grind one's teeth; to be furious and vow revenge.",
+      "vi": "Nghiến răng căm giận, quyết tâm trả thù."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 144,
+    "expr": "입 밖에 내다",
+    "meaning": {
+      "ko": "어떤 생각이나 사실을 직접 말하다.",
+      "my": "နှုတ်မှ ထုတ်ပြောသည်",
+      "en": "To say a thought or fact out loud; to speak it openly.",
+      "vi": "Nói thẳng ra một suy nghĩ hay sự việc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 145,
+    "expr": "입에 달고 다니다",
+    "meaning": {
+      "ko": "① 어떤 이야기를 습관처럼 자주 하다. ② 먹을 것을 지나치게 자주 먹다.",
+      "my": "နှုတ်ဖျားမှာ အမြဲပါသည်",
+      "en": "To say something habitually all the time; or to eat constantly.",
+      "vi": "Nói đi nói lại như thói quen; hoặc ăn uống liên tục."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 146,
+    "expr": "입에 대다",
+    "meaning": {
+      "ko": "먹다, 마시다, 피우다",
+      "my": "(အစား၊ အရက်၊ ဆေးလိပ်) ထိသည်",
+      "en": "To touch to one's lips; to eat, drink, or smoke something.",
+      "vi": "Đụng đến miệng, tức là ăn, uống hoặc hút (thuốc)."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 147,
+    "expr": "(입에) 침이 마르게 (칭찬하다)",
+    "meaning": {
+      "ko": "반복해서 칭찬하다.",
+      "my": "နှုတ်ခမ်းခြောက်အောင် ချီးကျူးသည်",
+      "en": "To praise repeatedly until one's mouth runs dry; to praise endlessly.",
+      "vi": "Khen mãi khen hoài đến khô cả miệng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 148,
+    "expr": "입에 풀칠하다",
+    "meaning": {
+      "ko": "굶지 않고 겨우 먹고 살아가다.",
+      "my": "ကျပ်တည်းစွာ အသက်ဆက်ရသည်",
+      "en": "To barely scrape by and avoid starving; to make a bare living.",
+      "vi": "Chỉ vừa đủ ăn qua ngày, sống chật vật."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 149,
+    "expr": "입을 막다",
+    "meaning": {
+      "ko": "시끄러운 소리나 자기에게 불리한 말을 못하게 하다.",
+      "my": "နှုတ်ပိတ်သည်",
+      "en": "To silence someone, stopping noise or unfavorable talk.",
+      "vi": "Bịt miệng, không cho nói ồn ào hay nói điều bất lợi."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 150,
+    "expr": "입을 맞추다",
+    "meaning": {
+      "ko": "서로의 말이 일치하도록 하다.",
+      "my": "ကြိုတိုင်ပင်ထား၍ စကားတူအောင်ပြောသည်",
+      "en": "To get stories to match; to agree beforehand on what to say.",
+      "vi": "Thống nhất trước lời khai để nói cho khớp nhau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 151,
+    "expr": "입을 모으다",
+    "meaning": {
+      "ko": "여러 사람이 같은 의견을 말하다.",
+      "my": "တညီတညွတ်တည်း ပြောကြသည်",
+      "en": "To say the same thing in unison; many people express the same opinion.",
+      "vi": "Nhiều người cùng đồng thanh nói lên một ý kiến."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 152,
+    "expr": "입이 귀에 걸리다",
+    "meaning": {
+      "ko": "매우 기쁘거나 즐거워 입이 크게 벌어지다.",
+      "my": "ပါးစပ် နားရွက်ထိ ပြုံးသည်",
+      "en": "To be so happy that one grins from ear to ear.",
+      "vi": "Vui đến mức cười toe toét tận mang tai."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 153,
+    "expr": "입이 무겁다",
+    "meaning": {
+      "ko": "비밀을 잘 지키다.",
+      "my": "လျှို့ဝှက်ချက် ထိန်းနိုင်သည်",
+      "en": "To be good at keeping secrets - tight-lipped.",
+      "vi": "Kín miệng, giỏi giữ bí mật."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 154,
+    "expr": "입이 벌어지다",
+    "meaning": {
+      "ko": "매우 놀라다.",
+      "my": "အံ့သြ၍ ပါးစပ်ဟသွားသည်",
+      "en": "To be so astonished that one's jaw drops.",
+      "vi": "Ngạc nhiên đến há hốc miệng."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 155,
+    "expr": "입이 짧다",
+    "meaning": {
+      "ko": "음식을 가리거나 적게 먹다.",
+      "my": "အစားနည်းသည်၊ ရွေးစားသည်",
+      "en": "To be a picky eater or eat very little.",
+      "vi": "Kén ăn hoặc ăn rất ít."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 156,
+    "expr": "자리를 잡다",
+    "meaning": {
+      "ko": "일정한 공간을 차지하다.",
+      "my": "နေရာယူသည်၊ အခြေကျသည်",
+      "en": "To take up a space, or to settle in and become established.",
+      "vi": "Chiếm một chỗ, hoặc ổn định vị trí, an cư."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 157,
+    "expr": "줄행랑을 놓다",
+    "meaning": {
+      "ko": "눈치를 채고 피하여 달아나다.",
+      "my": "ရိပ်မိ၍ ထွက်ပြေးသည်",
+      "en": "To sense trouble and run away - take to one's heels.",
+      "vi": "Nhận ra nguy hiểm rồi co giò bỏ chạy."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 158,
+    "expr": "쥐 죽은 듯이",
+    "meaning": {
+      "ko": "매우 조용한 상태",
+      "my": "တိတ်ဆိတ်ငြိမ်သက်စွာ",
+      "en": "Completely silent and still, as quiet as a mouse.",
+      "vi": "Im phăng phắc, lặng như tờ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 159,
+    "expr": "지갑을 열다",
+    "meaning": {
+      "ko": "돈을 쓰다.",
+      "my": "ငွေသုံးသည်",
+      "en": "To spend money - open one's wallet.",
+      "vi": "Chi tiền, móc hầu bao."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 160,
+    "expr": "진땀을 흘리다/빼다",
+    "meaning": {
+      "ko": "어려운 일을 당해서 몹시 노력하다.",
+      "my": "ချွေးပြန်အောင် ကြိုးစားရသည်",
+      "en": "To struggle hard in a tough situation - break out in a cold sweat.",
+      "vi": "Vất vả toát mồ hôi hột khi gặp việc khó."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 161,
+    "expr": "진을 빼다",
+    "meaning": {
+      "ko": "힘을 다 써 없애서 움직이기도 힘들다.",
+      "my": "အားကုန်ခမ်းသည်",
+      "en": "To use up all one's energy until it is hard to move - be drained.",
+      "vi": "Kiệt sức, cạn hết sức lực đến mức khó cử động."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 162,
+    "expr": "찬물을 끼얹다",
+    "meaning": {
+      "ko": "잘되어 가고 있는 일에 대하여 분위기를 나쁘게 만들다.",
+      "my": "ကောင်းနေသော အခြေအနေကို ရေအေးပက်သည်",
+      "en": "To spoil the mood of something going well - throw cold water on it.",
+      "vi": "Dội gáo nước lạnh, làm mất hứng việc đang suôn sẻ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 163,
+    "expr": "첫 단추를 잘못 끼우다",
+    "meaning": {
+      "ko": "시작을 잘못하다.",
+      "my": "အစကတည်းက မှားသည်",
+      "en": "To get off to a wrong start - button the first button wrong.",
+      "vi": "Bắt đầu sai ngay từ đầu, cài nhầm chiếc cúc đầu tiên."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 164,
+    "expr": "첫발을 떼다",
+    "meaning": {
+      "ko": "어떤 일을 시작하다.",
+      "my": "ပထမခြေလှမ်း စသည်",
+      "en": "To begin something - take the first step.",
+      "vi": "Bắt đầu một việc, bước những bước đầu tiên."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 165,
+    "expr": "코앞에 닥치다",
+    "meaning": {
+      "ko": "곧 다가올 미래",
+      "my": "အလွန်နီးကပ်လာသည်",
+      "en": "To be about to happen very soon - right under one's nose.",
+      "vi": "Sắp xảy ra ngay, cận kề trước mắt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 166,
+    "expr": "코웃음을 치다",
+    "meaning": {
+      "ko": "남을 무시하고 비웃다.",
+      "my": "နှာခေါင်းရှုံ့ လှောင်ပြုံးသည်",
+      "en": "To scoff at someone, looking down on them with a derisive snort.",
+      "vi": "Khinh thường và cười nhạo ai đó, cười khẩy."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 167,
+    "expr": "콧대가 높다",
+    "meaning": {
+      "ko": "잘난 척하다.",
+      "my": "မာနကြီးသည်",
+      "en": "To be arrogant and show off — to have one's nose in the air.",
+      "vi": "Kiêu ngạo, làm ra vẻ giỏi giang, vênh váo."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 168,
+    "expr": "콧등이 시큰하다",
+    "meaning": {
+      "ko": "감격하거나 슬퍼서 눈물이 나오려고 하다.",
+      "my": "မျက်ရည်ဝဲလာသည်",
+      "en": "To feel tears welling up from emotion or sadness — to get a lump in one's throat.",
+      "vi": "Cay sống mũi, sắp rơi nước mắt vì xúc động hoặc buồn."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 169,
+    "expr": "턱걸이를 하다",
+    "meaning": {
+      "ko": "어떤 기준을 겨우 통과하다.",
+      "my": "စံနှုန်းကို အနိုင်နိုင် ကျော်သည်",
+      "en": "To barely pass a standard or cutoff — to scrape through.",
+      "vi": "Vừa đủ đạt tiêu chuẩn, suýt soát mới qua."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 170,
+    "expr": "파리만 날리다",
+    "meaning": {
+      "ko": "장사가 잘 안 되어 한가하다.",
+      "my": "ဆိုင်ပါး၍ ယင်ကောင်သာ ပျံသည်",
+      "en": "To have no customers because business is slow — to have only flies buzzing around.",
+      "vi": "Ế ẩm, vắng khách, chỉ có ruồi bay."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 171,
+    "expr": "판에 박은 듯하다",
+    "meaning": {
+      "ko": "① 한결같이 똑같다. ② 아주 꼭 닮다.",
+      "my": "ပုံစံခွက်ထဲက ထုတ်သလို တူသည်",
+      "en": "To be exactly the same throughout, or to look strikingly alike — like peas in a pod.",
+      "vi": "Giống hệt nhau, rập khuôn; hoặc giống như đúc."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 172,
+    "expr": "팔소매를 걷다/걷어붙이다",
+    "meaning": {
+      "ko": "① 적극적으로 일할 자세를 갖추다. ② 싸울 준비를 하다.",
+      "my": "လက်ပင့်၍ အသင့်ပြင်သည်",
+      "en": "To roll up one's sleeves — get ready to work eagerly or to fight.",
+      "vi": "Xắn tay áo, sẵn sàng làm việc hăng hái hoặc chuẩn bị đánh nhau."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 173,
+    "expr": "팔짱을 끼고 보다",
+    "meaning": {
+      "ko": "눈앞의 일을 해결하려고 하지 않고 보고만 있다.",
+      "my": "လက်ပိုက်ကြည့်နေသည်",
+      "en": "To stand by with arms folded, watching without trying to solve the problem.",
+      "vi": "Khoanh tay đứng nhìn, không tìm cách giải quyết việc trước mắt."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 174,
+    "expr": "펄펄 날다",
+    "meaning": {
+      "ko": "뛰어난 실력을 보이다.",
+      "my": "အစွမ်းထက်ထက် ပြသည်",
+      "en": "To show outstanding ability — to be on fire.",
+      "vi": "Thể hiện năng lực xuất sắc, tung hoành."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 175,
+    "expr": "풀이 죽다",
+    "meaning": {
+      "ko": "자신감이 없어 보이다.",
+      "my": "စိတ်ဓာတ်ကျ အားငယ်သည်",
+      "en": "To look dispirited and lacking confidence — to be downcast.",
+      "vi": "Ủ rũ, mất tự tin, trông chán nản."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 176,
+    "expr": "하늘을 찌르다",
+    "meaning": {
+      "ko": "기세가 매우 대단하다.",
+      "my": "အရှိန်အဟုန် ကောင်းကင်ထိ မြင့်သည်",
+      "en": "To be extremely high-spirited or powerful — sky-high.",
+      "vi": "Khí thế ngút trời, cực kỳ mạnh mẽ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 177,
+    "expr": "한배를 타다",
+    "meaning": {
+      "ko": "운명을 같이하다.",
+      "my": "ကံကြမ္မာ အတူမျှဝေသည်",
+      "en": "To share the same fate — to be in the same boat.",
+      "vi": "Cùng chung số phận, cùng thuyền."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 178,
+    "expr": "한눈에 보이다",
+    "meaning": {
+      "ko": "전체적으로 파악하다.",
+      "my": "တစ်ချက်ကြည့်ရုံဖြင့် မြင်ရသည်",
+      "en": "To grasp the whole picture at a glance.",
+      "vi": "Nhìn thoáng qua là thấy được toàn bộ."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 179,
+    "expr": "한눈을 팔다",
+    "meaning": {
+      "ko": "해야 할 일에 신경을 쓰지 않고 정신을 다른 곳에 돌리다.",
+      "my": "အာရုံလွင့်သည်",
+      "en": "To let one's attention wander from the task at hand.",
+      "vi": "Xao nhãng, để tâm trí sang chuyện khác thay vì việc cần làm."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 180,
+    "expr": "한술 더 뜨다",
+    "meaning": {
+      "ko": "이미 지나친데 한 단계 더 심하게 하다. (Over Action)",
+      "my": "ထပ်ပြီး ပိုလွန်အောင် လုပ်သည်",
+      "en": "To go one step further when it's already excessive — to top it all.",
+      "vi": "Đã quá đáng lại còn làm quá hơn một bậc nữa."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 181,
+    "expr": "햇빛을 보다",
+    "meaning": {
+      "ko": "세상에 널리 알려져 좋은 평가를 받다.",
+      "my": "လူသိများ အသိအမှတ်ပြုခံရသည်",
+      "en": "To become widely known and receive recognition or good reviews.",
+      "vi": "Được nhiều người biết đến và được đánh giá cao."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 182,
+    "expr": "허리띠를 졸라매다",
+    "meaning": {
+      "ko": "절약하다.",
+      "my": "ခါးပတ်တင်း ချွေတာသည်",
+      "en": "To tighten one's belt — to economize and cut spending.",
+      "vi": "Thắt lưng buộc bụng — tiết kiệm, cắt giảm chi tiêu."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 183,
+    "expr": "혀를 내두르다",
+    "meaning": {
+      "ko": "매우 놀라거나 황당하여 말을 못하다.",
+      "my": "အံ့ဩလွန်း၍ စကားမထွက်",
+      "en": "To be so amazed or dumbfounded that one is left speechless.",
+      "vi": "Quá kinh ngạc hoặc sững sờ đến mức không nói nên lời."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 184,
+    "expr": "혀를 차다",
+    "meaning": {
+      "ko": "마음에 들지 않아서 그 뜻을 나타내다.",
+      "my": "မနှစ်မြို့၍ စုတ်သပ်သည်",
+      "en": "To click one's tongue to show disapproval or displeasure.",
+      "vi": "Tặc lưỡi để thể hiện sự không hài lòng, không vừa ý."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 185,
+    "expr": "환심을 사다",
+    "meaning": {
+      "ko": "마음에 들도록 여러 방법으로 노력하다.",
+      "my": "နှစ်သက်အောင် ကြိုးစားသည်",
+      "en": "To curry favor — to try various ways to win someone's liking.",
+      "vi": "Lấy lòng — cố gắng bằng nhiều cách để được người khác yêu mến."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 186,
+    "expr": "활개를 치다",
+    "meaning": {
+      "ko": "만족스러워서 활기 있게 행동하다.",
+      "my": "လွတ်လပ်ကြွရွစွာ လှုပ်ရှားသည်",
+      "en": "To act freely and energetically, feeling satisfied and unrestrained.",
+      "vi": "Hành động thoải mái, hăng hái vì cảm thấy hài lòng, không bị kiềm chế."
+    }
+  },
+  {
+    "cat": "idiom",
+    "n": 187,
+    "expr": "힘을 모으다",
+    "meaning": {
+      "ko": "협동하다.",
+      "my": "အင်အားစု ပူးပေါင်းသည်",
+      "en": "To join forces and cooperate.",
+      "vi": "Chung sức, hợp tác với nhau."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 1,
+    "expr": "가는 날이 장날",
+    "meaning": {
+      "ko": "어떤 일을 하려고 하는데 예상 밖의 일로 목적을 못 이루다.",
+      "my": "သွားတဲ့နေ့မှ ဈေးနေ့ — မထင်မှတ်တာကြောင့် ရည်ရွယ်ချက်မအောင်",
+      "en": "Bad timing — an unexpected circumstance spoils what one set out to do.",
+      "vi": "Đi đúng ngày chợ — gặp chuyện bất ngờ nên không đạt được mục đích."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 2,
+    "expr": "가는 말이 고와야 오는 말이 곱다",
+    "meaning": {
+      "ko": "자기가 남에게 말이나 행동을 좋게 해야 남도 자기에게 좋게 한다.",
+      "my": "ကိုယ်ကောင်းကောင်းပြောမှ သူလည်း ကောင်းကောင်းပြန်ပြော",
+      "en": "Speak kindly to others and they will speak kindly back — what goes around comes around.",
+      "vi": "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau — mình đối tốt thì người đối tốt lại."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 3,
+    "expr": "가뭄에 콩 나듯 하다",
+    "meaning": {
+      "ko": "어떤 일이나 물건이 가끔 하나씩 있을 때",
+      "my": "ရှားရှားပါးပါး တစ်ခါတလေမှ",
+      "en": "Very rare — something appears only once in a great while.",
+      "vi": "Hiếm hoi, thỉnh thoảng mới có một lần."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 4,
+    "expr": "가시방석에 앉은 듯",
+    "meaning": {
+      "ko": "아주 불편한 자리에 앉은 것 같을 때",
+      "my": "ဆူးခင်းပေါ် ထိုင်ရသလို မသက်မသာ",
+      "en": "Feeling as if sitting on pins and needles — very uncomfortable.",
+      "vi": "Như ngồi trên đống lửa — vô cùng khó chịu, bất an."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 5,
+    "expr": "가재는 게 편",
+    "meaning": {
+      "ko": "상황이 비슷한 사람끼리 사정을 봐 주며 감싸 주기 쉽다.",
+      "my": "အမျိုးတူ အချင်းချင်း ဘက်လိုက်",
+      "en": "Birds of a feather flock together — people in similar situations side with each other.",
+      "vi": "Nồi nào úp vung nấy — người cùng cảnh ngộ thường bênh vực nhau."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 6,
+    "expr": "가지 많은 나무에 바람 잘 날 없다",
+    "meaning": {
+      "ko": "자식을 많이 둔 부모에게는 걱정이 끊일 날이 없다.",
+      "my": "သားသမီးများ မိဘ စိတ်ပူစရာ မပြတ်",
+      "en": "Parents with many children never run out of worries.",
+      "vi": "Cha mẹ có nhiều con thì lo lắng không bao giờ dứt."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 7,
+    "expr": "갈수록 태산",
+    "meaning": {
+      "ko": "갈수록 더 어려운 상황에 처하게 된다.",
+      "my": "သွားလေ ခက်လေ",
+      "en": "Out of the frying pan into the fire — things get harder and harder.",
+      "vi": "Càng đi càng gặp núi cao — tình hình càng lúc càng khó khăn."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 8,
+    "expr": "같은 값이면 다홍치마",
+    "meaning": {
+      "ko": "값이 같다면 품질이 좋은 것을 선택한다.",
+      "my": "ဈေးတူရင် ကောင်းတာရွေး",
+      "en": "If the price is the same, choose the better one.",
+      "vi": "Cùng giá thì chọn thứ tốt hơn."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 9,
+    "expr": "개구리 올챙이 적 생각 못한다",
+    "meaning": {
+      "ko": "형편이 나아진 사람이 과거의 어려울 때를 생각하지 않고 잘난 척한다.",
+      "my": "ဖားဖြစ်ပြီး ဖားလောင်းဘဝကို မေ့",
+      "en": "Someone who has risen forgets their humble past and acts arrogant.",
+      "vi": "Người khá lên quên thời khó khăn trước kia mà ra vẻ ta đây."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 10,
+    "expr": "개 발에 편자",
+    "meaning": {
+      "ko": "옷차림이나 물건이 어울리지 않는다.",
+      "my": "ခွေးခြေမှာ မြင်းခွာသံ — မလိုက်ဖက်",
+      "en": "Something that doesn't suit its wearer or setting — like a pearl before swine.",
+      "vi": "Đồ vật hay trang phục không hợp với người hay hoàn cảnh."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 11,
+    "expr": "겉 다르고 속 다르다",
+    "meaning": {
+      "ko": "① 사람의 인격이 바르지 못하다. ② 겉으로 좋은 척한다.",
+      "my": "အပြင်နဲ့ အတွင်း မတူ",
+      "en": "Outwardly one way, inwardly another; two-faced and insincere.",
+      "vi": "Bề ngoài khác bên trong; giả tạo, miệng nam mô bụng một bồ dao găm."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 12,
+    "expr": "계란으로 바위 치기",
+    "meaning": {
+      "ko": "도저히 이길 수 없는 경우",
+      "my": "ကြက်ဥနဲ့ ကျောက်ဆောင်ကို ပေါက် — လုံးဝ မနိုင်",
+      "en": "A hopeless fight you can't possibly win — like hitting a rock with an egg.",
+      "vi": "Việc không thể thắng nổi — lấy trứng chọi đá."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 13,
+    "expr": "고래 싸움에 새우 등 터진다",
+    "meaning": {
+      "ko": "강한 자들끼리 싸우는 통에 약한 자가 중간에 끼어 피해를 입는다.",
+      "my": "ဆင်နှစ်ကောင်ချ ကြားက မြက်ပျက်",
+      "en": "The weak get hurt when the powerful fight — when elephants fight, the grass suffers.",
+      "vi": "Kẻ yếu bị thiệt khi kẻ mạnh đánh nhau — trâu bò húc nhau ruồi muỗi chết."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 14,
+    "expr": "고생 끝에 낙이 온다",
+    "meaning": {
+      "ko": "당장 힘들어도 열심히 노력하면 나중에 좋은 결과가 있다.",
+      "my": "ဒုက္ခအဆုံး သုခရောက်",
+      "en": "Hard work and hardship eventually lead to good results.",
+      "vi": "Chịu khó vất vả rồi sẽ có kết quả tốt — khổ tận cam lai."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 15,
+    "expr": "공든 탑이 무너지랴",
+    "meaning": {
+      "ko": "노력과 정성을 다하면 그 결과가 반드시 있을 것이다.",
+      "my": "စိတ်ရောကိုယ်ပါ တည်ဆောက်တာ မပြိုလွယ်",
+      "en": "A tower built with devotion won't collapse; sincere effort always pays off.",
+      "vi": "Dốc lòng nỗ lực thì chắc chắn sẽ có kết quả."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 16,
+    "expr": "곶감 빼 먹듯 하다",
+    "meaning": {
+      "ko": "열심히 모아 둔 재산을 조금씩 써 버릴 때",
+      "my": "စုထားတာကို တစ်ဖြည်းဖြည်း ကုန်အောင်သုံး",
+      "en": "Gradually spending away savings one bit at a time.",
+      "vi": "Tiêu dần từng chút số của cải tích cóp được."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 17,
+    "expr": "구슬이 서 말이라도 꿰어야 보배",
+    "meaning": {
+      "ko": "아무리 좋은 것이라도 쓸모 있게 만들어야 가치가 있다.",
+      "my": "ပုလဲများများ ရှိလည်း သီမှ ရတနာ",
+      "en": "Even good things are worthless until put to proper use.",
+      "vi": "Có của tốt đến mấy cũng phải biết dùng mới có giá trị."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 18,
+    "expr": "굴러온 호박",
+    "meaning": {
+      "ko": "뜻밖에 좋은 물건을 얻거나 행운을 만났을 때",
+      "my": "ရုတ်တရက် ကံကောင်းမှု လှိမ့်ဝင်လာ",
+      "en": "An unexpected windfall or piece of good luck.",
+      "vi": "Món lộc hay may mắn bất ngờ đến — từ trên trời rơi xuống."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 19,
+    "expr": "굿이나 보고 떡이나 먹다",
+    "meaning": {
+      "ko": "남의 일에 간섭하지 말고 상황을 보다가 이익을 얻는 게 낫다.",
+      "my": "မဆိုင်တာ မဝင်နဲ့၊ ကြည့်ပြီး အကျိုးယူ",
+      "en": "Don't meddle in others' affairs; just watch and take the benefits.",
+      "vi": "Đừng xen vào việc người khác, cứ đứng xem rồi hưởng lợi."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 20,
+    "expr": "그림의 떡",
+    "meaning": {
+      "ko": "마음에 들어도 가질 수 없을 때",
+      "my": "ပန်းချီထဲက မုန့် — မြင်ရပေမယ့် မရနိုင်",
+      "en": "Something appealing but out of reach — pie in the sky.",
+      "vi": "Thứ ưng ý nhưng không thể có được — bánh vẽ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 21,
+    "expr": "그물에 든 고기",
+    "meaning": {
+      "ko": "이미 잡혀 움직이지 못하는 상황에 처했을 때",
+      "my": "ပိုက်ကွန်ထဲ ရောက်ပြီးသား ငါး",
+      "en": "Someone already caught and unable to escape.",
+      "vi": "Kẻ đã sa lưới, bị bắt và không thể thoát."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 22,
+    "expr": "긁어 부스럼 만들기",
+    "meaning": {
+      "ko": "아무렇지도 않은 일을 크게 만들 때",
+      "my": "ကုတ်၍ အနာဖြစ် — မရှိတဲ့ပြဿနာ ရှာ",
+      "en": "Making a small matter worse by needless meddling.",
+      "vi": "Việc nhỏ làm thành to, tự chuốc rắc rối — vẽ rắn thêm chân."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 23,
+    "expr": "금강산도 식후경",
+    "meaning": {
+      "ko": "배가 고프면 아무리 좋은 것을 봐도 즐겁지 않다.",
+      "my": "ဗိုက်ဝမှ ရှုခင်းလှ",
+      "en": "Even beautiful sights can't be enjoyed on an empty stomach.",
+      "vi": "Có bụng no mới thưởng thức được cảnh đẹp — có thực mới vực được đạo."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 24,
+    "expr": "길고 짧은 건 대 봐야 안다",
+    "meaning": {
+      "ko": "잘하고 못하는 것은 실제로 해 봐야 알 수 있다.",
+      "my": "ရှည်/တို တိုင်းကြည့်မှ သိ",
+      "en": "You only know who is better by actually testing it — The proof of the pudding is in the eating.",
+      "vi": "Phải thử thực tế mới biết ai giỏi ai kém — Thực tiễn mới kiểm chứng được."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 25,
+    "expr": "꿈보다 해몽이 좋다",
+    "meaning": {
+      "ko": "좋지 않은 일을 좋게 돌려 풀이할 때",
+      "my": "အိပ်မက်ထက် အိပ်မက်ဖွင့်က ပိုကောင်း",
+      "en": "Putting a good spin on something bad; the interpretation is better than the dream.",
+      "vi": "Giải thích điều không tốt thành điều tốt; lời giải mộng hay hơn giấc mơ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 26,
+    "expr": "꿩 대신 닭",
+    "meaning": {
+      "ko": "적당한 것이 없을 때 비슷한 것으로 대신할 때",
+      "my": "ရစ်မရ ကြက်နဲ့ အစားထိုး",
+      "en": "Using a similar substitute when the right thing is unavailable — Any port in a storm.",
+      "vi": "Dùng thứ tương tự thay thế khi không có thứ cần — Không có cá thì lấy rau làm trọng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 27,
+    "expr": "꿩 먹고 알 먹기",
+    "meaning": {
+      "ko": "한 가지 일을 해서 두 가지 이상의 이익을 볼 때",
+      "my": "ခဲတစ်လုံး ငှက်နှစ်ကောင်",
+      "en": "Gaining two or more benefits from one action — Killing two birds with one stone.",
+      "vi": "Làm một việc mà được hai lợi ích trở lên — Một mũi tên trúng hai đích."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 28,
+    "expr": "남의 떡이 더 커 보인다",
+    "meaning": {
+      "ko": "남의 물건이 더 좋아 보이고 남의 일이 더 쉬워 보인다.",
+      "my": "သူများ မုန့်က ပိုကြီးပုံပေါ်",
+      "en": "Others' things look better and their work easier — The grass is always greener on the other side.",
+      "vi": "Đồ của người khác trông tốt hơn, việc của họ trông dễ hơn — Đứng núi này trông núi nọ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 29,
+    "expr": "낫 놓고 기역 자도 모른다",
+    "meaning": {
+      "ko": "아주 무식함을 비유할 때",
+      "my": "တံစဉ်ချထားပြီး ㄱ စာလုံးတောင် မသိ — အလွန်မသိ",
+      "en": "Being completely illiterate or ignorant, unable to recognize even the simplest letter.",
+      "vi": "Hoàn toàn dốt nát, đến chữ đơn giản nhất cũng không biết — Một chữ bẻ đôi không biết."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 30,
+    "expr": "놓친 고기가 더 크다",
+    "meaning": {
+      "ko": "지금 가진 것보다 놓친 것이 더 좋았다고 생각될 때",
+      "my": "လွတ်သွားတဲ့ငါးက ပိုကြီး",
+      "en": "The lost opportunity seems better than what you have — The one that got away is always bigger.",
+      "vi": "Thứ đã bỏ lỡ có vẻ tốt hơn thứ đang có — Cá mất là cá to."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 31,
+    "expr": "누워서 떡 먹기",
+    "meaning": {
+      "ko": "일이 매우 쉽다.",
+      "my": "လှဲပြီး မုန့်စား — အလွန်လွယ်",
+      "en": "Something extremely easy — A piece of cake.",
+      "vi": "Việc cực kỳ dễ dàng — Dễ như ăn bánh, dễ như trở bàn tay."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 32,
+    "expr": "누워서 침 뱉기",
+    "meaning": {
+      "ko": "남을 해치려다 오히려 자기가 피해를 입게 된다.",
+      "my": "ပက်လက်လှဲ တံတွေးထွေး — ကိုယ့်ကိုပြန်ထိ",
+      "en": "Trying to harm others but ending up harming yourself — Cutting off your nose to spite your face.",
+      "vi": "Định hại người khác nhưng lại tự chuốc hại vào mình — Há miệng chờ sung, ngậm máu phun người thì dơ miệng mình."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 33,
+    "expr": "누이 좋고 매부 좋다",
+    "meaning": {
+      "ko": "서로 다 이롭고 좋을 때",
+      "my": "နှစ်ဖက်စလုံး အကျိုးရှိ",
+      "en": "Good for both sides; a win-win situation.",
+      "vi": "Cả hai bên đều có lợi — Đôi bên cùng có lợi."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 34,
+    "expr": "다 된 밥에 재 뿌리기",
+    "meaning": {
+      "ko": "거의 다 된 일을 망쳐 버리는 행동을 할 때",
+      "my": "ကျက်ပြီးသား ထမင်းပေါ် ပြာကြဲ",
+      "en": "Ruining a job that is nearly finished — Spoiling the broth at the last minute.",
+      "vi": "Phá hỏng việc gần hoàn thành — Công cốc sát ngày thành công."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 35,
+    "expr": "다람쥐 쳇바퀴 돌듯",
+    "meaning": {
+      "ko": "발전하지 못하고 제자리걸음만 할 때",
+      "my": "ရှဉ့်ဘီးလည် — နေရာမှာပဲ ချာလည်",
+      "en": "Going in circles without making progress — Like a hamster on a wheel.",
+      "vi": "Cứ quanh quẩn tại chỗ, không tiến bộ — Như chuột chạy trong bánh xe."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 36,
+    "expr": "달리는 말에 채찍질하기",
+    "meaning": {
+      "ko": "힘이 한창 좋을 때 더 힘을 가한다.",
+      "my": "ပြေးနေတဲ့မြင်းကို ကြာပွတ်ထပ်ရိုက်",
+      "en": "Urging someone on who is already doing their best — Flogging a willing horse.",
+      "vi": "Thúc ép thêm người đang hết sức cố gắng — Đã chạy còn quất roi."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 37,
+    "expr": "닭 쫓던 개 지붕 쳐다보기",
+    "meaning": {
+      "ko": "열심히 하던 일이 실패해 어떻게 할 방법이 없을 때",
+      "my": "ကြက်လိုက်တဲ့ခွေး ခေါင်မိုးမော့ကြည့်",
+      "en": "Being left helpless after your efforts fail, like a dog watching a chicken fly out of reach.",
+      "vi": "Công sức thất bại, đành bó tay bất lực — Như chó đuổi gà nhìn lên mái nhà."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 38,
+    "expr": "도랑 치고 가재 잡는다",
+    "meaning": {
+      "ko": "① 순서가 바뀌어 보람이 없다. ② 한 가지 일로 두 가지 이익을 봄",
+      "my": "မြောင်းလည်းရှင်း ပုဇွန်လည်းရ",
+      "en": "Gaining two benefits from one job; or, doing things in the wrong order with no reward.",
+      "vi": "Làm một việc được hai lợi ích; hoặc làm sai thứ tự nên chẳng được gì — Nạo mương bắt tôm."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 39,
+    "expr": "도토리 키 재기",
+    "meaning": {
+      "ko": "비슷비슷해서 비교할 필요가 없을 때",
+      "my": "ဝက်သစ်ချသီး အရပ်ချင်းတိုင်း — အတူတူပဲ",
+      "en": "Comparing things that are all about equal, so comparison is pointless — six of one, half a dozen of the other.",
+      "vi": "So sánh những thứ ngang ngửa nhau thì vô ích — tám lạng nửa cân."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 40,
+    "expr": "돌다리도 두들겨 보고 건너라",
+    "meaning": {
+      "ko": "잘 아는 일이라도 세심하게 주의해야 한다.",
+      "my": "ကျောက်တံတားကိုတောင် ခေါက်ကြည့်ပြီးမှ ဖြတ်",
+      "en": "Even if you know a task well, be careful — look before you leap.",
+      "vi": "Dù việc đã quen thuộc vẫn phải cẩn thận kỹ lưỡng — cẩn tắc vô áy náy."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 41,
+    "expr": "되로 주고 말로 받는다",
+    "meaning": {
+      "ko": "조금 주고 그 대가로 몇 배를 더 많이 받을 때",
+      "my": "နည်းနည်းပေး များများပြန်ရ",
+      "en": "Giving a little and getting back many times more in return.",
+      "vi": "Cho đi một ít nhưng nhận lại nhiều gấp bội."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 42,
+    "expr": "등잔 밑이 어둡다",
+    "meaning": {
+      "ko": "가까이 있는 것을 도리어 잘 알기 어렵다.",
+      "my": "မီးခွက်အောက် မှောင်",
+      "en": "What is closest to you is often the hardest to notice — it's darkest under the lamp.",
+      "vi": "Cái ở gần mình nhất lại khó nhận ra nhất — đèn nhà ai nấy rạng, nhưng dưới chân đèn lại tối."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 43,
+    "expr": "땅 짚고 헤엄치기",
+    "meaning": {
+      "ko": "① 일이 매우 쉽다. ② 의심할 필요 없이 확실하다.",
+      "my": "မြေကိုထောက်ပြီး ရေကူး — အလွန်လွယ်",
+      "en": "Something very easy or completely certain — a piece of cake.",
+      "vi": "Việc rất dễ dàng hoặc hoàn toàn chắc chắn — dễ như ăn kẹo."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 44,
+    "expr": "떡 본 김에 제사 지낸다",
+    "meaning": {
+      "ko": "우연히 운 좋은 기회에 하려던 일을 해 버린다.",
+      "my": "အခွင့်ကြုံတုန်း လုပ်ချင်တာ လုပ်",
+      "en": "Taking advantage of a lucky chance to do something you wanted to do — kill two birds with one stone.",
+      "vi": "Nhân cơ hội may mắn tình cờ mà làm luôn việc mình định làm — một công đôi việc."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 45,
+    "expr": "뛰는 놈 위에 나는 놈 있다",
+    "meaning": {
+      "ko": "① 뛰어난 사람 위에 더 뛰어난 사람이 있다. ② 잘난 척을 경계해야 한다.",
+      "my": "တော်တဲ့သူထက် ပိုတော်တဲ့သူ ရှိ",
+      "en": "There is always someone even more skilled, so don't show off.",
+      "vi": "Luôn có người giỏi hơn người giỏi, nên đừng khoe khoang — núi cao còn có núi cao hơn."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 46,
+    "expr": "마른하늘에 날벼락",
+    "meaning": {
+      "ko": "뜻하지 않은 상황에서 뜻밖에 입는 재난",
+      "my": "မိုးကြိုးပစ်သလို မထင်မှတ်ဘေး",
+      "en": "A sudden, unexpected disaster — a bolt from the blue.",
+      "vi": "Tai họa bất ngờ ập đến không ai ngờ — sét đánh giữa trời quang."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 47,
+    "expr": "말 속에 뼈가 있다",
+    "meaning": {
+      "ko": "평범한 말 속에 단단한 속뜻이 들어 있다.",
+      "my": "စကားထဲ အရိုးပါ — သွယ်ဝိုက်အဓိပ္ပာယ်ရှိ",
+      "en": "Ordinary-sounding words carry a hidden, pointed meaning.",
+      "vi": "Lời nói bình thường nhưng ẩn chứa ý sâu xa, ngầm ý châm chích."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 48,
+    "expr": "말 한마디로 천 냥 빚 갚는다",
+    "meaning": {
+      "ko": "말만 잘하면 어려운 일도 해결할 수 있다.",
+      "my": "စကားတစ်ခွန်းနဲ့ အကြွေးထောင်ချီ ကျေ",
+      "en": "With the right words, you can settle even a huge debt or difficulty.",
+      "vi": "Chỉ cần nói khéo là giải quyết được cả việc khó — lời nói chẳng mất tiền mua."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 49,
+    "expr": "모로 가도 서울만 가면 된다",
+    "meaning": {
+      "ko": "방법을 가리지 않고 목적을 이루면 된다.",
+      "my": "ဘယ်လမ်းက သွားသွား ရောက်ရင် ပြီးရော",
+      "en": "The method doesn't matter as long as the goal is achieved — all roads lead to Rome.",
+      "vi": "Không quan trọng cách làm, miễn đạt được mục đích — đường nào cũng đến La Mã."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 50,
+    "expr": "모르는 게 약",
+    "meaning": {
+      "ko": "아무것도 모르면 차라리 마음이 편하다.",
+      "my": "မသိတာ ဆေး",
+      "en": "Not knowing anything keeps your mind at ease — ignorance is bliss.",
+      "vi": "Không biết gì thì lòng lại thanh thản — không biết thì không lo."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 51,
+    "expr": "무소식이 희소식",
+    "meaning": {
+      "ko": "소식이 없는 것이 기쁜 소식이나 다름없다.",
+      "my": "သတင်းမရှိတာ သတင်းကောင်း",
+      "en": "No news is as good as good news — no news is good news.",
+      "vi": "Không có tin tức chính là tin vui — không tin tức là tin tốt."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 52,
+    "expr": "물에 빠지면 지푸라기라도 잡는다",
+    "meaning": {
+      "ko": "위급하면 무엇이나 닥치는 대로 잡고 늘어진다.",
+      "my": "ရေနစ်သူ ကောက်ရိုးကိုတောင် ဆွဲ",
+      "en": "In desperate times, people grab at anything — a drowning man clutches at straws.",
+      "vi": "Lúc nguy cấp thì người ta víu vào bất cứ thứ gì — chết đuối vớ được cọc."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 53,
+    "expr": "미운 놈 떡 하나 더 주기",
+    "meaning": {
+      "ko": "미운 사람일수록 더 잘해 주어 뒤탈이 없게 한다.",
+      "my": "မုန်းတဲ့သူကို မုန့်တစ်ခု ပိုပေး",
+      "en": "Be extra kind to someone you dislike so they cause no trouble later.",
+      "vi": "Càng ghét ai càng đối xử tốt với họ để tránh hậu họa về sau."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 54,
+    "expr": "믿는 도끼에 발등 찍힌다",
+    "meaning": {
+      "ko": "믿고 있던 사람에게 배신당해 피해를 입을 때",
+      "my": "ယုံတဲ့ပုဆိန် ခြေဖမိုးပေါ်ကျ",
+      "en": "Being hurt by someone you trusted — stabbed in the back.",
+      "vi": "Bị chính người mình tin tưởng phản bội và làm hại — bị đâm sau lưng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 55,
+    "expr": "밑 빠진 독에 물 붓기",
+    "meaning": {
+      "ko": "노력을 해도 보람이나 결과가 없는 상태",
+      "my": "အောက်ခြေပေါက်အိုး ရေလောင်း",
+      "en": "Effort that yields no result — like pouring water into a bottomless jar.",
+      "vi": "Cố gắng mà chẳng có kết quả — như đổ nước vào cái chum thủng đáy."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 56,
+    "expr": "바늘 가는 데 실 간다",
+    "meaning": {
+      "ko": "사람의 긴밀한 관계를 나타낼 때",
+      "my": "အပ်သွားရာ ချည်ပါ",
+      "en": "Two people are closely bound and always go together — like needle and thread.",
+      "vi": "Hai người gắn bó mật thiết, đi đâu cũng có nhau — như kim với chỉ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 57,
+    "expr": "바람 앞의 등불",
+    "meaning": {
+      "ko": "매우 위태로운 상황에 놓여 있을 때",
+      "my": "လေရှေ့က မီးအိမ် — အန္တရာယ်ကြီး",
+      "en": "In an extremely precarious situation — like a candle in the wind.",
+      "vi": "Đang ở trong tình thế vô cùng nguy hiểm — như ngọn đèn trước gió."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 58,
+    "expr": "발 없는 말이 천 리 간다",
+    "meaning": {
+      "ko": "말을 조심해야 한다.",
+      "my": "ခြေမရှိတဲ့ စကား မိုင်ထောင်ချီ ရောက်",
+      "en": "Words spread fast, so be careful what you say.",
+      "vi": "Lời nói lan đi rất nhanh, nên phải cẩn thận khi nói."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 59,
+    "expr": "배보다 배꼽이 더 크다",
+    "meaning": {
+      "ko": "기본보다 중요하지 않은 것이 더 많거나 크다.",
+      "my": "ဗိုက်ထက် ချက်က ကြီး — အဓိကထက် အပိုက များ",
+      "en": "The incidental part is bigger than the main thing — the tail wagging the dog.",
+      "vi": "Phần phụ lại lớn hơn hoặc nhiều hơn phần chính — chủ khách đảo ngược."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 60,
+    "expr": "백지장도 맞들면 낫다",
+    "meaning": {
+      "ko": "쉬운 일이라도 협력하면 훨씬 쉽다.",
+      "my": "စက္ကူတစ်ရွက်တောင် အတူမရင် ပိုသက်သာ",
+      "en": "Even an easy task is easier with cooperation — many hands make light work.",
+      "vi": "Việc dễ mà hợp sức thì càng dễ hơn — nhiều tay thì việc nhẹ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 61,
+    "expr": "병 주고 약 준다",
+    "meaning": {
+      "ko": "남을 해치고 나서 구원하는 체하는 교활한 행동",
+      "my": "ရောဂါပေးပြီး ဆေးပေး",
+      "en": "Harming someone, then pretending to help them — a cunning act.",
+      "vi": "Làm hại người rồi lại giả vờ cứu giúp — hành động xảo quyệt."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 62,
+    "expr": "보기 좋은 떡이 먹기에도 좋다",
+    "meaning": {
+      "ko": "① 내용이 좋으면 겉모양도 좋다. ② 겉모양을 꾸미는 것도 중요하다.",
+      "my": "ကြည့်ကောင်းတဲ့မုန့် စားလို့လည်းကောင်း",
+      "en": "Good-looking things taste good too; good substance deserves good presentation.",
+      "vi": "Cái đẹp mắt thì ăn cũng ngon; bên trong tốt thì vẻ ngoài cũng nên đẹp."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 63,
+    "expr": "부모만 한 자식 없다",
+    "meaning": {
+      "ko": "자식이 아무리 잘해도 부모가 자식 생각하는 것만 못하다.",
+      "my": "မိဘမေတ္တာကို သားသမီး မမီ",
+      "en": "No child can match a parent's love, however devoted the child is.",
+      "vi": "Con cái dù hiếu thảo mấy cũng không bằng tình thương của cha mẹ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 64,
+    "expr": "비 온 뒤에 땅이 굳어진다",
+    "meaning": {
+      "ko": "시련을 겪은 뒤에 더 강해진다.",
+      "my": "မိုးရွာပြီး မြေမာ",
+      "en": "After hardship, one becomes stronger — after rain, the ground hardens.",
+      "vi": "Sau thử thách con người trở nên vững vàng hơn — sau mưa trời lại sáng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 65,
+    "expr": "뿌린 대로 거둔다",
+    "meaning": {
+      "ko": "노력한 만큼 결과가 나타난다.",
+      "my": "ကြဲသလို ရိတ်ရ",
+      "en": "You reap what you sow; results match the effort made.",
+      "vi": "Gieo gì gặt nấy; kết quả tương xứng với nỗ lực."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 66,
+    "expr": "사공이 많으면 배가 산으로 간다",
+    "meaning": {
+      "ko": "여러 사람이 자기주장만 내세우면 일이 제대로 되기 어렵다.",
+      "my": "လှေထိုးသမား များရင် လှေ တောင်ပေါ်တက်",
+      "en": "Too many cooks spoil the broth; too many opinions derail the work.",
+      "vi": "Lắm thầy nhiều ma; nhiều người ai cũng cố chấp thì việc khó thành."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 67,
+    "expr": "사촌이 땅을 사면 배가 아프다",
+    "meaning": {
+      "ko": "남이 잘되는 것을 기뻐하지 않고 질투할 때",
+      "my": "ဝမ်းကွဲ မြေဝယ်ရင် ဗိုက်နာ — မနာလို",
+      "en": "Being jealous instead of happy when others succeed — green with envy.",
+      "vi": "Không vui mà ghen tị khi người khác thành công — ghen ăn tức ở."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 68,
+    "expr": "산 넘어 산",
+    "meaning": {
+      "ko": "갈수록 더욱 어려운 상황이 있을 때",
+      "my": "တောင်ကျော်ရင် တောင်",
+      "en": "Things keep getting harder — out of the frying pan into the fire.",
+      "vi": "Càng đi càng gặp khó khăn hơn — khó khăn chồng chất."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 69,
+    "expr": "산 입에 거미줄 치랴",
+    "meaning": {
+      "ko": "아무리 살기 어려워도 사람은 먹고 살아갈 수 있다.",
+      "my": "အသက်ရှင်တဲ့ ပါးစပ်မှာ ပင့်ကူအိမ် မဖွဲ့",
+      "en": "However hard life gets, people always find a way to eat and survive.",
+      "vi": "Dù khó khăn đến đâu, con người vẫn tìm được cách kiếm sống."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 70,
+    "expr": "새 발의 피",
+    "meaning": {
+      "ko": "아주 하찮은 일이나 적은 분량",
+      "my": "ငှက်ခြေထောက်က သွေး — အနည်းငယ်မျှ",
+      "en": "A trivial matter or tiny amount — a drop in the ocean.",
+      "vi": "Việc rất nhỏ nhặt hoặc số lượng ít ỏi — muối bỏ biển."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 71,
+    "expr": "서당 개 삼 년이면 풍월을 읊는다",
+    "meaning": {
+      "ko": "어떤 분야에 오래 있으면 지식과 경험을 갖게 된다.",
+      "my": "စာသင်ကျောင်းခွေး ၃ နှစ်ဆို ကဗျာရွတ်တတ်",
+      "en": "Stay long in a field and you gain knowledge — practice makes perfect.",
+      "vi": "Ở lâu trong một lĩnh vực thì sẽ có kiến thức và kinh nghiệm — gần mực thì đen."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 72,
+    "expr": "서울에서 김 서방 찾기",
+    "meaning": {
+      "ko": "주소도 이름도 모르고 막연하게 사람을 찾을 때",
+      "my": "ဆိုးလ်မှာ မစ္စတာကင်ကို ရှာ — မတွေ့နိုင်",
+      "en": "Searching vaguely for someone without name or address — a needle in a haystack.",
+      "vi": "Tìm người mà không biết tên hay địa chỉ — như mò kim đáy bể."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 73,
+    "expr": "선무당이 사람 잡는다",
+    "meaning": {
+      "ko": "능력도 없으면서 함부로 하다가 큰일을 저지른다.",
+      "my": "တတ်ယောင်ကား ဆရာ လူသေစေ",
+      "en": "An unskilled person acting recklessly causes serious harm — a little knowledge is dangerous.",
+      "vi": "Kẻ bất tài làm bừa gây ra hậu quả nghiêm trọng — một biết nửa vời gây họa."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 74,
+    "expr": "세 살 적 버릇 여든까지 간다",
+    "meaning": {
+      "ko": "어릴 때 몸에 밴 버릇은 늙을 때까지 고치기 힘들다.",
+      "my": "၃ နှစ်သားအကျင့် ၈၀ အထိ",
+      "en": "Habits formed in childhood last a lifetime — old habits die hard.",
+      "vi": "Thói quen từ nhỏ khó bỏ đến già — nết đánh chết không chừa."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 75,
+    "expr": "세월이 약",
+    "meaning": {
+      "ko": "아무리 가슴 아픈 일도 시간이 흐르면 잊게 된다.",
+      "my": "အချိန်က ဆေး",
+      "en": "Time heals even the most painful wounds — time heals all wounds.",
+      "vi": "Thời gian chữa lành mọi nỗi đau — thời gian là liều thuốc tốt nhất."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 76,
+    "expr": "소 뒷걸음질 치다 쥐 잡기",
+    "meaning": {
+      "ko": "우연히 공을 세웠을 때",
+      "my": "နွားနောက်ဆုတ်ရင်း ကြွက်မိ — မတော်တဆ အောင်မြင်",
+      "en": "Achieving success purely by accident — blind luck.",
+      "vi": "Vô tình đạt được thành công nhờ may mắn — vớ được của may."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 77,
+    "expr": "소 잃고 외양간 고치기",
+    "meaning": {
+      "ko": "일이 이미 잘못된 후에는 후회해도 소용이 없다.",
+      "my": "နွားပျောက်မှ တင်းကုတ်ပြင်",
+      "en": "Regret after the damage is done is useless — closing the barn door after the horse has bolted.",
+      "vi": "Việc đã hỏng rồi mới hối tiếc thì vô ích — mất bò mới lo làm chuồng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 78,
+    "expr": "소문난 잔치에 먹을 것 없다",
+    "meaning": {
+      "ko": "소문이나 기대에 비해 실속이 없다.",
+      "my": "နာမည်ကြီးပွဲ စားစရာ မရှိ",
+      "en": "Something hyped up turns out to have little substance — all talk, little reward.",
+      "vi": "Nổi tiếng ầm ĩ nhưng thực chất chẳng có gì — tiếng đồn to hơn thực tế."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 79,
+    "expr": "속 빈 강정",
+    "meaning": {
+      "ko": "겉만 그럴듯하고 실속이 없다.",
+      "my": "အပြင်လှ အတွင်းဗလာ",
+      "en": "Looks impressive outside but is empty inside — all show and no substance.",
+      "vi": "Bề ngoài đẹp đẽ nhưng bên trong trống rỗng — vỏ ngoài hào nhoáng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 80,
+    "expr": "손톱 밑의 가시",
+    "meaning": {
+      "ko": "늘 마음에 걸리는 일",
+      "my": "လက်သည်းအောက်က ဆူး — စိတ်ထဲ အမြဲစူး",
+      "en": "A constant worry that nags at the mind — a thorn in one's side.",
+      "vi": "Chuyện luôn canh cánh trong lòng — cái gai trong mắt."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 81,
+    "expr": "쇠귀에 경 읽기",
+    "meaning": {
+      "ko": "아무리 가르쳐도 알아듣지 못하거나 효과가 없을 때",
+      "my": "နွားနားထဲ စောင်းတီး",
+      "en": "Teaching someone who cannot or will not understand — talking to a brick wall.",
+      "vi": "Dạy mãi mà người ta không hiểu hay không có tác dụng — đàn gảy tai trâu."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 82,
+    "expr": "쇠뿔도 단김에 빼라",
+    "meaning": {
+      "ko": "하려고 생각했으면 망설이지 말고 곧바로 행동해야 한다.",
+      "my": "သံပူတုန်း ထု",
+      "en": "Once you decide to do something, act at once without hesitating — strike while the iron is hot.",
+      "vi": "Đã định làm thì hành động ngay, đừng do dự — việc hôm nay chớ để ngày mai."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 83,
+    "expr": "수박 겉 핥기",
+    "meaning": {
+      "ko": "내용은 모르고 겉만 건드리는 경우",
+      "my": "ဖရဲသီးအခွံ လျက် — အပေါ်ယံသာ",
+      "en": "Touching only the surface without knowing the substance — skimming the surface.",
+      "vi": "Chỉ chạm vào bề ngoài mà không hiểu nội dung — cưỡi ngựa xem hoa."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 84,
+    "expr": "순풍에 돛을 단 배",
+    "meaning": {
+      "ko": "일이 뜻하는 대로 순조롭게 진행될 때",
+      "my": "လေကောင်းရ ရွက်လွှင့်",
+      "en": "Things going smoothly as planned — like a ship sailing with a fair wind.",
+      "vi": "Mọi việc diễn ra thuận lợi như ý — như thuận buồm xuôi gió."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 85,
+    "expr": "시간은 금",
+    "meaning": {
+      "ko": "시간의 소중함",
+      "my": "အချိန်သည် ရွှေ",
+      "en": "Time is precious — time is money.",
+      "vi": "Thời gian rất quý giá — thời gian là vàng bạc."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 86,
+    "expr": "시간이 약",
+    "meaning": {
+      "ko": "아무리 가슴 아픈 일도 시간이 흐르면 자연히 잊게 된다.",
+      "my": "အချိန်က ဆေး",
+      "en": "Time heals all wounds; even painful things are forgotten as time passes.",
+      "vi": "Thời gian là liều thuốc chữa lành; nỗi đau rồi sẽ nguôi theo thời gian."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 87,
+    "expr": "시작이 반",
+    "meaning": {
+      "ko": "시작을 하면 일을 끝마칠 가능성이 높다.",
+      "my": "စတင်ခြင်းသည် တစ်ဝက်",
+      "en": "Well begun is half done; starting makes finishing likely.",
+      "vi": "Bắt đầu là đã xong một nửa; có khởi đầu thì dễ hoàn thành."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 88,
+    "expr": "식은 죽 먹기",
+    "meaning": {
+      "ko": "일이 매우 쉽다.",
+      "my": "အေးနေတဲ့ဆန်ပြုတ် စား — အလွန်လွယ်",
+      "en": "Very easy — a piece of cake.",
+      "vi": "Việc cực kỳ dễ dàng — dễ như ăn cháo nguội."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 89,
+    "expr": "싼 게 비지떡",
+    "meaning": {
+      "ko": "값이 싼 물건은 품질도 나쁘기 쉽다.",
+      "my": "ဈေးပေါတာ အရည်အသွေးည့",
+      "en": "Cheap things tend to be poor quality — you get what you pay for.",
+      "vi": "Đồ rẻ thường chất lượng kém — tiền nào của nấy."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 90,
+    "expr": "아는 것이 병",
+    "meaning": {
+      "ko": "정확하지 않은 지식은 오히려 걱정거리가 될 수 있다.",
+      "my": "သိတာက ရောဂါ",
+      "en": "A little knowledge can be a worry; inaccurate knowledge causes anxiety.",
+      "vi": "Biết nửa vời lại thành nỗi lo — hiểu biết không chính xác gây phiền muộn."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 91,
+    "expr": "아는 길도 물어 가라",
+    "meaning": {
+      "ko": "잘 아는 일이라도 세심하게 주의해야 한다.",
+      "my": "သိတဲ့လမ်းလည်း မေးပြီးသွား",
+      "en": "Even on a familiar road, ask the way — be careful even with what you know.",
+      "vi": "Đường quen cũng nên hỏi — việc đã biết rõ vẫn phải cẩn thận."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 92,
+    "expr": "아니 땐 굴뚝에 연기 날까",
+    "meaning": {
+      "ko": "원인이 없으면 결과가 있을 수 없다.",
+      "my": "မီးမရှိဘဲ မီးခိုး မထွက်",
+      "en": "There's no smoke without fire; nothing happens without a cause.",
+      "vi": "Không có lửa làm sao có khói — không có nguyên nhân thì không có kết quả."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 93,
+    "expr": "앓던 이가 빠진 것 같다",
+    "meaning": {
+      "ko": "괴로운 일에서 벗어나 시원해졌을 때",
+      "my": "နာနေတဲ့သွား ကျွတ်သွားသလို ပေါ့ပါး",
+      "en": "A great relief after being freed from a trouble — like a bad tooth pulled out.",
+      "vi": "Nhẹ nhõm khi thoát khỏi chuyện phiền phức — như nhổ được chiếc răng đau."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 94,
+    "expr": "언 발에 오줌 누기",
+    "meaning": {
+      "ko": "일시적 효과는 있어도 결국 상황이 더 나빠진다.",
+      "my": "ခဏတာ ဖြေရှင်းချက် — နောက်ပိုဆိုး",
+      "en": "A temporary fix that ends up making things worse.",
+      "vi": "Giải pháp tạm thời rồi tình hình lại tệ hơn — như đổ nước ấm lên chân đóng băng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 95,
+    "expr": "열 번 찍어 안 넘어가는 나무 없다",
+    "meaning": {
+      "ko": "여러 번 시도하면 결국 뜻한 대로 이루어진다.",
+      "my": "ဆယ်ခါခုတ်ရင် မလဲတဲ့သစ်ပင် မရှိ",
+      "en": "If at first you don't succeed, try again — persistence pays off.",
+      "vi": "Cố gắng nhiều lần sẽ thành công — có công mài sắt có ngày nên kim."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 96,
+    "expr": "오르지 못할 나무는 쳐다보지도 마라",
+    "meaning": {
+      "ko": "능력 밖의 일은 처음부터 욕심내지 않는 것이 좋다.",
+      "my": "မတက်နိုင်တဲ့ သစ်ပင်ကို မမော့ကြည့်နဲ့",
+      "en": "Don't covet what is beyond your ability from the start.",
+      "vi": "Đừng tham muốn những việc ngoài khả năng ngay từ đầu — đừng mơ cành cao."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 97,
+    "expr": "옥에 티",
+    "meaning": {
+      "ko": "아주 훌륭한 것에 있는 사소한 결점",
+      "my": "ကျောက်မျက်ပေါ်က အစက် — အပြစ်လေးတစ်ခု",
+      "en": "A small flaw in something excellent — a fly in the ointment.",
+      "vi": "Một khuyết điểm nhỏ trong thứ rất tốt đẹp — ngọc còn có vết."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 98,
+    "expr": "우물 안 개구리",
+    "meaning": {
+      "ko": "식견이 좁은 사람",
+      "my": "ရေတွင်းထဲက ဖား",
+      "en": "A person with a narrow outlook — a frog in a well.",
+      "vi": "Người hiểu biết hạn hẹp — ếch ngồi đáy giếng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 99,
+    "expr": "울며 겨자 먹기",
+    "meaning": {
+      "ko": "싫은 일을 억지로 할 때",
+      "my": "ငိုရင်း မုန်ညင်းစား — မလုပ်ချင်ဘဲ လုပ်ရ",
+      "en": "Doing something unwanted because you have no choice — like 'biting the bullet'.",
+      "vi": "Bất đắc dĩ phải làm việc mình không muốn — như 'nuốt đắng cắn răng'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 100,
+    "expr": "웃는 얼굴에 침 못 뱉는다",
+    "meaning": {
+      "ko": "좋게 대하는 사람에게 나쁘게 대할 수 없다.",
+      "my": "ပြုံးတဲ့မျက်နှာကို တံတွေး မထွေးနိုင်",
+      "en": "You can't be nasty to someone who treats you kindly.",
+      "vi": "Không thể đối xử tệ với người đối xử tử tế với mình."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 101,
+    "expr": "원님 덕에 나팔 분다",
+    "meaning": {
+      "ko": "남의 덕으로 대접을 받고 자랑스러워할 때",
+      "my": "သူများ ဂုဏ်ကြောင့် ကိုယ်ပါ ဂုဏ်တက်",
+      "en": "Enjoying honors thanks to someone else and feeling proud of it — riding on another's coattails.",
+      "vi": "Nhờ ơn người khác mà được trọng đãi rồi lấy làm tự hào — mượn oai người."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 102,
+    "expr": "원숭이도 나무에서 떨어진다",
+    "meaning": {
+      "ko": "아무리 능숙한 사람도 실수를 할 때",
+      "my": "မျောက်တောင် သစ်ပင်ပေါ်က ပြုတ်ကျ",
+      "en": "Even experts make mistakes — even Homer nods.",
+      "vi": "Người giỏi đến mấy cũng có lúc sai sót — nghĩa là 'cả khỉ cũng có lúc rơi khỏi cây'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 103,
+    "expr": "윗물이 맑아야 아랫물이 맑다",
+    "meaning": {
+      "ko": "윗사람이 잘하면 아랫사람도 따라서 잘하게 된다.",
+      "my": "အထက်ရေကြည်မှ အောက်ရေကြည်",
+      "en": "When superiors set a good example, subordinates follow — the fish rots from the head.",
+      "vi": "Cấp trên làm tốt thì cấp dưới cũng noi theo — 'thượng bất chính, hạ tắc loạn'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 104,
+    "expr": "의사가 제 병 못 고친다",
+    "meaning": {
+      "ko": "자기 일은 해결하기 어려워 남의 도움이 필요하다.",
+      "my": "ဆရာဝန် ကိုယ့်ရောဂါ ကိုယ်မကုနိုင်",
+      "en": "People can't solve their own problems and need others' help — physician, heal thyself.",
+      "vi": "Việc của chính mình khó tự giải quyết, cần người khác giúp — 'thầy thuốc không tự chữa bệnh mình'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 105,
+    "expr": "입에 쓴 약이 병에는 좋다",
+    "meaning": {
+      "ko": "충고나 비판은 듣기 싫지만 받아들이면 이롭다.",
+      "my": "ခါးတဲ့ဆေး ရောဂါကို ကောင်း",
+      "en": "Advice or criticism is unpleasant to hear but beneficial if accepted.",
+      "vi": "Lời khuyên hay lời phê bình khó nghe nhưng tiếp thu thì có lợi — 'thuốc đắng dã tật'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 106,
+    "expr": "입이 열 개라도 할 말이 없다",
+    "meaning": {
+      "ko": "잘못이 분명히 드러나서 변명의 여지가 없다.",
+      "my": "ပါးစပ်ဆယ်ပေါက်ရှိလည်း ပြောစရာမရှိ",
+      "en": "The fault is so clear that there is no room for excuses.",
+      "vi": "Lỗi quá rõ ràng nên không còn chỗ để biện minh — có mười cái miệng cũng không nói được gì."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 107,
+    "expr": "작은 고추가 더 맵다",
+    "meaning": {
+      "ko": "작은 사람이 큰 사람보다 재주가 뛰어나다.",
+      "my": "ငရုတ်သီးသေးသေး ပိုစပ်",
+      "en": "A small person can be more talented than a big one — small but mighty.",
+      "vi": "Người nhỏ bé có thể tài giỏi hơn người to lớn — 'ớt nhỏ cay hơn'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 108,
+    "expr": "장님 코끼리 만지는 격",
+    "meaning": {
+      "ko": "① 일부분만 알면서 전체를 아는 것처럼 여기다. ② 능력 없이 큰일을 이야기하다.",
+      "my": "မျက်မမြင် ဆင်စမ်း",
+      "en": "Knowing only one part yet acting as if you know the whole, or discussing big matters without ability — blind men and the elephant.",
+      "vi": "Chỉ biết một phần mà tưởng biết cả, hoặc bàn việc lớn khi thiếu năng lực — 'thầy bói xem voi'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 109,
+    "expr": "제 눈에 안경",
+    "meaning": {
+      "ko": "좋지 않은 것이라도 자기 마음에 들면 좋게 보인다.",
+      "my": "ကိုယ့်မျက်စိ ကိုယ့်မျက်မှန် — နှစ်သက်ရင် လှ",
+      "en": "Even something poor looks good if you like it — beauty is in the eye of the beholder.",
+      "vi": "Thứ không tốt mà mình thích thì vẫn thấy đẹp — 'tình nhân nhìn ra tây thi'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 110,
+    "expr": "종로에서 뺨 맞고 한강에 가서 눈 흘긴다",
+    "meaning": {
+      "ko": "화난 곳에서는 말 못하고 다른 데 가서 화풀이한다.",
+      "my": "တခြားနေရာမှာ ဒေါသ သွားပေါက်ကွဲ",
+      "en": "Unable to protest where you were wronged, you vent anger elsewhere — kick the dog.",
+      "vi": "Bị ức hiếp nơi này không dám nói, lại trút giận ở nơi khác — 'giận cá chém thớt'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 111,
+    "expr": "지성이면 감천",
+    "meaning": {
+      "ko": "정성을 다하면 어려운 일도 잘 풀려 좋은 결과를 얻는다.",
+      "my": "စိတ်ရင်းမှန်ရင် နတ်တောင် ကြည်ညို",
+      "en": "Sincere effort moves even heaven — hard things work out well.",
+      "vi": "Hết lòng hết sức thì việc khó cũng thành — 'có công mài sắt có ngày nên kim'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 112,
+    "expr": "천 리 길도 한 걸음부터",
+    "meaning": {
+      "ko": "시작의 중요성",
+      "my": "မိုင်ထောင်ချီခရီးလည်း ခြေတစ်လှမ်းက စ",
+      "en": "A journey of a thousand miles begins with a single step; the importance of starting.",
+      "vi": "Đường ngàn dặm cũng bắt đầu từ một bước chân — tầm quan trọng của việc bắt đầu."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 113,
+    "expr": "친구 따라 강남 간다",
+    "meaning": {
+      "ko": "하고 싶지 않지만 남에게 이끌려서 하게 될 때",
+      "my": "သူငယ်ချင်းနောက်လိုက်ရင်း ရောက်သွား",
+      "en": "Doing something you didn't want to do because you were dragged along by others.",
+      "vi": "Không muốn làm nhưng bị người khác lôi kéo nên làm theo — 'theo bạn đi Gangnam'."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 114,
+    "expr": "콩 심은 데 콩 나고 팥 심은 데 팥 난다",
+    "meaning": {
+      "ko": "모든 일은 원인에 따라 맞는 결과가 나타난다.",
+      "my": "ပဲစိုက်ရင် ပဲပေါက်",
+      "en": "You reap what you sow; every result follows from its cause.",
+      "vi": "Gieo nhân nào gặt quả nấy; mọi kết quả đều do nguyên nhân tương ứng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 115,
+    "expr": "티끌 모아 태산",
+    "meaning": {
+      "ko": "아무리 작은 것도 모이면 큰 결과가 있다.",
+      "my": "မှုန်မှုန်စု တောင်ဖြစ်",
+      "en": "Many a little makes a mickle; tiny things add up to something big.",
+      "vi": "Tích tiểu thành đại; những thứ nhỏ góp lại sẽ thành điều lớn."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 116,
+    "expr": "하나는 알고 둘은 모른다",
+    "meaning": {
+      "ko": "어떤 일의 한쪽만 보고 다른 쪽을 보지 못한다.",
+      "my": "တစ်ခုသိ နှစ်ခုမသိ",
+      "en": "To see only one side of a matter and miss the other.",
+      "vi": "Chỉ biết một mà không biết hai; chỉ thấy một mặt của vấn đề."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 117,
+    "expr": "하나를 보면 열을 안다",
+    "meaning": {
+      "ko": "일부만 보면 전체를 미루어 안다.",
+      "my": "တစ်ခုမြင်ရင် ဆယ်ခုသိ",
+      "en": "From seeing one part, you can infer the whole.",
+      "vi": "Nhìn một biết mười; thấy một phần mà suy ra được toàn bộ."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 118,
+    "expr": "하늘은 스스로 돕는 자를 돕는다",
+    "meaning": {
+      "ko": "어떤 일을 이루기 위해서는 자신의 노력이 중요하다.",
+      "my": "ကိုယ့်ကိုယ်ကို ကူညီသူကို ကောင်းကင်က ကူ",
+      "en": "God helps those who help themselves; one's own effort is key.",
+      "vi": "Trời giúp người biết tự giúp mình; nỗ lực của bản thân là quan trọng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 119,
+    "expr": "하늘의 별 따기",
+    "meaning": {
+      "ko": "일이 매우 어렵다.",
+      "my": "ကောင်းကင်က ကြယ်ခူး — အလွန်ခက်",
+      "en": "Extremely difficult, like picking a star from the sky.",
+      "vi": "Việc cực kỳ khó, như hái sao trên trời."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 120,
+    "expr": "한 우물만 파다",
+    "meaning": {
+      "ko": "한 가지 일에 몰두하여 끝까지 하다.",
+      "my": "ရေတွင်းတစ်တွင်းတည်း တူး — တစ်ခုတည်းကို ဇွဲဖြင့်",
+      "en": "To devote oneself to one thing and see it through to the end.",
+      "vi": "Chuyên tâm vào một việc và theo đuổi đến cùng."
+    }
+  },
+  {
+    "cat": "proverb",
+    "n": 121,
+    "expr": "호랑이도 제 말 하면 온다",
+    "meaning": {
+      "ko": "① 남의 험담을 하면 안 된다. ② 이야기하던 사람이 우연히 나타날 때",
+      "my": "ကျားအကြောင်းပြောရင် ကျားရောက်",
+      "en": "Speak of the devil; don't gossip, or the person appears just as you talk.",
+      "vi": "Nhắc Tào Tháo, Tào Tháo đến; đừng nói xấu người khác, hoặc người đó bất ngờ xuất hiện."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 1,
+    "expr": "(사람)의 입김",
+    "meaning": {
+      "ko": "다른 것에 영향을 줌, 의견이 적용됨",
+      "my": "ဩဇာ၊ လွှမ်းမိုးမှု",
+      "en": "A person's influence; their opinion has an effect on something.",
+      "vi": "Sức ảnh hưởng của một người; ý kiến của họ tác động đến việc khác."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 2,
+    "expr": "거품(이) 빠지다",
+    "meaning": {
+      "ko": "일시적이고 부정적인 것들이 없어지다.",
+      "my": "ပူဖောင်းပေါက် — အတုအယောင်တန်ဖိုး ကျ",
+      "en": "The bubble bursts; temporary, inflated, negative things disappear.",
+      "vi": "Bong bóng xẹp đi; những thứ nhất thời, phù phiếm biến mất."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 3,
+    "expr": "기지개를 켜다",
+    "meaning": {
+      "ko": "서서히 다시 활동하다.",
+      "my": "တဖြည်းဖြည်း ပြန်လှုပ်ရှားလာ",
+      "en": "To stretch and slowly become active again.",
+      "vi": "Vươn vai thức dậy; dần dần hoạt động trở lại."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 4,
+    "expr": "꼬리를 물다",
+    "meaning": {
+      "ko": "연쇄 반응",
+      "my": "ဆက်တိုက်ဖြစ်ပေါ်",
+      "en": "To follow one after another in a chain reaction.",
+      "vi": "Nối đuôi nhau; xảy ra liên tiếp như phản ứng dây chuyền."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 5,
+    "expr": "나이는 숫자에 불과",
+    "meaning": {
+      "ko": "나이는 중요하지 않다.",
+      "my": "အသက်က ဂဏန်းတစ်ခုသာ",
+      "en": "Age is just a number; age doesn't matter.",
+      "vi": "Tuổi tác chỉ là con số; tuổi không quan trọng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 6,
+    "expr": "눈 깜짝할 새",
+    "meaning": {
+      "ko": "순식간에, 아주 짧은 시간 사이에",
+      "my": "မျက်စိတစ်မှိတ်အတွင်း",
+      "en": "In the blink of an eye; in a very short moment.",
+      "vi": "Trong nháy mắt; trong khoảng thời gian rất ngắn."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 7,
+    "expr": "눈높이(를) 낮추다",
+    "meaning": {
+      "ko": "기준을 낮추다.",
+      "my": "စံနှုန်းချ",
+      "en": "To lower one's standards or expectations.",
+      "vi": "Hạ thấp tiêu chuẩn; giảm kỳ vọng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 8,
+    "expr": "다시 뜨다",
+    "meaning": {
+      "ko": "다시 인기를 얻다.",
+      "my": "ပြန်လူကြိုက်များ",
+      "en": "To become popular again; to make a comeback.",
+      "vi": "Lại được yêu thích, nổi tiếng trở lại."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 9,
+    "expr": "다시 태어나다",
+    "meaning": {
+      "ko": "재활용하다.",
+      "my": "ပြန်လည်အသုံးချ",
+      "en": "To be reborn through recycling; to be reused in a new form.",
+      "vi": "Được tái chế, tái sử dụng và có đời sống mới."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 10,
+    "expr": "때아니다",
+    "meaning": {
+      "ko": "때가 알맞지 않다.",
+      "my": "အချိန်မဟုတ်",
+      "en": "Untimely; happening at the wrong time.",
+      "vi": "Trái mùa, không đúng lúc."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 11,
+    "expr": "때 이르다",
+    "meaning": {
+      "ko": "때가 일찍 찾아오다.",
+      "my": "စောလွန်း",
+      "en": "Too early; premature.",
+      "vi": "Còn quá sớm, chưa đến lúc."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 12,
+    "expr": "머리(를) 맞대다",
+    "meaning": {
+      "ko": "함께 의논하다.",
+      "my": "အတူတိုင်ပင်",
+      "en": "To put heads together; to discuss and think something through jointly.",
+      "vi": "Chụm đầu bàn bạc cùng nhau."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 13,
+    "expr": "목소리가 높다",
+    "meaning": {
+      "ko": "의견이나 요구가 많다.",
+      "my": "ဝေဖန်/တောင်းဆိုသံ များ",
+      "en": "Voices are raised; many opinions or demands are being made.",
+      "vi": "Có nhiều ý kiến, yêu cầu được nêu lên mạnh mẽ."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 14,
+    "expr": "몸살(을) 앓다",
+    "meaning": {
+      "ko": "부정적 상황이 일어나다.",
+      "my": "(ကြပ်ညပ်၍) ဒုက္ခရောက်",
+      "en": "To suffer from strain; to be hit by a negative situation.",
+      "vi": "Chịu khổ sở, gặp khó khăn vì tình huống tiêu cực."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 15,
+    "expr": "몸이/마음이 가뿐하다",
+    "meaning": {
+      "ko": "몸이나 마음의 상태가 좋다.",
+      "my": "ကိုယ်/စိတ် ပေါ့ပါး",
+      "en": "To feel light and refreshed in body or mind.",
+      "vi": "Cơ thể hoặc tâm trạng nhẹ nhõm, sảng khoái."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 16,
+    "expr": "물 만나다",
+    "meaning": {
+      "ko": "물 만난 고기, 제때 제자리를 찾다.",
+      "my": "ရေနဲ့တွေ့တဲ့ငါး — အခွင့်ကောင်းရ",
+      "en": "To be like a fish in water; to find the right moment and place.",
+      "vi": "Như cá gặp nước — gặp đúng thời cơ, đúng chỗ."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 17,
+    "expr": "박차를 가하다",
+    "meaning": {
+      "ko": "어떤 일을 하려고 힘을 더하다.",
+      "my": "အရှိန်မြှင့်",
+      "en": "To step up the pace; to put extra effort into a task.",
+      "vi": "Tăng tốc, đẩy mạnh thêm sức lực cho việc gì."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 18,
+    "expr": "반응이 뜨겁다",
+    "meaning": {
+      "ko": "인기가 많다.",
+      "my": "တုံ့ပြန်မှု ပြင်းပြ",
+      "en": "The response is hot; it is very popular.",
+      "vi": "Phản ứng sôi nổi, rất được ưa chuộng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 19,
+    "expr": "발 벗고 나서다",
+    "meaning": {
+      "ko": "적극적으로 나서다.",
+      "my": "တက်ကြွစွာ ဝင်ပါ",
+      "en": "To roll up one's sleeves; to step forward actively.",
+      "vi": "Xắn tay áo vào cuộc, tích cực đứng ra làm."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 20,
+    "expr": "발걸음이 가볍다",
+    "meaning": {
+      "ko": "마음이 가볍다.",
+      "my": "ခြေလှမ်းပေါ့ — စိတ်ပေါ့",
+      "en": "To walk with a light step; to feel light-hearted.",
+      "vi": "Bước chân nhẹ nhàng, lòng thanh thản."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 21,
+    "expr": "발이 묶이다",
+    "meaning": {
+      "ko": "움직이거나 활동할 수 없다.",
+      "my": "ခရီးပိတ်မိ၊ လှုပ်မရ",
+      "en": "To be tied down; unable to move or take action.",
+      "vi": "Bị trói chân, không thể di chuyển hay hoạt động."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 22,
+    "expr": "별들의 전쟁",
+    "meaning": {
+      "ko": "스타들의 경쟁",
+      "my": "ကြယ်ပွင့်များ၏ ယှဉ်ပြိုင်မှု",
+      "en": "A war of the stars; competition among star celebrities.",
+      "vi": "Cuộc chiến của những ngôi sao — sự cạnh tranh giữa các ngôi sao."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 23,
+    "expr": "봄바람",
+    "meaning": {
+      "ko": "긍정적인 기대",
+      "my": "နွေဦးလေ — အကောင်းမျှော်လင့်ချက်",
+      "en": "Spring breeze: a feeling of positive expectation and hope.",
+      "vi": "Gió xuân: cảm giác kỳ vọng tích cực, đầy hy vọng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 24,
+    "expr": "봇물(이) 터지다",
+    "meaning": {
+      "ko": "주문 등이 한꺼번에 들어오다.",
+      "my": "ဆည်ကျိုးသလို တစ်ပြိုင်နက် ဝင်လာ",
+      "en": "When a floodgate bursts: orders or demands pour in all at once.",
+      "vi": "Như vỡ đê: đơn hàng, yêu cầu đổ về cùng một lúc."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 25,
+    "expr": "불(이) 붙다",
+    "meaning": {
+      "ko": "경쟁이 치열하다.",
+      "my": "ယှဉ်ပြိုင်မှု ပြင်းထန်",
+      "en": "To catch fire: competition becomes intense.",
+      "vi": "Bùng cháy: sự cạnh tranh trở nên gay gắt."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 26,
+    "expr": "빨간불 = 적신호",
+    "meaning": {
+      "ko": "부정적인 예상",
+      "my": "အနီရောင်မီး — မကောင်းသောလက္ခဏာ",
+      "en": "Red light: a warning sign of negative prospects.",
+      "vi": "Đèn đỏ: dấu hiệu cảnh báo, dự báo tiêu cực."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 27,
+    "expr": "파란불 = 청신호",
+    "meaning": {
+      "ko": "긍정적인 예상",
+      "my": "အစိမ်းရောင်မီး — ကောင်းသောလက္ခဏာ",
+      "en": "Green light: a sign of positive prospects.",
+      "vi": "Đèn xanh: dấu hiệu tích cực, dự báo tốt đẹp."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 28,
+    "expr": "뿔(이) 나다",
+    "meaning": {
+      "ko": "화가 나다.",
+      "my": "ဒေါသထွက်",
+      "en": "To grow horns: to get angry.",
+      "vi": "Mọc sừng: nổi giận, tức giận."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 29,
+    "expr": "새바람",
+    "meaning": {
+      "ko": "새로운 분위기",
+      "my": "လေပြေသစ် — ပြောင်းလဲမှုသစ်",
+      "en": "A new wind: a fresh atmosphere or change.",
+      "vi": "Làn gió mới: bầu không khí mới, sự thay đổi mới."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 30,
+    "expr": "손(을) 잡다",
+    "meaning": {
+      "ko": "힘을 합쳐서 함께 일하다.",
+      "my": "လက်တွဲ ပူးပေါင်း",
+      "en": "To join hands: to team up and work together.",
+      "vi": "Bắt tay: hợp lực cùng làm việc với nhau."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 31,
+    "expr": "쓴소리",
+    "meaning": {
+      "ko": "조언, 충고",
+      "my": "ခါးသော အကြံပေးစကား",
+      "en": "Bitter words: honest advice or criticism.",
+      "vi": "Lời đắng: lời khuyên, lời góp ý thẳng thắn."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 32,
+    "expr": "얼어붙다",
+    "meaning": {
+      "ko": "① 쌀쌀하다. ② 심각하다.",
+      "my": "ခဲသွား — (ဈေးကွက်) ထိုင်းမှိုင်း",
+      "en": "To freeze over: to turn cold, or (a market) to become gloomy and stagnant.",
+      "vi": "Đóng băng: trở nên lạnh lẽo, hoặc (thị trường) ảm đạm, trì trệ."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 33,
+    "expr": "한겨울",
+    "meaning": {
+      "ko": "① 강추위 ② 심각하다.",
+      "my": "ဆောင်းအလယ် — အခြေအနေ ပြင်းထန်",
+      "en": "Dead of winter: severe cold, or a very grave situation.",
+      "vi": "Giữa mùa đông: rét buốt, hoặc tình hình rất nghiêm trọng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 34,
+    "expr": "의견이 엇갈리다",
+    "meaning": {
+      "ko": "의견이 맞지 않다.",
+      "my": "သဘောထား ကွဲလွဲ",
+      "en": "Opinions diverge: people do not agree.",
+      "vi": "Ý kiến trái chiều: mọi người không đồng quan điểm."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 35,
+    "expr": "의지(를) 불태우다",
+    "meaning": {
+      "ko": "의지가 뜨겁다.",
+      "my": "စိတ်ဓာတ် ပြင်းပြ",
+      "en": "To burn with determination: to have a fiery will.",
+      "vi": "Đốt cháy ý chí: có quyết tâm mãnh liệt."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 36,
+    "expr": "이제 그만",
+    "meaning": {
+      "ko": "중지",
+      "my": "ရပ်တော့",
+      "en": "Enough now: a call to stop.",
+      "vi": "Đủ rồi: lời kêu gọi dừng lại."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 37,
+    "expr": "자연의 품으로",
+    "meaning": {
+      "ko": "자연 속으로",
+      "my": "သဘာဝရင်ခွင်ဆီ",
+      "en": "Into the arms of nature: returning to nature.",
+      "vi": "Về với lòng thiên nhiên: trở về với thiên nhiên."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 38,
+    "expr": "젊은 옷",
+    "meaning": {
+      "ko": "세대교체",
+      "my": "မျိုးဆက်သစ်သို့ ပြောင်းလဲ",
+      "en": "A shift to a younger generation; generational change in leadership.",
+      "vi": "Sự thay đổi thế hệ, chuyển giao sang lớp người trẻ."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 39,
+    "expr": "제자리걸음",
+    "meaning": {
+      "ko": "진행되지 못하고 그대로 있음",
+      "my": "နေရာမှာပဲ ခြေလှမ်း — မတိုးတက်",
+      "en": "Marking time; making no progress and staying in the same place.",
+      "vi": "Giậm chân tại chỗ, không tiến triển."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 40,
+    "expr": "줄(을) 잇다 · 줄줄이 · 속속 · 속출",
+    "meaning": {
+      "ko": "이어지다, 잇따라서 나오다.",
+      "my": "ဆက်တိုက် ပေါ်ထွက်",
+      "en": "To follow one after another; to appear in succession.",
+      "vi": "Nối tiếp nhau xuất hiện, liên tiếp xảy ra."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 41,
+    "expr": "즐거운 비명",
+    "meaning": {
+      "ko": "좋아서 소리 지름",
+      "my": "ဝမ်းသာအော်သံ (အလုပ်များလွန်း၍)",
+      "en": "A joyful scream; being overwhelmed by happy, busy work.",
+      "vi": "Tiếng kêu sung sướng; bận rộn đến mức vừa vui vừa mệt."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 42,
+    "expr": "지옥철",
+    "meaning": {
+      "ko": "출퇴근 시간의 복잡한 지하철",
+      "my": "ငရဲရထား — ကျပ်ညပ်လွန်းသော မြေအောက်ရထား",
+      "en": "Hell subway; a hopelessly crowded subway during rush hour.",
+      "vi": "Tàu điện ngầm địa ngục; tàu quá đông giờ cao điểm."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 43,
+    "expr": "징검다리",
+    "meaning": {
+      "ko": "양쪽의 관계를 연결해 주는 역할(교류)",
+      "my": "ကူးတို့ကျောက်တုံး — ချိတ်ဆက်ပေးသူ",
+      "en": "Stepping stones; something that links two sides or serves as a bridge.",
+      "vi": "Cầu đá bước; vai trò cầu nối giữa hai bên."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 44,
+    "expr": "찬물",
+    "meaning": {
+      "ko": "실망",
+      "my": "ရေအေးပက် — စိတ်ပျက်",
+      "en": "Cold water; a damper that dashes hopes and causes disappointment.",
+      "vi": "Dội gáo nước lạnh; làm thất vọng, mất hứng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 45,
+    "expr": "찬밥",
+    "meaning": {
+      "ko": "중요하게 대접받지 못하는 일",
+      "my": "ထမင်းအေး — အလေးမထားခံရ",
+      "en": "Cold rice; being treated as unimportant or neglected.",
+      "vi": "Cơm nguội; bị coi thường, không được coi trọng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 46,
+    "expr": "첫 삽을 뜨다",
+    "meaning": {
+      "ko": "공사 시작",
+      "my": "ပထမဆုံး ဂေါ်ပြားချ — ဆောက်လုပ်ရေးစ",
+      "en": "To break ground; to start a construction project.",
+      "vi": "Xúc nhát xẻng đầu tiên; khởi công xây dựng."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 47,
+    "expr": "초읽기",
+    "meaning": {
+      "ko": "시간상 급한 상태",
+      "my": "စက္ကန့်ရေတွက် — အချိန်ကပ်",
+      "en": "Countdown; a situation where time is running out.",
+      "vi": "Đếm ngược; tình thế gấp rút, sắp hết thời gian."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 48,
+    "expr": "코앞",
+    "meaning": {
+      "ko": "곧 다가올 미래",
+      "my": "နှာခေါင်းရှေ့ — နီးလာပြီ",
+      "en": "Right under one's nose; the near future that is about to arrive.",
+      "vi": "Ngay trước mũi; sắp đến rất gần."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 49,
+    "expr": "피부에 와닿다",
+    "meaning": {
+      "ko": "직접적이다.",
+      "my": "တိုက်ရိုက် ခံစားရ",
+      "en": "To hit home; to be felt directly and personally.",
+      "vi": "Cảm nhận trực tiếp, chạm đến bản thân."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 50,
+    "expr": "하늘의 별 따기",
+    "meaning": {
+      "ko": "아주 어려운 일",
+      "my": "အလွန်ခက်ခဲ",
+      "en": "Picking a star from the sky; something extremely difficult.",
+      "vi": "Hái sao trên trời; việc cực kỳ khó khăn."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 51,
+    "expr": "한숨",
+    "meaning": {
+      "ko": "걱정, 근심",
+      "my": "သက်ပြင်း — စိုးရိမ်ပူပန်",
+      "en": "A sigh; worry and anxiety.",
+      "vi": "Tiếng thở dài; nỗi lo lắng, âu lo."
+    }
+  },
+  {
+    "cat": "news",
+    "n": 52,
+    "expr": "한풀 꺾이다",
+    "meaning": {
+      "ko": "정도가 약해지다.",
+      "my": "အရှိန်လျော့",
+      "en": "To subside; to lose some of its intensity or momentum.",
+      "vi": "Giảm bớt đà; yếu đi, dịu xuống."
+    }
+  }
+]

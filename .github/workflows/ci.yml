@@ -18,7 +18,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: nova-class-frontend/package-lock.json
-      - run: npm ci
+      # Not npm ci: npm on a Mac leaves two optional packages out of the lock file, and npm ci then refuses it here.
+      - run: npm install
       - run: npm run lint
       - run: npm test
       - run: npm run build
@@ -41,5 +42,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: nova-class-backend/package-lock.json
+      # The step-by-step tests for C and C++ need a debugger.
+      - run: sudo apt-get update && sudo apt-get install -y lldb
       - run: npm ci
       - run: npm test

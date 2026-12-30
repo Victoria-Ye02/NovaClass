@@ -1,0 +1,956 @@
+[
+  {
+    "no": 1,
+    "pattern": "-(으)면",
+    "category": [
+      "가정"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -으면 / 받침 X → -면 (ㄹ받침 → -면)",
+    "meaning": {
+      "my": "အခြေအနေ တစ်ရပ် သတ်မှတ်ခြင်း",
+      "en": "if · if it rains",
+      "ko": "~하면 · 비가 오면",
+      "vi": "nếu · nếu trời mưa"
+    },
+    "short": {
+      "en": "if · if it rains",
+      "my": "ရင် · မိုးရွာရင်",
+      "ko": "~하면 · 비가 오면",
+      "vi": "nếu · nếu trời mưa"
+    },
+    "examples": [
+      {
+        "ko": "비가 오면 집에 있을 거예요.",
+        "focus": "오면",
+        "en": "If it rains, I will stay home.",
+        "my": "မိုးရွာရင် အိမ်မှာ ရှိနေမယ်။",
+        "vi": "Nếu trời mưa thì tôi sẽ ở nhà."
+      }
+    ]
+  },
+  {
+    "no": 2,
+    "pattern": "-든지",
+    "category": [
+      "선택",
+      "무관"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사/형용사 어간 + -든지 (받침과 상관없음)",
+    "meaning": {
+      "my": "ဘယ်ဟာကို ရွေးရွေး ကိစ္စမရှိခြင်း",
+      "en": "whichever · eat it or not",
+      "ko": "~(이)든 · 먹든 말든",
+      "vi": "dù thế nào · ăn hay không ăn"
+    },
+    "short": {
+      "en": "whichever · eat it or not",
+      "my": "ဖြစ်ဖြစ် · စားစား မစားစား",
+      "ko": "~(이)든 · 먹든 말든",
+      "vi": "dù thế nào · ăn hay không ăn"
+    },
+    "examples": [
+      {
+        "ko": "먹든지 말든지 마음대로 하세요.",
+        "focus": "먹든지 말든지",
+        "en": "Eat it or not, do as you like.",
+        "my": "စားစား မစားစား စိတ်ကြိုက်လုပ်ပါ။",
+        "vi": "Dù ăn hay không ăn, bạn cứ làm theo ý mình."
+      }
+    ]
+  },
+  {
+    "no": 3,
+    "pattern": "-(으)ㄴ/는 데다가",
+    "category": [
+      "포함",
+      "추가"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 + -는 데다가 / 형용사 받침 X + -ㄴ 데다가, 받침 O + -은 데다가 / 명사 + 인 데다가",
+    "meaning": {
+      "my": "ဒါတင်မကဘဲ ထပ်ပေါင်းခြင်း",
+      "en": "besides · tasty, and also",
+      "ko": "~한 데다 · 맛있는 데다",
+      "vi": "ngoài ra · ngon, mà còn"
+    },
+    "short": {
+      "en": "besides · tasty, and also",
+      "my": "ဒါအပြင် · စားကောင်းတဲ့အပြင်",
+      "ko": "~한 데다 · 맛있는 데다",
+      "vi": "ngoài ra · ngon, mà còn"
+    },
+    "examples": [
+      {
+        "ko": "이 식당은 음식이 맛있는 데다가 값도 싸요.",
+        "focus": "맛있는 데다가",
+        "en": "The food here is delicious, and on top of that it is cheap.",
+        "my": "ဒီစားသောက်ဆိုင်က အစားအစာ စားကောင်းတဲ့အပြင် ဈေးလည်း သက်သာတယ်။",
+        "vi": "Đồ ăn ở đây ngon, hơn nữa lại còn rẻ."
+      }
+    ]
+  },
+  {
+    "no": 4,
+    "pattern": "-(으)ㄴ/는 대신에",
+    "category": [
+      "선택",
+      "대체·보상"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 + -는 대신에 / 형용사 받침 X + -ㄴ 대신에, 받침 O + -은 대신에 / 명사 + 대신에",
+    "meaning": {
+      "my": "အစားထိုးခြင်း",
+      "en": "instead of · instead of working",
+      "ko": "~하는 대신 · 일하는 대신",
+      "vi": "thay vì · thay vì làm việc"
+    },
+    "short": {
+      "en": "instead of · instead of working",
+      "my": "အစား · အလုပ်လုပ်တဲ့အစား",
+      "ko": "~하는 대신 · 일하는 대신",
+      "vi": "thay vì · thay vì làm việc"
+    },
+    "examples": [
+      {
+        "ko": "주말에 일하는 대신에 평일에 쉬어요.",
+        "focus": "일하는 대신에",
+        "en": "Instead of working on weekends, I rest on weekdays.",
+        "my": "စနေ၊ တနင်္ဂနွေ အလုပ်လုပ်တဲ့အစား ရုံးဖွင့်ရက်မှာ အနားယူတယ်။",
+        "vi": "Thay vì làm việc vào cuối tuần, tôi nghỉ ngơi vào các ngày trong tuần."
+      }
+    ]
+  },
+  {
+    "no": 5,
+    "pattern": "-아/어도",
+    "category": [
+      "가정",
+      "상반"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 모음 ㅏ, ㅗ → -아도 / 그 외 → -어도 / 하다 → 해도",
+    "meaning": {
+      "my": "ဘယ်လိုပဲ ဖြစ်ပါစေ",
+      "en": "even if · even if busy",
+      "ko": "~해도 · 바빠도",
+      "vi": "dù · dù bận"
+    },
+    "short": {
+      "en": "even if · even if busy",
+      "my": "တောင် · အလုပ်များပေမဲ့",
+      "ko": "~해도 · 바빠도",
+      "vi": "dù · dù bận"
+    },
+    "examples": [
+      {
+        "ko": "아무리 바빠도 식사는 꼭 하세요.",
+        "focus": "바빠도",
+        "en": "No matter how busy you are, be sure to eat.",
+        "my": "ဘယ်လောက်ပဲ အလုပ်များများ ထမင်းတော့ မဖြစ်မနေ စားပါ။",
+        "vi": "Dù bận đến đâu cũng nhất định phải ăn."
+      }
+    ]
+  },
+  {
+    "no": 6,
+    "pattern": "-는 김에",
+    "category": [
+      "행동",
+      "계기"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -는 김에 (ㄹ받침은 탈락: 만들다 → 만드는 김에)",
+    "meaning": {
+      "my": "အခွင့်ကြုံတုန်း တွဲလုပ်ခြင်း",
+      "en": "while at it · while going",
+      "ko": "~하는 김에 · 가는 김에",
+      "vi": "nhân tiện · tiện thể đi"
+    },
+    "short": {
+      "en": "while at it · while going",
+      "my": "ကြုံတုန်း · သွားကြုံတုန်း",
+      "ko": "~하는 김에 · 가는 김에",
+      "vi": "nhân tiện · tiện thể đi"
+    },
+    "examples": [
+      {
+        "ko": "서점에 가는 김에 책도 한 권 샀어요.",
+        "focus": "가는 김에",
+        "en": "Since I was going to the bookstore anyway, I bought a book too.",
+        "my": "စာအုပ်ဆိုင်ကို သွားကြုံတုန်း စာအုပ်တစ်အုပ်လည်း ဝယ်လာခဲ့တယ်။",
+        "vi": "Vì định đi hiệu sách nên tôi tiện thể mua luôn một quyển sách."
+      }
+    ]
+  },
+  {
+    "no": 7,
+    "pattern": "-는 바람에",
+    "category": [
+      "이유",
+      "돌발"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -는 바람에 (과거형 -았/었- 은 붙이지 않음)",
+    "meaning": {
+      "my": "မမျှော်လင့်ဘဲ အကြောင်းတစ်ခုကြောင့် ဖြစ်သွားခြင်း",
+      "en": "because of (unexpected) · because it snowed",
+      "ko": "~하는 바람에 · 눈이 오는 바람에",
+      "vi": "vì (bất ngờ) · vì tuyết rơi"
+    },
+    "short": {
+      "en": "because of (unexpected) · because it snowed",
+      "my": "ကြောင့် (မမျှော်လင့်ဘဲ) · ဆီးနှင်းကျလို့",
+      "ko": "~하는 바람에 · 눈이 오는 바람에",
+      "vi": "vì (bất ngờ) · vì tuyết rơi"
+    },
+    "examples": [
+      {
+        "ko": "갑자기 눈이 오는 바람에 길이 막혔어요.",
+        "focus": "오는 바람에",
+        "en": "It suddenly snowed, so the road got jammed.",
+        "my": "ရုတ်တရက် ဆီးနှင်းကျလို့ လမ်းပိတ်သွားတယ်။",
+        "vi": "Tuyết đột nhiên rơi nên đường bị tắc."
+      }
+    ]
+  },
+  {
+    "no": 8,
+    "pattern": "-(으)ㄴ 채로",
+    "category": [
+      "지속",
+      "상태"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 받침 X → -ㄴ 채로 / 받침 O → -은 채로",
+    "meaning": {
+      "my": "အခြေအနေအတိုင်း ဆက်ရှိနေခြင်း",
+      "en": "as it is · with the window open",
+      "ko": "~한 채로 · 연 채로",
+      "vi": "cứ để nguyên như vậy · để cửa sổ mở"
+    },
+    "short": {
+      "en": "as it is · with the window open",
+      "my": "အတိုင်း · ပြတင်းဖွင့်ထားတဲ့အတိုင်း",
+      "ko": "~한 채로 · 연 채로",
+      "vi": "cứ để nguyên như vậy · để cửa sổ mở"
+    },
+    "examples": [
+      {
+        "ko": "창문을 연 채로 잠이 들었어요.",
+        "focus": "연 채로",
+        "en": "I fell asleep with the window open.",
+        "my": "ပြတင်းပေါက်ဖွင့်ထားတဲ့အတိုင်း အိပ်ပျော်သွားတယ်။",
+        "vi": "Tôi đã ngủ thiếp đi trong khi cửa sổ vẫn mở."
+      }
+    ]
+  },
+  {
+    "no": 9,
+    "pattern": "-(으)ㄴ/는 덕분에",
+    "category": [
+      "이유",
+      "긍정"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 + -는 덕분에 / 형용사 받침 X + -ㄴ 덕분에, 받침 O + -은 덕분에 / 명사 + 덕분에",
+    "meaning": {
+      "my": "ကျေးဇူးကြောင့် ကောင်းကျိုးဖြစ်ခြင်း",
+      "en": "thanks to · thanks to the teacher",
+      "ko": "~덕분에 · 선생님 덕분에",
+      "vi": "nhờ · nhờ thầy cô"
+    },
+    "short": {
+      "en": "thanks to · thanks to the teacher",
+      "my": "ကျေးဇူးကြောင့် · ဆရာ့ကျေးဇူးကြောင့်",
+      "ko": "~덕분에 · 선생님 덕분에",
+      "vi": "nhờ · nhờ thầy cô"
+    },
+    "examples": [
+      {
+        "ko": "선생님이 도와주신 덕분에 시험에 합격했어요.",
+        "focus": "도와주신 덕분에",
+        "en": "Thanks to my teacher's help, I passed the exam.",
+        "my": "ဆရာ ကူညီပေးတဲ့ ကျေးဇူးကြောင့် စာမေးပွဲ အောင်ခဲ့တယ်။",
+        "vi": "Nhờ sự giúp đỡ của thầy cô mà tôi đã đỗ kỳ thi."
+      }
+    ]
+  },
+  {
+    "no": 10,
+    "pattern": "-도록",
+    "category": [
+      "① 목적",
+      "② 정도"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -도록 (받침과 상관없음)",
+    "meaning": {
+      "my": "ရည်ရွယ်ချက် / ပမာဏအဆင့်",
+      "en": "so that / until · so that you do not forget",
+      "ko": "~하도록 · 잊지 않도록",
+      "vi": "để (không) · cho đến khi · để không quên"
+    },
+    "short": {
+      "en": "so that / until · so that you do not forget",
+      "my": "အောင် / အထိ · မမေ့အောင်",
+      "ko": "~하도록 · 잊지 않도록",
+      "vi": "để (không) · cho đến khi · để không quên"
+    },
+    "examples": [
+      {
+        "label": "① 목적",
+        "ko": "잊어버리지 않도록 메모해 두세요.",
+        "focus": "잊어버리지 않도록",
+        "en": "Write it down so that you don't forget.",
+        "my": "မမေ့အောင် မှတ်စုရေးထားပါ။",
+        "vi": "Hãy ghi lại để bạn không quên."
+      },
+      {
+        "label": "② 정도",
+        "ko": "목이 쉬도록 노래를 불렀어요.",
+        "focus": "쉬도록",
+        "en": "I sang until my voice went hoarse.",
+        "my": "လည်ချောင်းဝါးသွားတဲ့အထိ သီချင်းဆိုခဲ့တယ်။",
+        "vi": "Tôi đã hát cho đến khi giọng khản đặc."
+      }
+    ]
+  },
+  {
+    "no": 11,
+    "pattern": "-기에/길래",
+    "category": [
+      "이유",
+      "발견"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 + -기에 / -길래 (과거: -았/었기에, -았/었길래)",
+    "meaning": {
+      "my": "တွေ့ရှိချက်ပေါ် မူတည်ပြီး အကြောင်းပြခြင်း",
+      "en": "because (noticed) · because it was cloudy",
+      "ko": "~길래 · 흐리길래",
+      "vi": "vì (nhận ra) · vì trời nhiều mây"
+    },
+    "short": {
+      "en": "because (noticed) · because it was cloudy",
+      "my": "လို့ (တွေ့လို့) · တိမ်ထူလို့",
+      "ko": "~길래 · 흐리길래",
+      "vi": "vì (nhận ra) · vì trời nhiều mây"
+    },
+    "examples": [
+      {
+        "ko": "하늘이 흐리길래 우산을 챙겼어요.",
+        "focus": "흐리길래",
+        "en": "The sky was cloudy, so I took an umbrella.",
+        "my": "ကောင်းကင်မှိုင်းနေတာမြင်လို့ ထီးယူလာခဲ့တယ်။",
+        "vi": "Trời nhiều mây nên tôi đã mang theo ô."
+      }
+    ]
+  },
+  {
+    "no": 12,
+    "pattern": "-더라도",
+    "category": [
+      "가정",
+      "상반"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 + -더라도 (과거: -았/었더라도)",
+    "meaning": {
+      "my": "အကယ်၍များ... တောင်မှ",
+      "en": "even if · even if hard",
+      "ko": "~더라도 · 힘들더라도",
+      "vi": "dù có ... đi nữa · dù có khó đi nữa"
+    },
+    "short": {
+      "en": "even if · even if hard",
+      "my": "ဆိုရင်တောင် · ခက်ရင်တောင်",
+      "ko": "~더라도 · 힘들더라도",
+      "vi": "dù có ... đi nữa · dù có khó đi nữa"
+    },
+    "examples": [
+      {
+        "ko": "힘들더라도 끝까지 해 보세요.",
+        "focus": "힘들더라도",
+        "en": "Even if it is hard, try to the end.",
+        "my": "ခက်ခဲရင်တောင် အဆုံးထိ ကြိုးစားကြည့်ပါ။",
+        "vi": "Dù có khó đi nữa, hãy cố gắng đến cùng."
+      }
+    ]
+  },
+  {
+    "no": 13,
+    "pattern": "-다가 보면",
+    "category": [
+      "경험",
+      "반복"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 + -다가 보면",
+    "meaning": {
+      "my": "အဲ့ဒီလို ဆက်လုပ်နေရင်တော့",
+      "en": "if you keep ...ing · if you keep studying",
+      "ko": "~다 보면 · 공부하다 보면",
+      "vi": "nếu cứ tiếp tục ... · nếu cứ tiếp tục học"
+    },
+    "short": {
+      "en": "if you keep ...ing · if you keep studying",
+      "my": "လုပ်နေရင်း · ဆက်လေ့လာနေရင်",
+      "ko": "~다 보면 · 공부하다 보면",
+      "vi": "nếu cứ tiếp tục ... · nếu cứ tiếp tục học"
+    },
+    "examples": [
+      {
+        "ko": "한국어를 공부하다가 보면 실력이 늘 거예요.",
+        "focus": "공부하다가 보면",
+        "en": "If you keep studying Korean, your skills will improve.",
+        "my": "ကိုရီးယားစာ ဆက်လေ့လာနေရင် စွမ်းရည်တိုးလာမှာပါ။",
+        "vi": "Nếu cứ tiếp tục học tiếng Hàn thì trình độ sẽ tiến bộ."
+      }
+    ]
+  },
+  {
+    "no": 14,
+    "pattern": "-다가",
+    "category": [
+      "행동 전환",
+      "의지·의외"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 + -다가 (앞뒤 주어가 같을 때, 과거 상태의 결과일 때는 -았/었다가)",
+    "meaning": {
+      "my": "လုပ်လက်စကနေ အခြားတစ်ခု ပြောင်းလုပ်ခြင်း",
+      "en": "while ...ing, then · while walking",
+      "ko": "~다가 · 걷다가",
+      "vi": "đang ... thì (bất chợt) · đang đi bộ thì"
+    },
+    "short": {
+      "en": "while ...ing, then · while walking",
+      "my": "လုပ်ရင်းနဲ့ · လမ်းလျှောက်ရင်း",
+      "ko": "~다가 · 걷다가",
+      "vi": "đang ... thì (bất chợt) · đang đi bộ thì"
+    },
+    "examples": [
+      {
+        "ko": "길을 걷다가 친구를 만났어요.",
+        "focus": "걷다가",
+        "en": "I ran into a friend while walking down the street.",
+        "my": "လမ်းလျှောက်ရင်းနဲ့ သူငယ်ချင်းနဲ့ တွေ့ခဲ့တယ်။",
+        "vi": "Tôi tình cờ gặp một người bạn khi đang đi trên phố."
+      }
+    ]
+  },
+  {
+    "no": 15,
+    "pattern": "-고 나서",
+    "category": [
+      "순서",
+      "완료"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -고 나서",
+    "meaning": {
+      "my": "တစ်ခုပြီးမှ နောက်တစ်ခု လုပ်ခြင်း",
+      "en": "after finishing · after homework",
+      "ko": "~하고 나서 · 숙제하고 나서",
+      "vi": "sau khi làm xong · sau khi làm bài tập"
+    },
+    "short": {
+      "en": "after finishing · after homework",
+      "my": "ပြီးမှ · အိမ်စာပြီးမှ",
+      "ko": "~하고 나서 · 숙제하고 나서",
+      "vi": "sau khi làm xong · sau khi làm bài tập"
+    },
+    "examples": [
+      {
+        "ko": "숙제를 하고 나서 텔레비전을 봤어요.",
+        "focus": "하고 나서",
+        "en": "After finishing my homework, I watched TV.",
+        "my": "အိမ်စာပြီးမှ ရုပ်မြင်သံကြား ကြည့်ခဲ့တယ်။",
+        "vi": "Sau khi làm xong bài tập, tôi đã xem tivi."
+      }
+    ]
+  },
+  {
+    "no": 16,
+    "pattern": "-(으)ㄴ/는데",
+    "category": [
+      "① 상반",
+      "② 설명·도입"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 + -는데 / 형용사 받침 X + -ㄴ데, 받침 O + -은데 / 명사 + 인데 (과거: -았/었는데)",
+    "meaning": {
+      "my": "နောက်ခံပေးခြင်း / ဆန့်ကျင်ဘက်ပြခြင်း",
+      "en": "but / background · I am going, but",
+      "ko": "~는데 · 가는데",
+      "vi": "nhưng / bối cảnh · Tôi đi, nhưng"
+    },
+    "short": {
+      "en": "but / background · I am going, but",
+      "my": "ပေမဲ့ / နောက်ခံ · သွားနေတာ",
+      "ko": "~는데 · 가는데",
+      "vi": "nhưng / bối cảnh · Tôi đi, nhưng"
+    },
+    "examples": [
+      {
+        "label": "① 대조",
+        "ko": "형은 키가 큰데 동생은 작아요.",
+        "focus": "큰데",
+        "en": "My older brother is tall, but my younger sibling is short.",
+        "my": "အစ်ကိုက အရပ်မြင့်ပေမဲ့ ညီက ပုတယ်။",
+        "vi": "Anh trai tôi cao, nhưng em tôi thì thấp."
+      },
+      {
+        "label": "② 도입",
+        "ko": "지금 시장에 가는데 같이 갈래요?",
+        "focus": "가는데",
+        "en": "I'm going to the market now. Do you want to come along?",
+        "my": "အခု ဈေးကို သွားမလို့၊ အတူလိုက်မလား။",
+        "vi": "Bây giờ tôi đi chợ. Bạn có muốn đi cùng không?"
+      }
+    ]
+  },
+  {
+    "no": 17,
+    "pattern": "-(으)려고",
+    "category": [
+      "목적"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -으려고 / 받침 X → -려고 (ㄹ받침 → -려고)",
+    "meaning": {
+      "my": "ရည်ရွယ်ချက်",
+      "en": "in order to · to work",
+      "ko": "~려고 · 일하려고",
+      "vi": "để · để làm việc"
+    },
+    "short": {
+      "en": "in order to · to work",
+      "my": "ဖို့ · အလုပ်လုပ်ဖို့",
+      "ko": "~려고 · 일하려고",
+      "vi": "để · để làm việc"
+    },
+    "examples": [
+      {
+        "ko": "한국에서 일하려고 한국어를 배워요.",
+        "focus": "일하려고",
+        "en": "I am learning Korean in order to work in Korea.",
+        "my": "ကိုရီးယားမှာ အလုပ်လုပ်ဖို့ ကိုရီးယားစာ သင်နေတယ်။",
+        "vi": "Tôi đang học tiếng Hàn để làm việc ở Hàn Quốc."
+      }
+    ]
+  },
+  {
+    "no": 18,
+    "pattern": "-(으)려면",
+    "category": [
+      "가정",
+      "의도"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -으려면 / 받침 X → -려면",
+    "meaning": {
+      "my": "တစ်ခုခုဖြစ်ဖို့ ရည်ရွယ်ရင်",
+      "en": "if you want to · if you want to pass",
+      "ko": "~려면 · 합격하려면",
+      "vi": "nếu muốn · nếu muốn thi đậu"
+    },
+    "short": {
+      "en": "if you want to · if you want to pass",
+      "my": "ချင်ရင် · အောင်ချင်ရင်",
+      "ko": "~려면 · 합격하려면",
+      "vi": "nếu muốn · nếu muốn thi đậu"
+    },
+    "examples": [
+      {
+        "ko": "시험에 합격하려면 열심히 공부해야 해요.",
+        "focus": "합격하려면",
+        "en": "If you want to pass the exam, you have to study hard.",
+        "my": "စာမေးပွဲအောင်ချင်ရင် ကြိုးကြိုးစားစား လေ့လာရမယ်။",
+        "vi": "Nếu muốn thi đậu, bạn phải học chăm chỉ."
+      }
+    ]
+  },
+  {
+    "no": 19,
+    "pattern": "-느라고",
+    "category": [
+      "이유",
+      "동시"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -느라고 (과거형 -았/었- 은 붙이지 않음)",
+    "meaning": {
+      "my": "အလုပ်တစ်ခုလုပ်နေရင်း အချိန်ကုန်/နှောင့်နှေးသွားခြင်း",
+      "en": "busy doing, so · busy with homework",
+      "ko": "~느라고 · 숙제하느라고",
+      "vi": "bận làm gì đó nên · bận làm bài tập"
+    },
+    "short": {
+      "en": "busy doing, so · busy with homework",
+      "my": "လုပ်နေရလို့ · အိမ်စာလုပ်နေရလို့",
+      "ko": "~느라고 · 숙제하느라고",
+      "vi": "bận làm gì đó nên · bận làm bài tập"
+    },
+    "examples": [
+      {
+        "ko": "숙제하느라고 잠을 못 잤어요.",
+        "focus": "숙제하느라고",
+        "en": "I couldn't sleep because I was doing my homework.",
+        "my": "အိမ်စာလုပ်နေရလို့ မအိပ်ရခဲ့ဘူး။",
+        "vi": "Vì mải làm bài tập nên tôi đã không ngủ được."
+      }
+    ]
+  },
+  {
+    "no": 20,
+    "pattern": "-아/어야",
+    "category": [
+      "조건",
+      "필수"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 모음 ㅏ, ㅗ → -아야 / 그 외 → -어야 / 하다 → 해야",
+    "meaning": {
+      "my": "အခြေအနေတစ်ခု ပြည့်မှသာ",
+      "en": "only if · only if practised",
+      "ko": "~해야 · 연습해야",
+      "vi": "chỉ khi · chỉ khi luyện tập"
+    },
+    "short": {
+      "en": "only if · only if practised",
+      "my": "မှသာ · လေ့ကျင့်မှသာ",
+      "ko": "~해야 · 연습해야",
+      "vi": "chỉ khi · chỉ khi luyện tập"
+    },
+    "examples": [
+      {
+        "ko": "연습을 많이 해야 잘할 수 있어요.",
+        "focus": "해야",
+        "en": "Only if you practise a lot can you get good at it.",
+        "my": "လေ့ကျင့်မှု များများလုပ်မှသာ ကောင်းကောင်းလုပ်နိုင်မယ်။",
+        "vi": "Chỉ khi luyện tập nhiều thì bạn mới có thể giỏi lên."
+      }
+    ]
+  },
+  {
+    "no": 21,
+    "pattern": "-(으)ㄹ까 봐(서)",
+    "category": [
+      "우려"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -을까 봐 / 받침 X → -ㄹ까 봐",
+    "meaning": {
+      "my": "စိုးရိမ်ပူပန်ခြင်း",
+      "en": "afraid that · afraid of being late",
+      "ko": "~ㄹ까 봐 · 늦을까 봐",
+      "vi": "sợ rằng · sợ bị muộn"
+    },
+    "short": {
+      "en": "afraid that · afraid of being late",
+      "my": "မှာစိုးလို့ · နောက်ကျမှာစိုးလို့",
+      "ko": "~ㄹ까 봐 · 늦을까 봐",
+      "vi": "sợ rằng · sợ bị muộn"
+    },
+    "examples": [
+      {
+        "ko": "늦을까 봐 택시를 탔어요.",
+        "focus": "늦을까 봐",
+        "en": "I took a taxi because I was afraid of being late.",
+        "my": "နောက်ကျမှာစိုးလို့ တက္ကစီစီးခဲ့တယ်။",
+        "vi": "Vì sợ bị muộn nên tôi đã đi taxi."
+      }
+    ]
+  },
+  {
+    "no": 22,
+    "pattern": "-거나",
+    "category": [
+      "선택",
+      "택일"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사/형용사 어간 + -거나 (받침과 상관없음)",
+    "meaning": {
+      "my": "တစ်ခုခုကို ရွေးချယ်ခြင်း",
+      "en": "or · watch a movie or read",
+      "ko": "~거나 · 보거나",
+      "vi": "hoặc · xem phim hoặc đọc sách"
+    },
+    "short": {
+      "en": "or · watch a movie or read",
+      "my": "ဒါမှမဟုတ် · ရုပ်ရှင်ကြည့်ဒါမှမဟုတ်",
+      "ko": "~거나 · 보거나",
+      "vi": "hoặc · xem phim hoặc đọc sách"
+    },
+    "examples": [
+      {
+        "ko": "주말에는 영화를 보거나 책을 읽어요.",
+        "focus": "보거나",
+        "en": "On weekends I watch a movie or read a book.",
+        "my": "စနေ၊ တနင်္ဂနွေမှာ ရုပ်ရှင်ကြည့်တာ ဒါမှမဟုတ် စာအုပ်ဖတ်တယ်။",
+        "vi": "Vào cuối tuần, tôi xem phim hoặc đọc sách."
+      }
+    ]
+  },
+  {
+    "no": 23,
+    "pattern": "-자마자",
+    "category": [
+      "순서",
+      "즉시"
+    ],
+    "level": "TOPIK II",
+    "rule": "동사 어간 + -자마자",
+    "meaning": {
+      "my": "ပြီးတာနဲ့ တပြိုင်နက်",
+      "en": "as soon as · as soon as I got home",
+      "ko": "~자마자 · 도착하자마자",
+      "vi": "ngay khi · ngay khi về đến nhà"
+    },
+    "short": {
+      "en": "as soon as · as soon as I got home",
+      "my": "ပြီးတာနဲ့ · အိမ်ရောက်တာနဲ့",
+      "ko": "~자마자 · 도착하자마자",
+      "vi": "ngay khi · ngay khi về đến nhà"
+    },
+    "examples": [
+      {
+        "ko": "집에 도착하자마자 샤워를 했어요.",
+        "focus": "도착하자마자",
+        "en": "As soon as I got home, I took a shower.",
+        "my": "အိမ်ရောက်တာနဲ့ ရေချိုးခဲ့တယ်။",
+        "vi": "Ngay khi về đến nhà, tôi đã đi tắm."
+      }
+    ]
+  },
+  {
+    "no": 24,
+    "pattern": "-(으)ㄹ수록",
+    "category": [
+      "설명",
+      "비례"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -을수록 / 받침 X → -ㄹ수록",
+    "meaning": {
+      "my": "ကြာလေ ပိုလေ",
+      "en": "the more … the more · the more I study",
+      "ko": "~ㄹ수록 · 공부할수록",
+      "vi": "càng … càng · càng học"
+    },
+    "short": {
+      "en": "the more … the more · the more I study",
+      "my": "လေလေ · လေ့လာလေလေ",
+      "ko": "~ㄹ수록 · 공부할수록",
+      "vi": "càng … càng · càng học"
+    },
+    "examples": [
+      {
+        "ko": "한국어는 공부할수록 재미있어요.",
+        "focus": "공부할수록",
+        "en": "The more I study Korean, the more fun it gets.",
+        "my": "ကိုရီးယားစာက လေ့လာလေလေ စိတ်ဝင်စားဖို့ကောင်းလေလေပဲ။",
+        "vi": "Càng học tiếng Hàn, tôi càng thấy thú vị."
+      }
+    ]
+  },
+  {
+    "no": 25,
+    "pattern": "-아/어서",
+    "category": [
+      "① 이유",
+      "② 순서·계기"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 모음 ㅏ, ㅗ → -아서 / 그 외 → -어서 / 하다 → 해서",
+    "meaning": {
+      "my": "အကြောင်းပြချက် / အစဉ်လိုက်ဖြစ်ပျက်မှု",
+      "en": "because / and then · because it hurt",
+      "ko": "~아/어서 · 아파서",
+      "vi": "vì / rồi · vì bị đau"
+    },
+    "short": {
+      "en": "because / and then · because it hurt",
+      "my": "လို့ / ပြီးတော့ · နာလို့",
+      "ko": "~아/어서 · 아파서",
+      "vi": "vì / rồi · vì bị đau"
+    },
+    "examples": [
+      {
+        "label": "① 이유",
+        "ko": "배가 아파서 병원에 갔어요.",
+        "focus": "아파서",
+        "en": "My stomach hurt, so I went to the hospital.",
+        "my": "ဗိုက်ဝမ်းနာလို့ ဆေးရုံသွားခဲ့တယ်။",
+        "vi": "Vì bị đau bụng nên tôi đã đến bệnh viện."
+      },
+      {
+        "label": "② 순서",
+        "ko": "도서관에 가서 책을 빌렸어요.",
+        "focus": "가서",
+        "en": "I went to the library and borrowed a book.",
+        "my": "စာကြည့်တိုက်သွားပြီး စာအုပ်ငှားခဲ့တယ်။",
+        "vi": "Tôi đến thư viện rồi mượn một cuốn sách."
+      }
+    ]
+  },
+  {
+    "no": 26,
+    "pattern": "-아/어서 그런지",
+    "category": [
+      "추측",
+      "이유"
+    ],
+    "level": "TOPIK II",
+    "rule": "-아/어서 + 그런지 (ㅏ, ㅗ → -아서 그런지 / 그 외 → -어서 그런지)",
+    "meaning": {
+      "my": "အကြောင်းကြောင့် ဖြစ်မယ်လို့ ယူဆရခြင်း",
+      "en": "maybe because · maybe because I slept late",
+      "ko": "~아/어서 그런지 · 늦게 자서 그런지",
+      "vi": "có lẽ vì · có lẽ vì ngủ muộn"
+    },
+    "short": {
+      "en": "maybe because · maybe because I slept late",
+      "my": "ကြောင့်လားမသိ · အိပ်နောက်ကျလို့လားမသိ",
+      "ko": "~아/어서 그런지 · 늦게 자서 그런지",
+      "vi": "có lẽ vì · có lẽ vì ngủ muộn"
+    },
+    "examples": [
+      {
+        "ko": "어제 늦게 자서 그런지 오늘 너무 피곤해요.",
+        "focus": "자서 그런지",
+        "en": "Maybe because I went to bed late yesterday, I'm very tired today.",
+        "my": "မနေ့က အိပ်နောက်ကျလို့လားမသိ ဒီနေ့ အရမ်းပင်ပန်းတယ်။",
+        "vi": "Có lẽ vì hôm qua đi ngủ muộn nên hôm nay tôi rất mệt."
+      }
+    ]
+  },
+  {
+    "no": 27,
+    "pattern": "-더니",
+    "category": [
+      "경험",
+      "관찰"
+    ],
+    "level": "TOPIK II",
+    "rule": "어간 + -더니 (과거 -았/었더니 는 다른 용법)",
+    "meaning": {
+      "my": "ကိုယ်တိုင်တွေ့ကြုံခဲ့တာကို ပြန်ပြောခြင်း",
+      "en": "I saw that … then · it was clear, then",
+      "ko": "~더니 · 맑더니",
+      "vi": "thấy ... thì · trời quang, thì"
+    },
+    "short": {
+      "en": "I saw that … then · it was clear, then",
+      "my": "တုန်းက ... ပြီးမှ · ကြည်လင်ပြီးမှ",
+      "ko": "~더니 · 맑더니",
+      "vi": "thấy ... thì · trời quang, thì"
+    },
+    "examples": [
+      {
+        "ko": "아침에는 맑더니 오후에는 비가 와요.",
+        "focus": "맑더니",
+        "en": "It was clear in the morning, but now in the afternoon it is raining.",
+        "my": "နံနက်ပိုင်းက သာယာနေပေမဲ့ နေ့လည်ပိုင်း မိုးရွာနေတယ်။",
+        "vi": "Buổi sáng trời quang đãng, nhưng bây giờ buổi chiều thì trời đang mưa."
+      }
+    ]
+  },
+  {
+    "no": 28,
+    "pattern": "-(으)ㄹ지",
+    "category": [
+      "선택",
+      "고민"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -을지 / 받침 X → -ㄹ지",
+    "meaning": {
+      "my": "မသေချာသေးလို့ စဉ်းစားရခြင်း",
+      "en": "whether (unsure) · what to eat",
+      "ko": "~ㄹ지 · 먹을지",
+      "vi": "không biết liệu (không chắc) · không biết ăn gì"
+    },
+    "short": {
+      "en": "whether (unsure) · what to eat",
+      "my": "မလားလို့ (မသေချာ) · ဘာစားမလဲ",
+      "ko": "~ㄹ지 · 먹을지",
+      "vi": "không biết liệu (không chắc) · không biết ăn gì"
+    },
+    "examples": [
+      {
+        "ko": "무엇을 먹을지 고민이에요.",
+        "focus": "먹을지",
+        "en": "I'm wondering what to eat.",
+        "my": "ဘာစားရမလဲ စဉ်းစားနေတယ်။",
+        "vi": "Tôi đang băn khoăn không biết nên ăn gì."
+      }
+    ]
+  },
+  {
+    "no": 29,
+    "pattern": "-(으)면서",
+    "category": [
+      "행동",
+      "동시"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -으면서 / 받침 X → -면서",
+    "meaning": {
+      "my": "တပြိုင်နက်တည်း လုပ်ခြင်း",
+      "en": "while ...ing · while listening",
+      "ko": "~(으)면서 · 들으면서",
+      "vi": "vừa ... vừa · vừa nghe"
+    },
+    "short": {
+      "en": "while ...ing · while listening",
+      "my": "ရင်း · နားထောင်ရင်း",
+      "ko": "~(으)면서 · 들으면서",
+      "vi": "vừa ... vừa · vừa nghe"
+    },
+    "examples": [
+      {
+        "ko": "음악을 들으면서 청소해요.",
+        "focus": "들으면서",
+        "en": "I clean while listening to music.",
+        "my": "သီချင်းနားထောင်ရင်း သန့်ရှင်းရေးလုပ်တယ်။",
+        "vi": "Tôi vừa nghe nhạc vừa dọn dẹp."
+      }
+    ]
+  },
+  {
+    "no": 30,
+    "pattern": "-(으)니까",
+    "category": [
+      "경험",
+      "결과"
+    ],
+    "level": "TOPIK II",
+    "rule": "받침 O → -으니까 / 받침 X → -니까",
+    "meaning": {
+      "my": "လုပ်ကြည့်လိုက်တော့မှ တွေ့ရှိရတဲ့ ရလဒ်",
+      "en": "when I tried, I found · when I opened it",
+      "ko": "~니까 · 열어 보니까",
+      "vi": "khi thử thì phát hiện ra · khi mở ra thì"
+    },
+    "short": {
+      "en": "when I tried, I found · when I opened it",
+      "my": "လုပ်ကြည့်တော့ · ဖွင့်ကြည့်တော့",
+      "ko": "~니까 · 열어 보니까",
+      "vi": "khi thử thì phát hiện ra · khi mở ra thì"
+    },
+    "examples": [
+      {
+        "ko": "문을 열어 보니까 아무도 없었어요.",
+        "focus": "열어 보니까",
+        "en": "When I opened the door, no one was there.",
+        "my": "တံခါးဖွင့်ကြည့်တော့ ဘယ်သူမှ မရှိဘူး။",
+        "vi": "Khi mở cửa ra thì không có ai ở đó."
+      }
+    ]
+  }
+]

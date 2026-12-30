@@ -2,6 +2,8 @@
 // a cap on new questions per request, and the blind answer check. The DB and the model are doubles.
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const drill = require("../services/topik/drill");
 const quizStore = require("../services/topik/quizStore");
 const openaiText = require("../services/ai/openaiText");
@@ -249,7 +251,9 @@ test("② perWrong sets how many new questions each wrong answer gets, and diffe
   assert.equal(out.items.length, 2);
 });
 
-test("past exams give real questions of a number as examples, never a withheld passage or a picture-only question", () => {
+// The past papers are private and stay out of this public repository, so this test only runs where they are present.
+const hasPastExams = fs.existsSync(path.join(__dirname, "../data/topik/past"));
+test("past exams give real questions of a number as examples, never a withheld passage or a picture-only question", { skip: !hasPastExams }, () => {
   const pastExams = require("../services/topik/pastExams");
   const reading1 = pastExams.examplesFor("reading", 1);
   assert.ok(reading1.length >= 1 && reading1.length <= 2);
